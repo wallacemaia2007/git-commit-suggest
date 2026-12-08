@@ -5,6 +5,7 @@ import { getDefaultConfig, options, getValue, setValue, validateConfig } from ".
 import { readSavedConfig } from "../saved-config.mjs";
 import { gitRoot } from "./git.mjs";
 import { diagnostic } from "./diagnostics.mjs";
+import { readConventions } from "./conventions.mjs";
 
 export const projectFileName = ".git-commit-suggest.json";
 export const presets = { compact: { detailCount: { min: 0, max: 0 } }, detailed: { detailCount: { min: 2, max: 4 } } };
@@ -92,7 +93,7 @@ function layer(config, input, label, origins) {
   }
 }
 
-export function resolveConfig({ cwd = process.cwd(), personalDirectory, ci = false, preset, overrides = {} } = {}) {
+export function resolveConfig({ cwd = process.cwd(), personalDirectory, ci = false, preset, overrides = {}, history = false, historyLimit = 20 } = {}) {
   const personal = ci ? {} : readSavedConfig(personalDirectory);
   const root = gitRoot(cwd);
   const project = readProject(root);
@@ -108,7 +109,8 @@ export function resolveConfig({ cwd = process.cwd(), personalDirectory, ci = fal
   const checked = validateConfig(config);
   if (checked.errors.length) throw new Error(`Configuração efetiva inválida: ${checked.errors.map(item => item.key).join(", ")}`);
   const policy = project.policy ?? {};
-  const diagnostics = [];
+  const conventions = readConventions(root, { history, historyLimit });
+  const diagnostics = [...conventions.diagnostics];
   const mappings = project.scopeMappings ?? [];
   for (let index = 0; index < mappings.length; index++) {
     const prefix = mappings[index].pattern.split(/[?*]/)[0];
@@ -116,7 +118,7 @@ export function resolveConfig({ cwd = process.cwd(), personalDirectory, ci = fal
       diagnostics.push(diagnostic("SCOPE_MAPPING_OVERLAP", "Mapeamentos podem se sobrepor; vence o primeiro declarado.", { severity: "warning", field: `scopeMappings.${index}` }));
     }
   }
-  return { schemaVersion: 1, root, config: { ...checked.config, policy }, origins, policy, scopeMappings: mappings, diagnostics, mode: ci ? "ci" : "interactive" };
+  return { schemaVersion: 1, root, config: { ...checked.config, policy, conventionRules: conventions.rules }, origins, policy, scopeMappings: mappings, conventions, diagnostics, mode: ci ? "ci" : "interactive" };
 }
 
 export function suggestScope(files, effective) {
