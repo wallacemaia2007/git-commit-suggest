@@ -10,6 +10,8 @@ Examples are templates, not automatically installed settings. No command install
 
 `examples/hooks/commit-msg` calls the local helper with `--ci --file "$1"`. The first hook argument is the proposed message file; a nonzero exit rejects the commit. The helper never rewrites that file. Install the example only after checking `core.hooksPath` and existing hooks, then chain it through any existing hook manager. Make it executable on Unix. Git's hook contract is documented at https://git-scm.com/docs/githooks#_commit_msg.
 
+The hook uses `node` from PATH by default. Set `GIT_COMMIT_SUGGEST_NODE` to an absolute Node executable when using a version manager or temporary runtime whose shell shim is unsuitable for Git's hook shell. Runtime-matrix tests pass the actual `process.execPath` so each hook is exercised under the intended Node version.
+
 ## CI
 
 `examples/ci/check-commits.mjs --checker <trusted-checker-script> --from <base> --to <head>` validates non-merge commits individually. Fetch both revisions; merge commits are explicitly counted as skipped. Ranges above 200 non-merge commits require a narrower selection. Reports contain commit IDs and diagnostics, not full message text. Missing helpers or malformed reports fail the check.

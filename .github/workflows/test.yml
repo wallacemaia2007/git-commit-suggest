@@ -18,3 +18,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+      - run: npm run validate:skill
+      - run: npm run eval:compare -- evals/results/baseline.json evals/results/candidate.json
+      - if: matrix.node == 22
+        run: npm run validate:release

@@ -110,6 +110,19 @@ Copy the entire `skills/git-commit-suggest/` folder to `.agents/skills/git-commi
 
 ## Usage
 
+After initial setup, common terminal operations are:
+
+```bash
+git-commit-suggest context --source staged
+git-commit-suggest context --preset compact -- src/api
+git-commit-suggest config --effective --json
+git-commit-suggest doctor --json
+git-commit-suggest check --ci --file message.txt --json
+git-commit-suggest plan check --file /path/outside/selection/plan.json --json
+```
+
+The npm CLI's explicit CI mode uses its bundled checker without a separate skill installation unless you select an agent/global copy. Context collection and writing suggestions still use normal personal setup. See the [migration guide](docs/MIGRATION.md) for the 1.3 behavior and compatibility limits.
+
 After installing, just ask your agent for a suggestion:
 
 ```text
@@ -244,6 +257,8 @@ More examples in [docs/EXAMPLES.md](docs/EXAMPLES.md).
 - [Existing conventions](docs/CONVENTIONS.md)
 - [Terminal diagnostics and CI mode](docs/TERMINAL.md)
 - [Optional editor, hook and CI integrations](docs/INTEGRATIONS.md)
+- [Migration to 1.3](docs/MIGRATION.md)
+- [Implementation and validation record](docs/EVOLUTION.md)
 
 ## Contributing
 

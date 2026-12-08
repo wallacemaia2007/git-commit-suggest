@@ -20,11 +20,13 @@ test("optional commit-msg hook rejects invalid messages and never rewrites them"
   git(cwd, "config", "core.hooksPath", hooks);
   fs.copyFileSync("examples/hooks/commit-msg", path.join(hooks, "commit-msg"));
   fs.chmodSync(path.join(hooks, "commit-msg"), 0o755);
-  const invalid = spawnSync("git", [...commitArgs, "-m", "feat: add behavior"], { cwd, encoding: "utf8" });
+  const env = { ...process.env, GIT_COMMIT_SUGGEST_NODE: process.execPath.replaceAll("\\", "/") };
+  const invalid = spawnSync("git", [...commitArgs, "-m", "feat: add behavior"], { cwd, env, encoding: "utf8" });
   assert.notEqual(invalid.status, 0);
   assert.match(invalid.stderr, /MESSAGE_TYPE_POLICY/);
   assert.equal(fs.readFileSync(path.join(cwd, ".git", "COMMIT_EDITMSG"), "utf8"), "feat: add behavior\n");
-  git(cwd, ...commitArgs, "-m", "fix: repair behavior");
+  const valid = spawnSync("git", [...commitArgs, "-m", "fix: repair behavior"], { cwd, env, encoding: "utf8" });
+  assert.equal(valid.status, 0, valid.stderr);
 });
 
 test("CI range checker propagates message failures without exposing message content", t => {
@@ -55,4 +57,14 @@ test("editor process task and bundled CI CLI work without personal setup", t => 
   const bundled = spawnSync(process.execPath, [path.resolve("bin/cli.js"), "check", "--ci", "--json", "--file", path.join(output, "message.txt")], { cwd, encoding: "utf8" });
   assert.equal(bundled.status, 0, bundled.stderr);
   assert.equal(JSON.parse(bundled.stdout).data.mode, "ci");
+});
+
+test("the hook template retains LF line endings with Windows autocrlf checkout", t => {
+  const cwd = repository(t);
+  git(cwd, "config", "core.autocrlf", "true");
+  write(cwd, ".gitattributes", fs.readFileSync(".gitattributes", "utf8"));
+  write(cwd, "examples/hooks/commit-msg", fs.readFileSync("examples/hooks/commit-msg", "utf8"));
+  git(cwd, "add", ".gitattributes", "examples/hooks/commit-msg");
+  git(cwd, "checkout-index", "--force", "--", "examples/hooks/commit-msg");
+  assert.doesNotMatch(fs.readFileSync(path.join(cwd, "examples/hooks/commit-msg"), "utf8"), /\r/);
 });

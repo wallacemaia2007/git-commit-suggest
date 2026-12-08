@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased
+## 1.3.0 - 2026-12-08 (prepared locally)
+
+- Adiciona configuração por projeto com proveniência, policy, mapeamentos de scopes e perfis temporários.
+- Distribui o orçamento de contexto entre arquivos e hunks, com cobertura e instruções de leitura adicional.
+- Importa regras declarativas compatíveis e mantém configurações executáveis e parsers externos explícitos.
+- Adiciona avaliações independentes de redação em 24 cenários e seis idiomas, com comparação e revisão semântica registradas.
+- Adiciona planos verificáveis por snapshot e unidades de hunks/arquivos, com cobertura, exclusões e dependências.
+- Adiciona doctor, validação por arquivo/JSON, modo CI e resolução de instalações a partir de subpastas.
+- Inclui exemplos opcionais de editor, commit-msg e validação de intervalos de commits, sem instalação automática.
+- Prepara validação de pacote, instalação limpa, pilotos locais e guia de migração. Publicação e CI hospedado permanecem separados.
 
 - Adiciona coleta de contexto Git em JSON com seleção de origem/arquivos, arquivos novos, limites explícitos e bloqueio por conflitos.
 - Integra o comando `context` e ajuda offline ao CLI; reaproveita a leitura validada das preferências entre os helpers.

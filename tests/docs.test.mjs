@@ -70,7 +70,8 @@ test("release metadata uses one version across all manifests", () => {
     const data = JSON.parse(fs.readFileSync(path.join(repo, relative), "utf8"));
     return relative === ".claude-plugin/marketplace.json" ? data.plugins[0].version : data.version;
   });
-  assert.deepEqual(versions, Array(files.length).fill("1.2.1"));
+  assert.match(packageJson.version, /^\d+\.\d+\.\d+$/);
+  assert.deepEqual(versions, Array(files.length).fill(packageJson.version));
 });
 
 test("tracked text files have no BOM or known mojibake sequences", () => {

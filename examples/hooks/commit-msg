@@ -1,4 +1,4 @@
 #!/bin/sh
 # Optional example. Install deliberately; preserve or chain existing hooks.
 root=$(git rev-parse --show-toplevel) || exit 1
-exec node "$root/.agents/skills/git-commit-suggest/scripts/check-message.mjs" --ci --file "$1"
+exec "${GIT_COMMIT_SUGGEST_NODE:-node}" "$root/.agents/skills/git-commit-suggest/scripts/check-message.mjs" --ci --file "$1"
