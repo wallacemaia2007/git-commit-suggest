@@ -9,6 +9,7 @@ import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 import { options, getDefaultConfig, getValue, setValue, validateConfig } from "./options.mjs";
 import { resolveConfig, writeProject, parseAssignments } from "./lib/effective-config.mjs";
+import { diagnostic, report, emitReport } from "./lib/diagnostics.mjs";
 
 const scriptPath = fs.realpathSync(fileURLToPath(import.meta.url));
 export const skillDir = path.dirname(path.dirname(scriptPath));
@@ -19,7 +20,7 @@ export function loadConfig(warn = console.warn, directory = skillDir) {
   let existing = {};
   if (fs.existsSync(target)) {
     try { existing = JSON.parse(fs.readFileSync(target, "utf8")); }
-    catch (error) { warn(`Não foi possível ler ${target}: ${error.message}`); }
+    catch { warn(`Não foi possível ler ${target}. Confira o JSON da configuração.`); }
   }
   const result = validateConfig(existing);
   for (const error of result.errors) warn(`Valor inválido descartado: ${error.key}`);
@@ -206,6 +207,7 @@ function runServer(port) {
 }
 
 async function main(args) {
+  if (args.includes("--help")) { console.log("Usage: config [--print|--terminal|--set key=value|--init --project|--effective --json]\nProject/effective modes do not open a browser. --ci resolves project/default preferences explicitly."); return; }
   if (args.includes("--project") || args.includes("--effective")) {
     const assignments = [];
     let init = false, effective = false, preset, ci = false;
@@ -219,7 +221,7 @@ async function main(args) {
       else if (!["--project", "--json"].includes(value)) throw new Error("Argumento de configuração inválido.");
     }
     const result = effective ? resolveConfig({ preset, ci, overrides: parseAssignments(assignments) }) : writeProject({ init, assignments });
-    console.log(JSON.stringify(result, null, 2));
+    console.log(JSON.stringify(args.includes("--json") ? report(result, result.diagnostics ?? []) : result, null, 2));
     return;
   }
   if (args[0] === "--serve") {
@@ -245,4 +247,4 @@ async function main(args) {
   return launchServer(noOpen);
 }
 
-if (process.argv[1] && fs.realpathSync(process.argv[1]) === scriptPath) main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === scriptPath) main(process.argv.slice(2)).catch(error => { emitReport(report(null, [diagnostic("CONFIG_INPUT", error.message)]), process.argv.includes("--json")); });

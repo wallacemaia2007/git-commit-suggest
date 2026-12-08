@@ -2,10 +2,8 @@
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { getDefaultConfig } from "./options.mjs";
-import { readSavedConfig } from "./saved-config.mjs";
-import { resolveConfig } from "./lib/effective-config.mjs";
-import { git } from "./lib/git.mjs";
-import { diagnostic } from "./lib/diagnostics.mjs";
+import { resolveConfig, parseAssignments } from "./lib/effective-config.mjs";
+import { diagnostic, report, emitReport } from "./lib/diagnostics.mjs";
 
 const scriptPath = fs.realpathSync(fileURLToPath(import.meta.url));
 
@@ -81,21 +79,41 @@ export function validateMessage(message, config = getDefaultConfig()) {
 }
 
 async function main() {
+  const args = process.argv.slice(2);
+  const json = args.includes("--json");
   try {
-    const input = process.argv.slice(2).join(" ") || fs.readFileSync(0, "utf8");
-    if (!input.trim()) throw new Error("Informe uma mensagem como argumento ou pela entrada padrão (stdin).");
-    const config = git(process.cwd(), ["rev-parse", "--show-toplevel"], { optional: true }) ? resolveConfig().config : readSavedConfig();
-    const result = validateMessage(input, config);
-    if (result.valid) {
-      console.log("Mensagem válida para a configuração atual.");
-      return;
+    if (args.includes("--help")) { console.log("Usage: check [--file message.txt] [--json] [--ci] [--preset compact|detailed] [--set key=value]\nRead a message from a file, stdin or positional arguments. No configuration is written."); return; }
+    let file, ci = false, preset;
+    const assignments = [], positional = [];
+    for (let index = 0; index < args.length; index++) {
+      const value = args[index];
+      if (value === "--") { positional.push(...args.slice(index + 1)); break; }
+      if (value === "--file" && args[index + 1]) file = args[++index];
+      else if (value === "--preset" && args[index + 1]) preset = args[++index];
+      else if (value === "--set" && args[index + 1]) assignments.push(args[++index]);
+      else if (value === "--ci") ci = true;
+      else if (value === "--json") continue;
+      else if (value.startsWith("-")) throw new Error("Argumento inválido. Use check --help.");
+      else positional.push(value);
     }
-    console.error(`Mensagem inválida (${result.errors.length} ${result.errors.length === 1 ? "problema" : "problemas"}):`);
-    for (const error of result.errors) console.error(`- ${error}`);
-    process.exitCode = 1;
+    if (file && positional.length) throw new Error("Escolha --file ou uma mensagem nos argumentos.");
+    if (!file && !positional.length && process.stdin.isTTY) throw new Error("Informe --file ou envie a mensagem por stdin.");
+    let input;
+    try { input = file ? fs.readFileSync(file, "utf8") : positional.join(" ") || fs.readFileSync(0, "utf8"); }
+    catch { throw new Error("Não foi possível ler a mensagem. Confira --file ou stdin."); }
+    input = input.replace(/^\uFEFF/, "");
+    if (!input.trim()) throw new Error("Informe uma mensagem como argumento ou pela entrada padrão (stdin).");
+    const effective = resolveConfig({ ci, preset, overrides: parseAssignments(assignments), allowOutsideRepository: true });
+    const result = lintMessage(input, effective.config);
+    const output = report({ subjectLength: Array.from(input.split(/\r?\n/)[0]).length, configOrigins: effective.origins, mode: effective.mode }, [...effective.diagnostics, ...result.diagnostics]);
+    if (json) emitReport(output, true);
+    else {
+      console.log(output.ok ? "Mensagem válida para a configuração atual." : "Mensagem inválida.");
+      for (const item of output.diagnostics) console.error(`- ${item.code}: ${item.message}`);
+      if (!output.ok) process.exitCode = 1;
+    }
   } catch (error) {
-    console.error(error.message);
-    process.exitCode = 1;
+    emitReport(report(null, [diagnostic("MESSAGE_INPUT", error.message)]), json);
   }
 }
 

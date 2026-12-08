@@ -240,6 +240,9 @@ More examples in [docs/EXAMPLES.md](docs/EXAMPLES.md).
 - [Configuration Guide](docs/CONFIG.md)
 - [Usage Guide](docs/USAGE.md)
 - [Examples](docs/EXAMPLES.md)
+- [Project preferences and monorepos](docs/PROJECT-CONFIG.md)
+- [Existing conventions](docs/CONVENTIONS.md)
+- [Terminal diagnostics and CI mode](docs/TERMINAL.md)
 
 ## Contributing
 
