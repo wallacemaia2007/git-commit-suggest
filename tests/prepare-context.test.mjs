@@ -122,7 +122,7 @@ test("binary new files have no decoded content and total patch content respects 
   const result = collectContext({ cwd, maxChars: 1000 });
   assert.equal(result.changes.find(change => change.path === "a.bin").omitted, "binary");
   assert.equal(result.truncated, true);
-  assert.ok(result.changes.some(change => change.omitted === "budget"));
+  assert.ok(result.changes.filter(change => change.path.endsWith(".txt")).every(change => change.content.length > 0));
   assert.equal(result.changes.reduce((length, change) => length + (change.patch ?? change.content ?? "").length, 0), 1000);
 });
 

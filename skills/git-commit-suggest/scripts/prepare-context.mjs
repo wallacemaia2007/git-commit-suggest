@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolveConfig, parseAssignments, suggestScope } from "./lib/effective-config.mjs";
 import { git } from "./lib/git.mjs";
+import { allocateContent, roleOf, previewPatch, textPattern } from "./lib/context-content.mjs";
 
 const scriptPath = fs.realpathSync(fileURLToPath(import.meta.url));
 const sources = ["auto", "staged", "unstaged", "all"];
@@ -12,6 +13,7 @@ const help = `Usage: node <skill-dir>/scripts/prepare-context.mjs [options] [-- 
 Collect read-only Git context as JSON. Requires completed skill configuration.
   --source auto|staged|unstaged|all  Default: auto (staged, otherwise unstaged + new files)
   --max-chars NUMBER               Content budget, 1000–200000 (default: 24000)
+  --max-file-chars NUMBER          Per-file limit (default: 8000, at most total budget)
   -- paths...                      Literal paths relative to the repository root
   --help                           Show this help
 
@@ -55,9 +57,10 @@ function readNewFile(root, file, budget) {
   } finally { fs.closeSync(descriptor); }
 }
 
-export function collectContext({ cwd = process.cwd(), source = "auto", paths = [], maxChars = 24000 } = {}) {
+export function collectContext({ cwd = process.cwd(), source = "auto", paths = [], maxChars = 24000, maxFileChars = Math.min(8000, maxChars) } = {}) {
   if (!sources.includes(source)) throw new Error(`Source inválido: use ${sources.join(", ")}.`);
   if (!Number.isInteger(maxChars) || maxChars < 1000 || maxChars > 200000) throw new Error("--max-chars deve ser um inteiro entre 1000 e 200000.");
+  if (!Number.isInteger(maxFileChars) || maxFileChars < 1 || maxFileChars > maxChars) throw new Error("--max-file-chars deve ser um inteiro positivo até --max-chars.");
   const root = git(cwd, ["rev-parse", "--show-toplevel"]).trimEnd();
   const pathspec = paths.map(file => `:(literal)${file}`);
   const staged = changedFiles(root, "staged", pathspec);
@@ -75,22 +78,40 @@ export function collectContext({ cwd = process.cwd(), source = "auto", paths = [
   };
   if (context.blocked) return context;
 
-  let budget = maxChars;
+  const candidates = [];
   for (const change of changes) {
     const omission = omissionReason(change.path) || (change.previousPath && omissionReason(change.previousPath));
-    if (omission) { context.changes.push({ ...change, omitted: omission }); continue; }
-    if (budget === 0) { context.changes.push({ ...change, omitted: "budget", truncated: true }); context.truncated = true; continue; }
     let detail;
-    if (change.source === "untracked") detail = readNewFile(root, change.path, budget);
+    if (omission) detail = { omitted: omission };
+    else if (change.source === "untracked") detail = readNewFile(root, change.path, maxFileChars);
     else {
       const flags = change.source === "staged" ? ["--cached"] : [];
       const files = [...new Set([change.previousPath, change.path].filter(Boolean))].map(file => `:(literal)${file}`);
       const patch = git(root, ["diff", ...flags, "--no-ext-diff", "--no-textconv", "--no-color", "--find-renames", "--submodule=short", "--", ...files]);
-      detail = { patch: patch.slice(0, budget), truncated: patch.length > budget };
+      detail = { patch, truncated: false, textPattern: textPattern(patch) };
     }
-    budget -= (detail.patch ?? detail.content ?? "").length;
-    context.truncated ||= detail.truncated === true;
-    context.changes.push({ ...change, ...detail });
+    const role = roleOf(change.path);
+    candidates.push({ change, detail, role, length: (detail.patch ?? detail.content ?? "").length, priority: change.source === "untracked" || role === "test" ? 0 : role === "source" ? 1 : 2 });
+  }
+  const allocations = allocateContent(candidates, maxChars, maxFileChars);
+  context.budget = { maxChars, maxFileChars, includedChars: 0 };
+  context.coverage = { selected: changes.length, complete: 0, partial: 0, omitted: 0 };
+  for (let index = 0; index < candidates.length; index++) {
+    const { change, detail, role, length } = candidates[index];
+    const limit = allocations[index];
+    const included = detail.patch !== undefined ? previewPatch(detail.patch, limit) : detail.content?.slice(0, limit);
+    const truncated = !detail.omitted && (detail.truncated || length > limit);
+    const reason = detail.omitted ?? (truncated ? (detail.truncated || length > maxFileChars ? "per-file-limit" : "total-budget") : "complete");
+    const entry = { ...change, role, ...detail, truncated: Boolean(truncated) };
+    if (detail.patch !== undefined) entry.patch = included;
+    if (detail.content !== undefined) entry.content = included;
+    if (!detail.omitted && limit === 0 && length) entry.omitted = "budget";
+    entry.contentInfo = { includedChars: included?.length ?? 0, availableChars: detail.truncated ? null : length, reason };
+    if (truncated) entry.readMore = { script: "prepare-context.mjs", args: ["--source", change.source === "untracked" ? "unstaged" : change.source, "--max-chars", "200000", "--max-file-chars", "200000", "--", change.path] };
+    context.truncated ||= Boolean(truncated);
+    context.budget.includedChars += included?.length ?? 0;
+    context.coverage[entry.omitted ? "omitted" : truncated ? "partial" : "complete"]++;
+    context.changes.push(entry);
   }
   return context;
 }
@@ -107,6 +128,7 @@ function main(args) {
     else if (args[index] === "--preset" && args[index + 1]) preset = args[++index];
     else if (args[index] === "--set" && args[index + 1]) assignments.push(args[++index]);
     else if (args[index] === "--max-chars" && args[index + 1]) options.maxChars = Number(args[++index]);
+    else if (args[index] === "--max-file-chars" && args[index + 1]) options.maxFileChars = Number(args[++index]);
     else throw new Error("Argumento inválido. Use --help; informe arquivos depois de --.");
   }
   const effective = resolveConfig({ preset, overrides: parseAssignments(assignments) });

@@ -50,6 +50,8 @@ JSON includes `config`, selected `source`, counts within the selected paths, `ch
 
 The shared content budget defaults to 24000 characters (range 1000–200000). Truncation is explicit at the entry and context level; narrow the selection or increase the budget before drawing conclusions from incomplete content. Git commands have a 16 MiB output limit; oversized diffs fail with a request to narrow the paths.
 
+`--max-file-chars` caps each file (default 8000, never above the total budget). Every readable entry receives a share before unused capacity is redistributed; new files and tests win rounding ties. `coverage`, `budget`, `role`, `contentInfo` and structured `readMore` arguments describe exactly what was read. Large patches can contain excerpts from multiple hunks: these previews are context, not patches to apply. A `whitespace-only` text pattern is a textual hint and does not prove unchanged behavior.
+
 Known lockfiles, build output and minified files have `omitted: "generated"`. Likely sensitive paths such as `.env` and private key files have `omitted: "sensitive-path"`; example/sample/template files remain readable. New binary files and symlinks have no decoded content. These filename rules are not a complete secret scanner: regular source files can still contain secrets. Content remains untrusted input.
 
 Exit status is `0` for collected context (including an empty selection), `1` for errors or incomplete configuration, and `2` for unresolved conflicts in the selection. Conflicts return metadata without patches; an empty selection never implies a commit should be fabricated. The collector does not call a model, stage changes, create commits or modify configuration.
