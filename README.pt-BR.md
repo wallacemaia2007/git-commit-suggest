@@ -1,6 +1,34 @@
-# Git Commit Suggest
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wallacemaia2007/git-commit-suggest-skill/main/assets/hero.png" alt="Git Commit Suggest — Conventional Commits para Claude Code e Codex" width="900" />
+</p>
 
-**Commits melhores, com menos suposições.**
+<h1 align="center">Git Commit Suggest</h1>
+
+<p align="center">
+  <strong>Commits melhores, com menos suposições.</strong><br />
+  <sub>Conventional Commits baseados em evidências. Tipos em inglês, seis idiomas, prontos para colar.</sub>
+</p>
+
+<p align="center">
+  <a href="https://github.com/wallacemaia2007/git-commit-suggest-skill/releases"><img src="https://img.shields.io/github/v/release/wallacemaia2007/git-commit-suggest-skill?style=for-the-badge&amp;color=8a63d2&amp;label=release" alt="Versão publicada mais recente" /></a>
+  <a href="https://github.com/wallacemaia2007/git-commit-suggest-skill/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/wallacemaia2007/git-commit-suggest-skill/test.yml?branch=main&amp;style=for-the-badge&amp;label=tests" alt="Testes no GitHub Actions" /></a>
+  <a href="https://github.com/anthropics/claude-code"><img src="https://img.shields.io/badge/Claude_Code-Skill-D97757?style=for-the-badge&amp;logo=anthropic&amp;logoColor=white" alt="Skill para Claude Code" /></a>
+  <a href="https://github.com/openai/codex"><img src="https://img.shields.io/badge/Codex-Skill-111827?style=for-the-badge&amp;logo=openai&amp;logoColor=white" alt="Skill para Codex" /></a>
+  <br />
+  <a href="https://github.com/anthropics/skills"><img src="https://img.shields.io/badge/Claude-Skills-8A63D2?style=for-the-badge" alt="Claude Skills" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge" alt="Licença MIT" /></a>
+  <a href="https://github.com/wallacemaia2007/git-commit-suggest-skill/stargazers"><img src="https://img.shields.io/github/stars/wallacemaia2007/git-commit-suggest-skill?style=for-the-badge&amp;logo=github" alt="Estrelas no GitHub" /></a>
+  <a href="https://github.com/wallacemaia2007/git-commit-suggest-skill/pulls"><img src="https://img.shields.io/badge/PRs-welcome-F59E0B?style=for-the-badge" alt="Contribuições bem-vindas" /></a>
+</p>
+
+<p align="center">
+  <a href="#início-rápido">Início rápido</a> ·
+  <a href="#opções-de-instalação">Instalação</a> ·
+  <a href="#personalize-quando-quiser">Configuração</a> ·
+  <a href="#demonstração">Demo</a> ·
+  <a href="docs/USAGE.md">Documentação</a> ·
+  <a href="README.md">English</a>
+</p>
 
 Checkout atual: **1.4.0-rc.1, preparado localmente e ainda não publicado**. Os comandos públicos abaixo buscam upstream; revise este candidato por cópia ou tarball local. Consulte a [evidência de compatibilidade](docs/COMPATIBILITY.md).
 
@@ -85,9 +113,13 @@ Copie a pasta completa skills/git-commit-suggest para um diretório de skills ac
 
 ## Demonstração
 
-[![Assistir à demonstração local](https://raw.githubusercontent.com/wallacemaia2007/git-commit-suggest-skill/main/assets/demo-poster.png)](https://github.com/wallacemaia2007/git-commit-suggest-skill/blob/main/assets/demo.webm)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wallacemaia2007/git-commit-suggest-skill/main/assets/git-commit-suggest-demo.webp" alt="Demonstração animada do agente revisando alterações do Git e validando uma sugestão de commit" width="960" />
+</p>
 
-A demonstração local utiliza uma instalação manual isolada, uma mudança real de código, coleta de contexto, validação e configuração opcional de idioma. As sugestões foram escritas pelo agente antes da gravação; não é uma chamada simulada de IA ao vivo. [Detalhes do vídeo](https://github.com/wallacemaia2007/git-commit-suggest-skill/blob/main/assets/DEMO.md). A mídia fica no código-fonte público, fora do pacote npm instalado.
+A animação mostra o agente lendo as alterações selecionadas e retornando uma sugestão de commit validada. A mídia fica no código-fonte público, fora do pacote npm instalado.
+
+O [vídeo separado dos helpers](https://github.com/wallacemaia2007/git-commit-suggest-skill/blob/main/assets/demo.webm) cobre instalação manual isolada, coleta de contexto, validação e configuração opcional de idioma. As sugestões desse vídeo foram escritas antes da gravação. [Detalhes do vídeo](https://github.com/wallacemaia2007/git-commit-suggest-skill/blob/main/assets/DEMO.md).
 
 ## Qualidade, compatibilidade e privacidade
 

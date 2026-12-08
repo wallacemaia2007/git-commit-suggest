@@ -1,6 +1,34 @@
-# Git Commit Suggest
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wallacemaia2007/git-commit-suggest-skill/main/assets/hero.png" alt="Git Commit Suggest — Conventional Commits for Claude Code and Codex" width="900" />
+</p>
 
-**Better commits. Less guesswork.**
+<h1 align="center">Git Commit Suggest</h1>
+
+<p align="center">
+  <strong>Better commits. Less guesswork.</strong><br />
+  <sub>Evidence-based Conventional Commits. English types, six languages, ready to paste.</sub>
+</p>
+
+<p align="center">
+  <a href="https://github.com/wallacemaia2007/git-commit-suggest-skill/releases"><img src="https://img.shields.io/github/v/release/wallacemaia2007/git-commit-suggest-skill?style=for-the-badge&amp;color=8a63d2&amp;label=release" alt="Latest release" /></a>
+  <a href="https://github.com/wallacemaia2007/git-commit-suggest-skill/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/wallacemaia2007/git-commit-suggest-skill/test.yml?branch=main&amp;style=for-the-badge&amp;label=tests" alt="GitHub Actions tests" /></a>
+  <a href="https://github.com/anthropics/claude-code"><img src="https://img.shields.io/badge/Claude_Code-Skill-D97757?style=for-the-badge&amp;logo=anthropic&amp;logoColor=white" alt="Claude Code skill" /></a>
+  <a href="https://github.com/openai/codex"><img src="https://img.shields.io/badge/Codex-Skill-111827?style=for-the-badge&amp;logo=openai&amp;logoColor=white" alt="Codex skill" /></a>
+  <br />
+  <a href="https://github.com/anthropics/skills"><img src="https://img.shields.io/badge/Claude-Skills-8A63D2?style=for-the-badge" alt="Claude Skills" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge" alt="MIT License" /></a>
+  <a href="https://github.com/wallacemaia2007/git-commit-suggest-skill/stargazers"><img src="https://img.shields.io/github/stars/wallacemaia2007/git-commit-suggest-skill?style=for-the-badge&amp;logo=github" alt="GitHub stars" /></a>
+  <a href="https://github.com/wallacemaia2007/git-commit-suggest-skill/pulls"><img src="https://img.shields.io/badge/PRs-welcome-F59E0B?style=for-the-badge" alt="PRs welcome" /></a>
+</p>
+
+<p align="center">
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#installation-options">Install</a> ·
+  <a href="#customize-when-you-want">Configuration</a> ·
+  <a href="#demonstration">Demo</a> ·
+  <a href="docs/USAGE.md">Docs</a> ·
+  <a href="README.pt-BR.md">Português</a>
+</p>
 
 Current checkout: **1.4.0-rc.1, prepared locally and unpublished**. Public installation commands below fetch upstream; use a local copy or tarball to review this candidate. See [compatibility evidence](docs/COMPATIBILITY.md).
 
@@ -85,9 +113,13 @@ Copy the complete skills/git-commit-suggest folder to the agent's supported skil
 
 ## Demonstration
 
-[![Watch the local demonstration](https://raw.githubusercontent.com/wallacemaia2007/git-commit-suggest-skill/main/assets/demo-poster.png)](https://github.com/wallacemaia2007/git-commit-suggest-skill/blob/main/assets/demo.webm)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wallacemaia2007/git-commit-suggest-skill/main/assets/git-commit-suggest-demo.webp" alt="Animated demonstration of the agent reviewing Git changes and validating a commit suggestion" width="960" />
+</p>
 
-The local demonstration uses an isolated manual installation, a real source change, context collection, message validation and optional language configuration. Suggestions are agent-authored before recording; it is not a simulated live model API call. [Demo details](https://github.com/wallacemaia2007/git-commit-suggest-skill/blob/main/assets/DEMO.md). Media stays in public source, outside the installed npm package.
+The animation shows the agent reading selected changes and returning a validated commit suggestion. Media stays in public source, outside the installed npm package.
+
+The separate [helper walkthrough](https://github.com/wallacemaia2007/git-commit-suggest-skill/blob/main/assets/demo.webm) covers isolated manual installation, context collection, validation and optional language configuration. Its suggestions were authored before recording. [Walkthrough details](https://github.com/wallacemaia2007/git-commit-suggest-skill/blob/main/assets/DEMO.md).
 
 ## Quality, compatibility and privacy
 
