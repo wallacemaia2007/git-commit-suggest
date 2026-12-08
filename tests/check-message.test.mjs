@@ -25,6 +25,20 @@ test("accepts a correctly formatted Conventional Commit within configured limits
   assert.deepEqual(result, { valid: true, errors: [] });
 });
 
+test("subject-only messages are allowed only when the configured minimum is zero", () => {
+  const message = "docs: correct installation example";
+  assert.equal(validateMessage(message).valid, false);
+  for (const bodySeparator of ["blank", "dash"]) {
+    const config = { ...getDefaultConfig(), bodySeparator, detailCount: { min: 0, max: 0 } };
+    assert.equal(validateMessage(message, config).valid, true);
+    const separator = bodySeparator === "dash" ? "\n\n-\n" : "\n\n";
+    assert.equal(validateMessage(`${message}${separator}- Extra detail`, config).valid, false);
+  }
+  const optional = { ...getDefaultConfig(), detailCount: { min: 0, max: 2 } };
+  assert.equal(validateMessage(message, optional).valid, true);
+  assert.equal(validateMessage(`${message}\n\n- Explain the corrected command`, optional).valid, true);
+});
+
 test("rejects excessive length, forbidden scopes, and the wrong bullet count", () => {
   const config = { ...getDefaultConfig(), maxSubjectLength: 40, detailCount: { min: 3, max: 3 }, scope: { allow: false, autoDetect: false } };
   const result = validateMessage("feat(api): this subject is definitely too long\n\n- One detail\n- Two details", config);

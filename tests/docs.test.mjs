@@ -4,6 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { getDefaultConfig, getValue, setValue } from "../skills/git-commit-suggest/scripts/options.mjs";
+import { validateMessage } from "../skills/git-commit-suggest/scripts/check-message.mjs";
 
 const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
@@ -102,5 +104,24 @@ test("localized preview samples provide at least four detail bullets without cha
   for (const [language, initial] of Object.entries(originalDefaults)) {
     assert.ok(samples[language].length >= 5, `${language} needs a subject and at least four bullets`);
     assert.deepEqual(samples[language].slice(0, 3), initial, `${language} preview for min=2 must remain unchanged`);
+  }
+});
+
+test("settings preview honors subject-only preferences and both body separators", () => {
+  const html = fs.readFileSync(path.join(repo, "skills", "git-commit-suggest", "scripts", "ui", "index.html"), "utf8");
+  const update = html.match(/^function update\(\).+$/m)?.[0];
+  assert.ok(update, "could not extract preview update function");
+  const renderPreview = new Function("state", "options", "document", "t", "get", "set", `${update}; update();`);
+  for (const min of [0, 2]) {
+    for (const bodySeparator of ["blank", "dash"]) {
+      const config = { ...getDefaultConfig(), detailCount: { min, max: min }, bodySeparator };
+      const sample = { textContent: "" };
+      const error = { textContent: "" };
+      const document = { querySelectorAll: () => [], querySelector: selector => selector === "#sample" ? sample : error };
+      renderPreview({ config }, [], document, {}, getValue, setValue);
+      assert.equal(error.textContent, "");
+      assert.equal(validateMessage(sample.textContent, config).valid, true, sample.textContent);
+      if (min === 0) assert.doesNotMatch(sample.textContent, /\n/);
+    }
   }
 });

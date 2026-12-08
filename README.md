@@ -50,6 +50,8 @@
 - **Language agnostic** – Set your preferred language in `config.json`. Only the summary and bullet details change.
 - **Types stay standard** – `feat`, `fix`, `refactor`, `perf`, `docs`, `style`, `test`, `build`, `ci`, `chore`, `revert` remain in English.
 - **Smart detection** – Checks `git diff --cached` first, falls back to `git diff` if nothing is staged.
+- **Focused context** – Select staged changes, the working tree, all pending changes, or literal file paths; new files are included when appropriate.
+- **Small commits stay small** – Allow a subject-only message by setting the minimum detail count to zero.
 - **Scope aware** – Auto-detects a meaningful `(scope)` when possible, but never forces it.
 - **Consistent format** – Uses a blank line by default, or a single `-` separator when `bodySeparator` is `dash`.
 - **Imperative & concise** – Keeps the subject short (<= 72 chars) and bullets to the point.
@@ -139,6 +141,29 @@ printf '%s\n' 'feat(api): adiciona paginação' '' '- Retorna resultados em pág
 
 Adjust the script path if you installed the skill for another agent. The checker uses the saved language-independent format settings; it does not create a commit.
 
+### Better suggestions with fewer steps
+
+Ask for the scope you need; the agent collects preferences and Git context in one command:
+
+```text
+Suggest a commit for only the staged changes
+Sugira um commit só para os arquivos de src/api
+Separe tudo que está pendente em commits por objetivo
+Sugira um commit só para o que você alterou nesta conversa
+```
+
+The agent distinguishes staged and unstaged versions of the same file, flags incomplete context and unresolved conflicts, and validates each suggested message. Grouping by purpose is an agent decision, not an automatic folder-based split.
+
+You can inspect the same context yourself, without an AI service or API key:
+
+```bash
+node <skill-dir>/scripts/prepare-context.mjs
+node <skill-dir>/scripts/prepare-context.mjs --source staged
+node <skill-dir>/scripts/prepare-context.mjs --source all -- src/api
+```
+
+These commands output JSON, not a generated commit message. They require completed setup and make no Git changes. The optional npm CLI also provides `context` and `--help`; see the [Usage Guide](docs/USAGE.md) for limits and exit codes.
+
 ## Configuration
 
 Use the local configuration page or `node <pasta-da-skill>/scripts/configure.mjs --set language=pt-BR` to change the output language and format. Do not edit `config.json` by hand; invalid stored values are replaced with defaults by the script.
@@ -159,14 +184,16 @@ Use the local configuration page or `node <pasta-da-skill>/scripts/configure.mjs
 | --- | --- | --- | --- |
 | `language` | `select` | `"en"` | Language for the subject and bullet details (`en`, `pt-BR`, `es`, `fr`, `it`, `de`). |
 | `maxSubjectLength` | `number` | `72` | Maximum length of the subject line. |
-| `detailCount.min` | `number` | `2` | Minimum number of detail bullets. |
-| `detailCount.max` | `number` | `4` | Maximum number of detail bullets. |
+| `detailCount.min` | `number` | `2` | Minimum number of detail bullets (0–10). Set 0 to allow a subject-only message. |
+| `detailCount.max` | `number` | `4` | Maximum number of detail bullets (0–10). Set 0 to omit detail bullets. |
 | `bodySeparator` | `select` | `"blank"` | Blank line (`blank`) or a line containing only `-` (`dash`) between subject and details. |
 | `scope.allow` | `confirm` | `true` | Allow `(scope)` in the subject. |
 | `scope.autoDetect` | `confirm` | `true` | Infer a scope from changed files/modules when it is obvious. |
 | `imperativeMood` | `confirm` | `true` | Use imperative form in the configured language when possible. |
 
 Commit types always remain in English. See [docs/CONFIG.md](docs/CONFIG.md) for the complete generated option table.
+
+For small commits, explicitly opt into optional details using `node <skill-dir>/scripts/configure.mjs --set detailCount.min=0`. Set both minimum and maximum to 0 for subject-only messages. Existing settings and the default 2–4 details remain unchanged.
 
 ## Examples
 

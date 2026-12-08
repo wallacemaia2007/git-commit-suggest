@@ -1,21 +1,10 @@
 #!/usr/bin/env node
 import fs from "node:fs";
-import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { getDefaultConfig, validateConfig } from "./options.mjs";
+import { getDefaultConfig } from "./options.mjs";
+import { readSavedConfig } from "./saved-config.mjs";
 
 const scriptPath = fs.realpathSync(fileURLToPath(import.meta.url));
-const skillDirectory = path.dirname(path.dirname(scriptPath));
-
-function readConfig() {
-  const configFile = path.join(skillDirectory, "config.json");
-  if (!fs.existsSync(configFile)) throw new Error("A configuração ainda não foi concluída. Execute configure.mjs antes de validar.");
-  const stored = JSON.parse(fs.readFileSync(configFile, "utf8"));
-  if (stored.setupCompleted !== true) throw new Error("A configuração ainda não foi concluída. Execute configure.mjs antes de validar.");
-  const { config, errors } = validateConfig(stored);
-  if (errors.length) throw new Error("A configuração contém valores inválidos. Execute configure.mjs para corrigi-la.");
-  return config;
-}
 
 export function validateMessage(message, config = getDefaultConfig()) {
   const errors = [];
@@ -53,7 +42,7 @@ export function validateMessage(message, config = getDefaultConfig()) {
       errors.push(`Use de ${config.detailCount.min} a ${config.detailCount.max} bullets (recebidos: ${bullets.length}).`);
     }
     if (bullets.some(line => line.slice(2).trim().length === 0)) errors.push("Os bullets não podem estar vazios.");
-  } else {
+  } else if (config.detailCount.min > 0) {
     errors.push(`Inclua de ${config.detailCount.min} a ${config.detailCount.max} bullets de detalhes.`);
   }
 
@@ -64,7 +53,7 @@ async function main() {
   try {
     const input = process.argv.slice(2).join(" ") || fs.readFileSync(0, "utf8");
     if (!input.trim()) throw new Error("Informe uma mensagem como argumento ou pela entrada padrão (stdin).");
-    const result = validateMessage(input, readConfig());
+    const result = validateMessage(input, readSavedConfig());
     if (result.valid) {
       console.log("Mensagem válida para a configuração atual.");
       return;

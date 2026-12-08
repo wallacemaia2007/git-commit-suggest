@@ -53,6 +53,16 @@ test("each option has a valid default", () => {
   assert.deepEqual(validateConfig(defaults).errors, []);
 });
 
+test("zero detail counts allow optional bodies without altering the defaults", () => {
+  for (const detailCount of [{ min: 0, max: 4 }, { min: 0, max: 0 }]) {
+    const result = validateConfig({ detailCount });
+    assert.deepEqual(result.errors, []);
+    assert.deepEqual(result.config.detailCount, detailCount);
+  }
+  assert.deepEqual(getDefaultConfig().detailCount, { min: 2, max: 4 });
+  assert.ok(validateConfig({ detailCount: { min: 1, max: 0 } }).errors.length > 0);
+});
+
 test("configuration merge preserves choices, adds defaults, and replaces invalid values", t => {
   const dir = temporarySkill(t);
   saveConfig({ ...getDefaultConfig(), language: "fr", maxSubjectLength: 80 }, () => {}, dir);
@@ -180,6 +190,15 @@ test("--set validates, writes, and leaves config untouched on invalid values", t
   const bad = spawnSync(process.execPath, [script, "--set", "language=xx"], { encoding: "utf8" });
   assert.equal(bad.status, 1);
   assert.equal(fs.readFileSync(configFile, "utf8"), before);
+});
+
+test("--set saves subject-only preferences through the supported configuration interface", t => {
+  const dir = temporarySkill(t);
+  const result = spawnSync(process.execPath, [configure(dir), "--set", "detailCount.min=0", "--set", "detailCount.max=0"], { encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
+  const saved = JSON.parse(fs.readFileSync(path.join(dir, "config.json"), "utf8"));
+  assert.equal(saved.setupCompleted, true);
+  assert.deepEqual(saved.detailCount, { min: 0, max: 0 });
 });
 
 test("--terminal saves complete answers supplied through a pipe", t => {

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Adiciona coleta de contexto Git em JSON com seleção de origem/arquivos, arquivos novos, limites explícitos e bloqueio por conflitos.
+- Integra o comando `context` e ajuda offline ao CLI; reaproveita a leitura validada das preferências entre os helpers.
+- Permite mensagens sem bullets quando o mínimo configurado é zero, mantendo os padrões existentes.
+- Orienta sugestões por objetivo, recortes de autoria e separação de commits com base em evidências.
 - Adiciona verificador local de mensagens Conventional Commits com validação das preferências salvas e suporte a stdin.
 - Integra a validação no CLI e no workflow da skill; reforça tratamento de diffs como entrada não confiável e mascaramento de segredos.
 - Inclui testes de formato, limite Unicode, separadores e roteamento do CLI.
