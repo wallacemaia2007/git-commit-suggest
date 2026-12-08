@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "docs-tests-005",
+  "allowedTypes": [
+    "docs"
+  ],
+  "expectedFacts": [
+    "Expand the pytester basetemp changelog explanation to describe per-test directories, deletion of artifacts from earlier failing tests under the shared directory, and applicability to --runpytest=subprocess."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Implements temporary-directory isolation.",
+    "Changes subprocess execution.",
+    "Adds a regression test."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

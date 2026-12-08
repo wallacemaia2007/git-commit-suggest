@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "node-008",
+  "allowedTypes": [
+    "docs"
+  ],
+  "expectedFacts": [
+    "Remove the 'back' redirect explanation from res.location documentation.",
+    "Correct the res.location('/foo/bar') example's stray period."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Removes runtime support for the 'back' value.",
+    "Changes Location header handling."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

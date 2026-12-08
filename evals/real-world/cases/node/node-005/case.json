@@ -1,0 +1,42 @@
+{
+  "id": "node-005",
+  "category": "node",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/expressjs/express",
+    "revision": "9efc29e280018dafc1f0617f3a3d28f4e463b7be",
+    "parent": "2717ae3cbf2bdc3f946d22ea6a4e0b5bd438b87b",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/expressjs--express-8-LICENSE",
+        "sourceUrl": "https://github.com/expressjs/express/blob/9efc29e280018dafc1f0617f3a3d28f4e463b7be/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "lib/response.js"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 1,
+    "diffSha256": "b53b51e1ad1cc7a3fa985dace6b67a2edb08887b0bdc9bf46ed5fc2b3dbc96fa"
+  },
+  "originalCommit": {
+    "url": "https://github.com/expressjs/express/commit/9efc29e280018dafc1f0617f3a3d28f4e463b7be",
+    "message": "docs: fix pass-through typos (#7509)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

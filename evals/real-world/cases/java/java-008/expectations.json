@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "java-008",
+  "allowedTypes": [
+    "test",
+    "refactor"
+  ],
+  "expectedFacts": [
+    "Assert rejectTasksWhenLimitReached through the executor's concurrencyThrottle concurrencyAccessTimeout value of 0L.",
+    "Add a typed helper for assertions on ConcurrencyThrottleSupport."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes production task rejection or timeout behavior.",
+    "Adds or changes executor concurrency limits."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

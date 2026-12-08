@@ -1,0 +1,46 @@
+{
+  "id": "java-001",
+  "category": "java",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/spring-projects/spring-boot",
+    "revision": "7964c819147445b9dfae2591623376374e1ba63d",
+    "parent": "407dc8d643ae193598f50a6d63ced059685dfac7",
+    "license": "Apache-2.0",
+    "licenseFiles": [
+      {
+        "file": "licenses/spring-projects--spring-boot-1-LICENSE",
+        "sourceUrl": "https://github.com/spring-projects/spring-boot/blob/7964c819147445b9dfae2591623376374e1ba63d/LICENSE"
+      },
+      {
+        "file": "licenses/spring-projects--spring-boot-2-NOTICE",
+        "sourceUrl": "https://github.com/spring-projects/spring-boot/blob/7964c819147445b9dfae2591623376374e1ba63d/NOTICE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "buildSrc/src/main/java/org/springframework/boot/build/bom/bomr/UpgradeBom.java"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 2,
+    "deletions": 3,
+    "diffSha256": "72f475c622595e6fd5d4336683e8dd980376616b8795b70b897f4be6139da559"
+  },
+  "originalCommit": {
+    "url": "https://github.com/spring-projects/spring-boot/commit/7964c819147445b9dfae2591623376374e1ba63d",
+    "message": "Use release train versions when moving to snapshots",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

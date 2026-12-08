@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "docs-tests-010",
+  "allowedTypes": [
+    "docs"
+  ],
+  "expectedFacts": [
+    "Add a changelog fragment describing restoration of loggers' original disabled state after --log-disable runs so later pytest.main calls can capture logs."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Implements logger state restoration.",
+    "Changes logging capture code.",
+    "Adds tests."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

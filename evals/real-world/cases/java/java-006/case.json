@@ -1,0 +1,46 @@
+{
+  "id": "java-006",
+  "category": "java",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/spring-projects/spring-boot",
+    "revision": "b1e07dc14a93c540172b180949e052ba715ccbba",
+    "parent": "095c7be649ee0786450de1296518a45866e3ae7e",
+    "license": "Apache-2.0",
+    "licenseFiles": [
+      {
+        "file": "licenses/spring-projects--spring-boot-3-LICENSE",
+        "sourceUrl": "https://github.com/spring-projects/spring-boot/blob/b1e07dc14a93c540172b180949e052ba715ccbba/LICENSE"
+      },
+      {
+        "file": "licenses/spring-projects--spring-boot-4-NOTICE",
+        "sourceUrl": "https://github.com/spring-projects/spring-boot/blob/b1e07dc14a93c540172b180949e052ba715ccbba/NOTICE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "build-plugin/spring-boot-antlib/src/main/java/org/springframework/boot/ant/package-info.java"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 2,
+    "deletions": 1,
+    "diffSha256": "e24726a132165d94b1ac051bfbe6dc19571a69a2e83fcf52500cd1ac60cbadd9"
+  },
+  "originalCommit": {
+    "url": "https://github.com/spring-projects/spring-boot/commit/b1e07dc14a93c540172b180949e052ba715ccbba",
+    "message": "Refine source code headers",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

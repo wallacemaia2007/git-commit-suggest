@@ -1,0 +1,13 @@
+diff --git "a/buildSrc/src/main/java/org/springframework/boot/build/LegalResources.java" "b/buildSrc/src/main/java/org/springframework/boot/build/LegalResources.java"
+--- "a/buildSrc/src/main/java/org/springframework/boot/build/LegalResources.java"
++++ "b/buildSrc/src/main/java/org/springframework/boot/build/LegalResources.java"
+@@ -42,8 +42,7 @@ void extractResources() throws IOException {
+ 		if (getBuildType().get() == BuildType.COMMERCIAL) {
+ 			Path commercialAssets = root.resolve(".build").resolve("commercial");
+ 			license = readString(commercialAssets.resolve("foundation-agreement"));
+-			String noticePreamble = Files.readString(commercialAssets.resolve("notice-preamble"),
+-					StandardCharsets.UTF_8);
++			String noticePreamble = readString(commercialAssets.resolve("notice-preamble"));
+ 			notice = notice.replaceFirst("(?s)^.*\\(https://spring.io/\\)\\.\n", noticePreamble);
+ 		}
+ 		Files.writeString(destination.resolve("LICENSE"), license, StandardCharsets.UTF_8);

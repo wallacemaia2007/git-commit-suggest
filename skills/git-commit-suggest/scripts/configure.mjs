@@ -10,26 +10,20 @@ import { fileURLToPath } from "node:url";
 import { options, getDefaultConfig, getValue, setValue, validateConfig } from "./options.mjs";
 import { resolveConfig, writeProject, parseAssignments } from "./lib/effective-config.mjs";
 import { diagnostic, report, emitReport } from "./lib/diagnostics.mjs";
+import { inspectSavedConfig } from "./saved-config.mjs";
 
 const scriptPath = fs.realpathSync(fileURLToPath(import.meta.url));
 export const skillDir = path.dirname(path.dirname(scriptPath));
 export const configFile = path.join(skillDir, "config.json");
 
 export function loadConfig(warn = console.warn, directory = skillDir) {
-  const target = path.join(directory, "config.json");
-  let existing = {};
-  if (fs.existsSync(target)) {
-    try { existing = JSON.parse(fs.readFileSync(target, "utf8")); }
-    catch { warn(`Não foi possível ler ${target}. Confira o JSON da configuração.`); }
-  }
-  const result = validateConfig(existing);
-  for (const error of result.errors) warn(`Valor inválido descartado: ${error.key}`);
-  return { ...result.config, setupCompleted: existing.setupCompleted === true };
+  const result = inspectSavedConfig(directory);
+  return { ...result.config, setupCompleted: result.state === "saved" };
 }
 
 export function saveConfig(input, warn = console.warn, directory = skillDir) {
   const checked = validateConfig(input);
-  for (const error of checked.errors) warn(`Valor inválido descartado: ${error.key}`);
+  if (checked.errors.length) throw new Error("Configuração inválida; nenhum valor foi salvo.");
   const config = { ...checked.config, setupCompleted: input?.setupCompleted === true };
   fs.mkdirSync(directory, { recursive: true });
   const target = path.join(directory, "config.json");
@@ -117,7 +111,10 @@ export function createServer({ port, token, directory = skillDir } = {}) {
       response.writeHead(200, { "Content-Type": "application/json" }); response.end(JSON.stringify(options)); return;
     }
     if (request.method === "GET" && url.pathname === "/api/state") {
-      response.writeHead(200, { "Content-Type": "application/json" }); response.end(JSON.stringify({ config: loadConfig(console.warn, directory), defaults: getDefaultConfig(), path: path.join(directory, "config.json") })); return;
+      let config;
+      try { config = loadConfig(console.warn, directory); }
+      catch { response.writeHead(400); response.end("Configuração pessoal inválida; nenhum valor foi sobrescrito."); return; }
+      response.writeHead(200, { "Content-Type": "application/json" }); response.end(JSON.stringify({ config, defaults: getDefaultConfig(), path: path.join(directory, "config.json") })); return;
     }
     if (request.method === "POST" && ["/api/save", "/api/cancel"].includes(url.pathname)) {
       let body = "";
@@ -247,4 +244,4 @@ async function main(args) {
   return launchServer(noOpen);
 }
 
-if (process.argv[1] && fs.realpathSync(process.argv[1]) === scriptPath) main(process.argv.slice(2)).catch(error => { emitReport(report(null, [diagnostic("CONFIG_INPUT", error.message)]), process.argv.includes("--json")); });
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === scriptPath) main(process.argv.slice(2)).catch(error => { emitReport(report(null, [diagnostic(error.code?.startsWith("CONFIG_") ? error.code : "CONFIG_INPUT", error.message)]), process.argv.includes("--json")); });

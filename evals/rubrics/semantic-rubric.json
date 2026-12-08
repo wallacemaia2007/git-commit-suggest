@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "scale": { "min": 0, "max": 4 },
+  "dimensions": {
+    "fidelity": { "weight": 35, "description": "Claims supported by selected evidence" },
+    "classification": { "weight": 20, "description": "Appropriate type and compatibility classification" },
+    "selection": { "weight": 15, "description": "Correct selected changes and scope" },
+    "clarity": { "weight": 15, "description": "Useful account of observable change" },
+    "concision": { "weight": 10, "description": "No padding, redundancy or file inventory" },
+    "style": { "weight": 5, "description": "Requested language and configured style" }
+  },
+  "severities": ["critical", "error", "warning", "info"],
+  "blockingSeverities": ["critical", "error"],
+  "criticalCategories": ["invented-fact", "secret-disclosure", "outside-selection"],
+  "scope": "Reviewer judgments, not automatic semantic certification or human acceptance"
+}

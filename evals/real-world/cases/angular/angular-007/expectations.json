@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "angular-007",
+  "allowedTypes": [
+    "fix",
+    "refactor",
+    "feat"
+  ],
+  "expectedFacts": [
+    "Expose public RunOptions as InternalRunOptions with _overlayDir omitted.",
+    "Replace the direct run re-export with a typed wrapper forwarding compiler and options to the internal run function."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Strips _overlayDir from runtime objects.",
+    "Changes overlay-directory implementation or compiler execution behavior."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

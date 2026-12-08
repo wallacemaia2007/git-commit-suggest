@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "devops-002",
+  "allowedTypes": [
+    "ci",
+    "chore",
+    "fix"
+  ],
+  "expectedFacts": [
+    "Switch Codecov authentication from CODECOV_TOKEN to use_oidc: true and give the test job contents: read and id-token: write permissions."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Deletes the repository's CODECOV_TOKEN secret.",
+    "Changes coverage collection.",
+    "Coverage upload succeeded."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "monorepo-002",
+  "allowedTypes": [
+    "perf",
+    "refactor",
+    "fix"
+  ],
+  "expectedFacts": [
+    "Read root tsconfig customConditions directly with readJsonFile when the config has no extends property, falling back to readTsConfigOptions for inherited or unreadable configurations, while retaining string filtering and caching."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Provides a measured startup speedup.",
+    "Eliminates all TypeScript compiler loads.",
+    "Changes TypeScript's config inheritance semantics."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

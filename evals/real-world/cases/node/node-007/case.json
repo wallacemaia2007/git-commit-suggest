@@ -1,0 +1,42 @@
+{
+  "id": "node-007",
+  "category": "node",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/expressjs/express",
+    "revision": "9a34acf03cb818ff3f8bc40e44176e277a25cbb9",
+    "parent": "3ce6d0eb86e9d93529ff3191c6bb5db8ce6e72c8",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/expressjs--express-8-LICENSE",
+        "sourceUrl": "https://github.com/expressjs/express/blob/9a34acf03cb818ff3f8bc40e44176e277a25cbb9/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "test/res.send.js"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 15,
+    "deletions": 0,
+    "diffSha256": "04d987b6faad61a415119901d9153710c768ecb103abcdbda22cb12a3ad673e9"
+  },
+  "originalCommit": {
+    "url": "https://github.com/expressjs/express/commit/9a34acf03cb818ff3f8bc40e44176e277a25cbb9",
+    "message": "fix(res.send): preserve ETag generation with Transfer-Encoding (#7459)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

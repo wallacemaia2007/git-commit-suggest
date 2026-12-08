@@ -1,0 +1,42 @@
+{
+  "id": "docs-tests-007",
+  "category": "docs-tests",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/pytest-dev/pytest",
+    "revision": "c04305d82d23fba9f9a9440b61f999eaeac03e87",
+    "parent": "98b6887efeeb73a0b0e3703c4e313824183a7f8a",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/pytest-dev--pytest-12-LICENSE",
+        "sourceUrl": "https://github.com/pytest-dev/pytest/blob/c04305d82d23fba9f9a9440b61f999eaeac03e87/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "changelog/15412.bugfix.rst"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 0,
+    "diffSha256": "4d17f04443d4cd65512124b755b4a044dbcadb9762b1971b24e38879cc32a4bb"
+  },
+  "originalCommit": {
+    "url": "https://github.com/pytest-dev/pytest/commit/c04305d82d23fba9f9a9440b61f999eaeac03e87",
+    "message": "approx: don't require abs() for non-numeric values when rel is passed (#15486)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "python-008",
+  "allowedTypes": [
+    "feat",
+    "fix"
+  ],
+  "expectedFacts": [
+    "Add a setupmethod query route shortcut that calls _method_route with QUERY and document it as added in 3.2."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes method dispatch in views.py.",
+    "Adds QUERY tests.",
+    "Implements QUERY request parsing."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

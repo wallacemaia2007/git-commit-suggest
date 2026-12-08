@@ -1,0 +1,15 @@
+diff --git "a/buildSrc/src/test/java/org/springframework/boot/build/bom/bomr/version/ArtifactVersionDependencyVersionTests.java" "b/buildSrc/src/test/java/org/springframework/boot/build/bom/bomr/version/ArtifactVersionDependencyVersionTests.java"
+--- "a/buildSrc/src/test/java/org/springframework/boot/build/bom/bomr/version/ArtifactVersionDependencyVersionTests.java"
++++ "b/buildSrc/src/test/java/org/springframework/boot/build/bom/bomr/version/ArtifactVersionDependencyVersionTests.java"
+@@ -116,6 +116,11 @@ void isSnapshotForWhenNotSnapshotShouldReturnFalse() {
+ 		assertThat(version("1.10.1-M1").isSnapshotFor(version("1.10.1"))).isFalse();
+ 	}
+ 
++	@Test
++	void isSnapshotForWhenSnapshotForMultipleComponentsReleaseShouldReturnFalse() {
++		assertThat(version("1.10.2-SNAPSHOT").isSnapshotFor(DependencyVersion.parse("1.10.2.1"))).isFalse();
++	}
++
+ 	private ArtifactVersionDependencyVersion version(String version) {
+ 		return ArtifactVersionDependencyVersion.parse(version);
+ 	}

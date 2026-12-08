@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "devops-007",
+  "allowedTypes": [
+    "ci",
+    "chore",
+    "build"
+  ],
+  "expectedFacts": [
+    "Update docker/setup-qemu-action in the e2e workflow from v4.2.0 to v4.3.0."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Specifies an installed QEMU version.",
+    "Changes Docker Buildx setup.",
+    "E2E tests passed."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

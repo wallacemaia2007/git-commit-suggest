@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "node-009",
+  "allowedTypes": [
+    "feat",
+    "fix"
+  ],
+  "expectedFacts": [
+    "Allow QUERY requests through req.fresh's HTTP-method gate alongside GET and HEAD.",
+    "Update the comment listing methods eligible for weak freshness validation."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Adds complete QUERY routing or request-body support.",
+    "Changes status-code eligibility or freshness comparison logic."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

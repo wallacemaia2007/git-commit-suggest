@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "node-005",
+  "allowedTypes": [
+    "docs"
+  ],
+  "expectedFacts": [
+    "Correct 'though' to 'through' in documentation describing the mime.contentType fallback."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes MIME lookup or the application/octet-stream fallback."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

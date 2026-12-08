@@ -1,0 +1,42 @@
+{
+  "id": "node-001",
+  "category": "node",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/expressjs/express",
+    "revision": "1c6f1b0fe4000977b9a7b4f34097e4d527dd9824",
+    "parent": "0dee2c52c7c873498f8ed7d8ee4ddd0a04d3ada8",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/expressjs--express-8-LICENSE",
+        "sourceUrl": "https://github.com/expressjs/express/blob/1c6f1b0fe4000977b9a7b4f34097e4d527dd9824/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "test/view.js"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 12,
+    "deletions": 0,
+    "diffSha256": "78ea4b810097c4e6c5afe3aa7475b58184dd297030a79550f6163a612285792b"
+  },
+  "originalCommit": {
+    "url": "https://github.com/expressjs/express/commit/1c6f1b0fe4000977b9a7b4f34097e4d527dd9824",
+    "message": "test: expand coverage for request, response and view behavior (#7112)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

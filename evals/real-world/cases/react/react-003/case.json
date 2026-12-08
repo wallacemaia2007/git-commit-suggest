@@ -1,0 +1,42 @@
+{
+  "id": "react-003",
+  "category": "react",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/vercel/next.js",
+    "revision": "a2f43747c48de4711b1f232c5fa8bbf2b72d4b4f",
+    "parent": "6e90f5efae64628f41db0fb42b874f4adc493313",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/vercel--next.js-7-license.md",
+        "sourceUrl": "https://github.com/vercel/next.js/blob/a2f43747c48de4711b1f232c5fa8bbf2b72d4b4f/license.md"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "test/unit/agentic-upgrade-prompts.test.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 2,
+    "deletions": 2,
+    "diffSha256": "994b9a9c9f6a5cdf78ed4a57aca9488db85f9a0c5a5541fd542f3c96cd505f63"
+  },
+  "originalCommit": {
+    "url": "https://github.com/vercel/next.js/commit/a2f43747c48de4711b1f232c5fa8bbf2b72d4b4f",
+    "message": "test: avoid version collision in agentic-upgrade-prompts test (#103031)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

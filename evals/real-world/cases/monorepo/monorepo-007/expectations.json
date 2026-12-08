@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "monorepo-007",
+  "allowedTypes": [
+    "fix",
+    "refactor"
+  ],
+  "expectedFacts": [
+    "Resolve the configured tsConfig path against options.root before reading importHelpers in GeneratePackageJsonPlugin."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes how readTsConfig parses configuration.",
+    "Updates generated package JSON unconditionally.",
+    "Adds tests."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

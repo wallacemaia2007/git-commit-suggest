@@ -1,0 +1,42 @@
+{
+  "id": "devops-007",
+  "category": "devops",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/docker/build-push-action",
+    "revision": "74033316e370a434d8f46ca8d0f376553d2c982c",
+    "parent": "2ca78c6bec76527009825f31aae0532b4d40d820",
+    "license": "Apache-2.0",
+    "licenseFiles": [
+      {
+        "file": "licenses/docker--build-push-action-10-LICENSE",
+        "sourceUrl": "https://github.com/docker/build-push-action/blob/74033316e370a434d8f46ca8d0f376553d2c982c/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      ".github/workflows/.e2e-run.yml"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 1,
+    "diffSha256": "566cf46467893137a528d25cb0379bae84ab2d2779170d5e94993425bd99be69"
+  },
+  "originalCommit": {
+    "url": "https://github.com/docker/build-push-action/commit/74033316e370a434d8f46ca8d0f376553d2c982c",
+    "message": "chore(deps): Bump docker/setup-qemu-action from 4.2.0 to 4.3.0",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

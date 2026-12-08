@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "java-007",
+  "allowedTypes": [
+    "fix",
+    "build",
+    "chore"
+  ],
+  "expectedFacts": [
+    "Add uppercase NOTICE to the names ignored when checking classpath contents for conflicts."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Ignores all notice filenames case-insensitively.",
+    "Changes dependency resolution."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

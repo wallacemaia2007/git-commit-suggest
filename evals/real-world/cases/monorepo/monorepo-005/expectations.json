@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "monorepo-005",
+  "allowedTypes": [
+    "chore",
+    "build",
+    "fix"
+  ],
+  "expectedFacts": [
+    "Add NX_NATIVE_EXPERIMENT to an environment-variable list in nx.json."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Enables the native experiment by default.",
+    "Specifies the containing list's hashing or propagation semantics.",
+    "Implements the native experiment."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

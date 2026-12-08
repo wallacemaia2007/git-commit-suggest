@@ -1,0 +1,46 @@
+{
+  "id": "java-003",
+  "category": "java",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/spring-projects/spring-boot",
+    "revision": "51814da1fe7b5fa54363cf8a07fc2b9613224c4c",
+    "parent": "443ee5d6cb1be860f9088461a6148ac58e370811",
+    "license": "Apache-2.0",
+    "licenseFiles": [
+      {
+        "file": "licenses/spring-projects--spring-boot-1-LICENSE",
+        "sourceUrl": "https://github.com/spring-projects/spring-boot/blob/51814da1fe7b5fa54363cf8a07fc2b9613224c4c/LICENSE"
+      },
+      {
+        "file": "licenses/spring-projects--spring-boot-2-NOTICE",
+        "sourceUrl": "https://github.com/spring-projects/spring-boot/blob/51814da1fe7b5fa54363cf8a07fc2b9613224c4c/NOTICE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "buildSrc/src/main/java/org/springframework/boot/build/bom/bomr/ReleaseSchedule.java"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 10,
+    "deletions": 6,
+    "diffSha256": "dd9ad43b50fb7613ecbec1ea5aa58baff342ceae3914b968dfc126016150e426"
+  },
+  "originalCommit": {
+    "url": "https://github.com/spring-projects/spring-boot/commit/51814da1fe7b5fa54363cf8a07fc2b9613224c4c",
+    "message": "Consider release schedule when moving to snapshots for commercial builds",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

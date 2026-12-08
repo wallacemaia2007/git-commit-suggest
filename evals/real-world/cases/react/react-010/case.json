@@ -1,0 +1,42 @@
+{
+  "id": "react-010",
+  "category": "react",
+  "split": "holdout",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/vercel/next.js",
+    "revision": "84f7ba49a85b40e1bb9b0cc065f4197c8a4d1f76",
+    "parent": "d28c7eb1ef1ab5612e38c96f4f2febe39f32f707",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/vercel--next.js-7-license.md",
+        "sourceUrl": "https://github.com/vercel/next.js/blob/84f7ba49a85b40e1bb9b0cc065f4197c8a4d1f76/license.md"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "test/e2e/turbopack-emit-collect/index.test.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 1,
+    "diffSha256": "31880808eef56239189fe78111a39a73a2e8667ce64f026bdadc4a7c98c87729"
+  },
+  "originalCommit": {
+    "url": "https://github.com/vercel/next.js/commit/84f7ba49a85b40e1bb9b0cc065f4197c8a4d1f76",
+    "message": "Enable lazy dynamic imports by default in development (#102863)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

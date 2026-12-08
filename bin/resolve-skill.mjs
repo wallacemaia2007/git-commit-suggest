@@ -1,4 +1,10 @@
 import path from "node:path";
+import fs from "node:fs";
+
+function canonical(directory) {
+  try { return fs.realpathSync.native(directory); }
+  catch { return path.resolve(directory); }
+}
 
 const defaultDirectories = [".claude/skills", ".agents/skills", ".cursor/skills", ".codex/skills"];
 const agentDirectories = {
@@ -9,13 +15,14 @@ const agentDirectories = {
 
 export function findConfigureScript({ agent, global = false, cwd, home, exists, projectRoot }) {
   if (typeof exists !== "function") throw new TypeError("exists must be a function");
-  const projectBases = [cwd];
+  const projectBases = [canonical(cwd)];
   if (projectRoot) {
-    const boundary = path.resolve(projectRoot);
-    let current = path.resolve(cwd);
+    const boundary = canonical(projectRoot);
+    let current = canonical(cwd);
     while (current !== boundary && path.dirname(current) !== current) {
       current = path.dirname(current);
-      if (path.relative(boundary, current).startsWith("..")) break;
+      const relative = path.relative(boundary, current);
+      if (relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) break;
       projectBases.push(current);
     }
   }

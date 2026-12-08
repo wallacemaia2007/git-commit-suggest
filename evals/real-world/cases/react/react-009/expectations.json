@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "react-009",
+  "allowedTypes": [
+    "test",
+    "chore"
+  ],
+  "expectedFacts": [
+    "Delete the patterns.js test-fixture module exporting PATTERN as /bot/i from the local-reexport-import-shared unused-imports scenario."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes bot detection in application code.",
+    "Implements unused-import removal or proves the module was unused."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "java-010",
+  "category": "java",
+  "split": "holdout",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/spring-projects/spring-boot",
+    "revision": "7ff905921cb609a7a7a5f00f5e2eada0658262ec",
+    "parent": "a3469712d2f95276ded963e6d259117b5e8fdf60",
+    "license": "Apache-2.0",
+    "licenseFiles": [
+      {
+        "file": "licenses/spring-projects--spring-boot-3-LICENSE",
+        "sourceUrl": "https://github.com/spring-projects/spring-boot/blob/7ff905921cb609a7a7a5f00f5e2eada0658262ec/LICENSE.txt"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "core/spring-boot/src/test/java/org/springframework/boot/logging/StandardStackTracePrinterTests.java"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 9,
+    "deletions": 4,
+    "diffSha256": "df4f3029caee07ccf968f9e2db9f0f0e371cad81eb6a34555f500f38ec591b00"
+  },
+  "originalCommit": {
+    "url": "https://github.com/spring-projects/spring-boot/commit/7ff905921cb609a7a7a5f00f5e2eada0658262ec",
+    "message": "Polish 'Fix stack trace truncation at maximum length boundaries'",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

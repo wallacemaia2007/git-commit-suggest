@@ -1,0 +1,42 @@
+{
+  "id": "react-006",
+  "category": "react",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/vercel/next.js",
+    "revision": "2954bd25a2860c3421c1343f07e76109f7acf181",
+    "parent": "7ad7f7130b8454c3f1f8b931278df0f34d98ab08",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/vercel--next.js-7-license.md",
+        "sourceUrl": "https://github.com/vercel/next.js/blob/2954bd25a2860c3421c1343f07e76109f7acf181/license.md"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "test/development/app-dir/request-insights-bundler-config/app/page.tsx"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 3,
+    "deletions": 0,
+    "diffSha256": "5ca73de0c6f436612536dee2f06831f1ea1e1f13e8794809e2ee2c0fbbc0ce5d"
+  },
+  "originalCommit": {
+    "url": "https://github.com/vercel/next.js/commit/2954bd25a2860c3421c1343f07e76109f7acf181",
+    "message": "Accept bundler-specific config in Request Insights dev server discovery (#103007)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

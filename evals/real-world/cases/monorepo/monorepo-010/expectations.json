@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "monorepo-010",
+  "allowedTypes": [
+    "docs",
+    "chore",
+    "feat"
+  ],
+  "expectedFacts": [
+    "Add @cdwr/nx-payload with its description and repository URL to the approved community plugin catalog."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Implements or installs the Payload plugin.",
+    "Adds actual Payload CMS application generation code.",
+    "Validates the plugin's advertised features."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

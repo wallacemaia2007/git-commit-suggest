@@ -30,7 +30,7 @@ test("project configuration resolves from subdirectories and CI ignores personal
   assert.equal(result.mode, "ci");
   assert.equal(result.config.language, "de");
   assert.equal(result.origins.maxSubjectLength, "defaults");
-  assert.throws(() => resolveConfig({ cwd, personalDirectory: temporary(t) }), /configuração ainda não/);
+  assert.equal(resolveConfig({ cwd, personalDirectory: temporary(t) }).personalState, "absent");
 });
 
 test("scope mappings respect declaration order, ambiguity, policy and disabled detection", t => {

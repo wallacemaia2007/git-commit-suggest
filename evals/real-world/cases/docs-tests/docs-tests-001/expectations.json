@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "docs-tests-001",
+  "allowedTypes": [
+    "docs"
+  ],
+  "expectedFacts": [
+    "Add a changelog fragment noting documentation about why OutcomeException derives from BaseException."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes OutcomeException inheritance.",
+    "Adds the explanatory documentation itself.",
+    "Changes exception handling behavior."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

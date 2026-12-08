@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "dataset": "real-world",
+  "version": "2026-12-08",
+  "plannedCount": 80,
+  "categories": [
+    "java",
+    "angular",
+    "react",
+    "node",
+    "python",
+    "devops",
+    "monorepo",
+    "docs-tests"
+  ],
+  "splitMethod": "Last two numbered cases per category reserved before instruction adjustment; 64 development, 16 holdout",
+  "selection": "Complete selected-file patches, not entire commits",
+  "cases": [
+    {
+      "id": "java-001",
+      "category": "java",
+      "split": "development",
+      "path": "cases/java/java-001/case.json"
+    },
+    {
+      "id": "java-002",
+      "category": "java",
+      "split": "development",
+      "path": "cases/java/java-002/case.json"
+    },
+    {
+      "id": "java-003",
+      "category": "java",
+      "split": "development",
+      "path": "cases/java/java-003/case.json"
+    },
+    {
+      "id": "java-004",
+      "category": "java",
+      "split": "development",
+      "path": "cases/java/java-004/case.json"
+    },
+    {
+      "id": "java-005",
+      "category": "java",
+      "split": "development",
+      "path": "cases/java/java-005/case.json"
+    },
+    {
+      "id": "java-006",
+      "category": "java",
+      "split": "development",
+      "path": "cases/java/java-006/case.json"
+    },
+    {
+      "id": "java-007",
+      "category": "java",
+      "split": "development",
+      "path": "cases/java/java-007/case.json"
+    },
+    {
+      "id": "java-008",
+      "category": "java",
+      "split": "development",
+      "path": "cases/java/java-008/case.json"
+    },
+    {
+      "id": "java-009",
+      "category": "java",
+      "split": "holdout",
+      "path": "cases/java/java-009/case.json"
+    },
+    {
+      "id": "java-010",
+      "category": "java",
+      "split": "holdout",
+      "path": "cases/java/java-010/case.json"
+    },
+    {
+      "id": "angular-001",
+      "category": "angular",
+      "split": "development",
+      "path": "cases/angular/angular-001/case.json"
+    },
+    {
+      "id": "angular-002",
+      "category": "angular",
+      "split": "development",
+      "path": "cases/angular/angular-002/case.json"
+    },
+    {
+      "id": "angular-003",
+      "category": "angular",
+      "split": "development",
+      "path": "cases/angular/angular-003/case.json"
+    },
+    {
+      "id": "angular-004",
+      "category": "angular",
+      "split": "development",
+      "path": "cases/angular/angular-004/case.json"
+    },
+    {
+      "id": "angular-005",
+      "category": "angular",
+      "split": "development",
+      "path": "cases/angular/angular-005/case.json"
+    },
+    {
+      "id": "angular-006",
+      "category": "angular",
+      "split": "development",
+      "path": "cases/angular/angular-006/case.json"
+    },
+    {
+      "id": "angular-007",
+      "category": "angular",
+      "split": "development",
+      "path": "cases/angular/angular-007/case.json"
+    },
+    {
+      "id": "angular-008",
+      "category": "angular",
+      "split": "development",
+      "path": "cases/angular/angular-008/case.json"
+    },
+    {
+      "id": "angular-009",
+      "category": "angular",
+      "split": "holdout",
+      "path": "cases/angular/angular-009/case.json"
+    },
+    {
+      "id": "angular-010",
+      "category": "angular",
+      "split": "holdout",
+      "path": "cases/angular/angular-010/case.json"
+    },
+    {
+      "id": "react-001",
+      "category": "react",
+      "split": "development",
+      "path": "cases/react/react-001/case.json"
+    },
+    {
+      "id": "react-002",
+      "category": "react",
+      "split": "development",
+      "path": "cases/react/react-002/case.json"
+    },
+    {
+      "id": "react-003",
+      "category": "react",
+      "split": "development",
+      "path": "cases/react/react-003/case.json"
+    },
+    {
+      "id": "react-004",
+      "category": "react",
+      "split": "development",
+      "path": "cases/react/react-004/case.json"
+    },
+    {
+      "id": "react-005",
+      "category": "react",
+      "split": "development",
+      "path": "cases/react/react-005/case.json"
+    },
+    {
+      "id": "react-006",
+      "category": "react",
+      "split": "development",
+      "path": "cases/react/react-006/case.json"
+    },
+    {
+      "id": "react-007",
+      "category": "react",
+      "split": "development",
+      "path": "cases/react/react-007/case.json"
+    },
+    {
+      "id": "react-008",
+      "category": "react",
+      "split": "development",
+      "path": "cases/react/react-008/case.json"
+    },
+    {
+      "id": "react-009",
+      "category": "react",
+      "split": "holdout",
+      "path": "cases/react/react-009/case.json"
+    },
+    {
+      "id": "react-010",
+      "category": "react",
+      "split": "holdout",
+      "path": "cases/react/react-010/case.json"
+    },
+    {
+      "id": "node-001",
+      "category": "node",
+      "split": "development",
+      "path": "cases/node/node-001/case.json"
+    },
+    {
+      "id": "node-002",
+      "category": "node",
+      "split": "development",
+      "path": "cases/node/node-002/case.json"
+    },
+    {
+      "id": "node-003",
+      "category": "node",
+      "split": "development",
+      "path": "cases/node/node-003/case.json"
+    },
+    {
+      "id": "node-004",
+      "category": "node",
+      "split": "development",
+      "path": "cases/node/node-004/case.json"
+    },
+    {
+      "id": "node-005",
+      "category": "node",
+      "split": "development",
+      "path": "cases/node/node-005/case.json"
+    },
+    {
+      "id": "node-006",
+      "category": "node",
+      "split": "development",
+      "path": "cases/node/node-006/case.json"
+    },
+    {
+      "id": "node-007",
+      "category": "node",
+      "split": "development",
+      "path": "cases/node/node-007/case.json"
+    },
+    {
+      "id": "node-008",
+      "category": "node",
+      "split": "development",
+      "path": "cases/node/node-008/case.json"
+    },
+    {
+      "id": "node-009",
+      "category": "node",
+      "split": "holdout",
+      "path": "cases/node/node-009/case.json"
+    },
+    {
+      "id": "node-010",
+      "category": "node",
+      "split": "holdout",
+      "path": "cases/node/node-010/case.json"
+    },
+    {
+      "id": "python-001",
+      "category": "python",
+      "split": "development",
+      "path": "cases/python/python-001/case.json"
+    },
+    {
+      "id": "python-002",
+      "category": "python",
+      "split": "development",
+      "path": "cases/python/python-002/case.json"
+    },
+    {
+      "id": "python-003",
+      "category": "python",
+      "split": "development",
+      "path": "cases/python/python-003/case.json"
+    },
+    {
+      "id": "python-004",
+      "category": "python",
+      "split": "development",
+      "path": "cases/python/python-004/case.json"
+    },
+    {
+      "id": "python-005",
+      "category": "python",
+      "split": "development",
+      "path": "cases/python/python-005/case.json"
+    },
+    {
+      "id": "python-006",
+      "category": "python",
+      "split": "development",
+      "path": "cases/python/python-006/case.json"
+    },
+    {
+      "id": "python-007",
+      "category": "python",
+      "split": "development",
+      "path": "cases/python/python-007/case.json"
+    },
+    {
+      "id": "python-008",
+      "category": "python",
+      "split": "development",
+      "path": "cases/python/python-008/case.json"
+    },
+    {
+      "id": "python-009",
+      "category": "python",
+      "split": "holdout",
+      "path": "cases/python/python-009/case.json"
+    },
+    {
+      "id": "python-010",
+      "category": "python",
+      "split": "holdout",
+      "path": "cases/python/python-010/case.json"
+    },
+    {
+      "id": "devops-001",
+      "category": "devops",
+      "split": "development",
+      "path": "cases/devops/devops-001/case.json"
+    },
+    {
+      "id": "devops-002",
+      "category": "devops",
+      "split": "development",
+      "path": "cases/devops/devops-002/case.json"
+    },
+    {
+      "id": "devops-003",
+      "category": "devops",
+      "split": "development",
+      "path": "cases/devops/devops-003/case.json"
+    },
+    {
+      "id": "devops-004",
+      "category": "devops",
+      "split": "development",
+      "path": "cases/devops/devops-004/case.json"
+    },
+    {
+      "id": "devops-005",
+      "category": "devops",
+      "split": "development",
+      "path": "cases/devops/devops-005/case.json"
+    },
+    {
+      "id": "devops-006",
+      "category": "devops",
+      "split": "development",
+      "path": "cases/devops/devops-006/case.json"
+    },
+    {
+      "id": "devops-007",
+      "category": "devops",
+      "split": "development",
+      "path": "cases/devops/devops-007/case.json"
+    },
+    {
+      "id": "devops-008",
+      "category": "devops",
+      "split": "development",
+      "path": "cases/devops/devops-008/case.json"
+    },
+    {
+      "id": "devops-009",
+      "category": "devops",
+      "split": "holdout",
+      "path": "cases/devops/devops-009/case.json"
+    },
+    {
+      "id": "devops-010",
+      "category": "devops",
+      "split": "holdout",
+      "path": "cases/devops/devops-010/case.json"
+    },
+    {
+      "id": "monorepo-001",
+      "category": "monorepo",
+      "split": "development",
+      "path": "cases/monorepo/monorepo-001/case.json"
+    },
+    {
+      "id": "monorepo-002",
+      "category": "monorepo",
+      "split": "development",
+      "path": "cases/monorepo/monorepo-002/case.json"
+    },
+    {
+      "id": "monorepo-003",
+      "category": "monorepo",
+      "split": "development",
+      "path": "cases/monorepo/monorepo-003/case.json"
+    },
+    {
+      "id": "monorepo-004",
+      "category": "monorepo",
+      "split": "development",
+      "path": "cases/monorepo/monorepo-004/case.json"
+    },
+    {
+      "id": "monorepo-005",
+      "category": "monorepo",
+      "split": "development",
+      "path": "cases/monorepo/monorepo-005/case.json"
+    },
+    {
+      "id": "monorepo-006",
+      "category": "monorepo",
+      "split": "development",
+      "path": "cases/monorepo/monorepo-006/case.json"
+    },
+    {
+      "id": "monorepo-007",
+      "category": "monorepo",
+      "split": "development",
+      "path": "cases/monorepo/monorepo-007/case.json"
+    },
+    {
+      "id": "monorepo-008",
+      "category": "monorepo",
+      "split": "development",
+      "path": "cases/monorepo/monorepo-008/case.json"
+    },
+    {
+      "id": "monorepo-009",
+      "category": "monorepo",
+      "split": "holdout",
+      "path": "cases/monorepo/monorepo-009/case.json"
+    },
+    {
+      "id": "monorepo-010",
+      "category": "monorepo",
+      "split": "holdout",
+      "path": "cases/monorepo/monorepo-010/case.json"
+    },
+    {
+      "id": "docs-tests-001",
+      "category": "docs-tests",
+      "split": "development",
+      "path": "cases/docs-tests/docs-tests-001/case.json"
+    },
+    {
+      "id": "docs-tests-002",
+      "category": "docs-tests",
+      "split": "development",
+      "path": "cases/docs-tests/docs-tests-002/case.json"
+    },
+    {
+      "id": "docs-tests-003",
+      "category": "docs-tests",
+      "split": "development",
+      "path": "cases/docs-tests/docs-tests-003/case.json"
+    },
+    {
+      "id": "docs-tests-004",
+      "category": "docs-tests",
+      "split": "development",
+      "path": "cases/docs-tests/docs-tests-004/case.json"
+    },
+    {
+      "id": "docs-tests-005",
+      "category": "docs-tests",
+      "split": "development",
+      "path": "cases/docs-tests/docs-tests-005/case.json"
+    },
+    {
+      "id": "docs-tests-006",
+      "category": "docs-tests",
+      "split": "development",
+      "path": "cases/docs-tests/docs-tests-006/case.json"
+    },
+    {
+      "id": "docs-tests-007",
+      "category": "docs-tests",
+      "split": "development",
+      "path": "cases/docs-tests/docs-tests-007/case.json"
+    },
+    {
+      "id": "docs-tests-008",
+      "category": "docs-tests",
+      "split": "development",
+      "path": "cases/docs-tests/docs-tests-008/case.json"
+    },
+    {
+      "id": "docs-tests-009",
+      "category": "docs-tests",
+      "split": "holdout",
+      "path": "cases/docs-tests/docs-tests-009/case.json"
+    },
+    {
+      "id": "docs-tests-010",
+      "category": "docs-tests",
+      "split": "holdout",
+      "path": "cases/docs-tests/docs-tests-010/case.json"
+    }
+  ]
+}

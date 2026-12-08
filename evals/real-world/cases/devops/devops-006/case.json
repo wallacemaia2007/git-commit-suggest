@@ -1,0 +1,42 @@
+{
+  "id": "devops-006",
+  "category": "devops",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/docker/build-push-action",
+    "revision": "5f00bd7ececa6d57bad9a3b8c6cac49ca50277cb",
+    "parent": "27c552b3420a4f121a79200410f7074e2895d2d1",
+    "license": "Apache-2.0",
+    "licenseFiles": [
+      {
+        "file": "licenses/docker--build-push-action-10-LICENSE",
+        "sourceUrl": "https://github.com/docker/build-push-action/blob/5f00bd7ececa6d57bad9a3b8c6cac49ca50277cb/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      ".github/workflows/codeql.yml"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 2,
+    "deletions": 2,
+    "diffSha256": "e54b4d58ba9e856edbce3663fbd6827719cd832059ba96f5c0e7747d9b7d326d"
+  },
+  "originalCommit": {
+    "url": "https://github.com/docker/build-push-action/commit/5f00bd7ececa6d57bad9a3b8c6cac49ca50277cb",
+    "message": "chore(deps): Bump the codeql-actions group with 2 updates",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

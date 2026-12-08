@@ -19,11 +19,24 @@ try {
   assert(structureErrors.length === 0, structureErrors.join("; "));
   const packed = JSON.parse(run(process.execPath, [npmCli, "pack", "--json", "--pack-destination", root]))[0];
   const files = new Set(packed.files.map(file => file.path));
-  for (const required of ["bin/cli.js", "bin/resolve-skill.mjs", "skills/git-commit-suggest/SKILL.md", "skills/git-commit-suggest/scripts/check-message.mjs", "skills/git-commit-suggest/scripts/doctor.mjs", "skills/git-commit-suggest/scripts/lib/commit-plan.mjs", "skills/git-commit-suggest/references/commit-plan.md", "examples/hooks/commit-msg", "examples/ci/check-commits.mjs", "evals/cases.mjs"]) assert(files.has(required), `Package missing ${required}`);
+  for (const required of ["bin/cli.js", "bin/resolve-skill.mjs", "skills/git-commit-suggest/SKILL.md", "skills/git-commit-suggest/scripts/check-message.mjs", "skills/git-commit-suggest/scripts/doctor.mjs", "skills/git-commit-suggest/scripts/lib/commit-plan.mjs", "skills/git-commit-suggest/references/commit-plan.md", "examples/hooks/commit-msg", "examples/ci/check-commits.mjs"]) assert(files.has(required), `Package missing ${required}`);
   assert(!files.has("skills/git-commit-suggest/config.json"), "Personal configuration must not be packaged");
+  for (const required of ["skills/git-commit-suggest/agents/openai.yaml", "README.pt-BR.md", "SECURITY.md", "docs/DISTRIBUTION.md", "skills/git-commit-suggest/scripts/lib/message.mjs", "skills/git-commit-suggest/scripts/lib/output-format.mjs"]) assert(files.has(required), `Package missing ${required}`);
+  const forbidden = /^(?:\.local\/|\.github\/|\.agents\/|\.claude-plugin\/|\.codex-plugin\/|\.codex-marketplace\/|tests\/|evals\/|scripts\/|assets\/|docs\/(?:validation|v1\.4)\/)|(?:^|\/)(?:AGENTS|CLAUDE)\.md$|\.(?:log|tgz)$/;
+  for (const file of files) assert(!forbidden.test(file), `Development or internal file must not be packaged: ${file}`);
   const installation = path.join(root, "installation");
   run(process.execPath, [npmCli, "install", "--prefix", installation, path.join(root, packed.filename), "--ignore-scripts", "--no-audit", "--no-fund"]);
   const installed = path.join(installation, "node_modules", "git-commit-suggest");
+  for (const file of files) {
+    if (!file.endsWith(".md")) continue;
+    const text = fs.readFileSync(path.join(installed, file), "utf8");
+    for (const [, reference] of text.matchAll(/\]\(([^)]+)\)/g)) {
+      if (/^(?:https?:|mailto:|#)/.test(reference)) continue;
+      const target = path.resolve(path.dirname(path.join(installed, file)), decodeURIComponent(reference.split("#")[0]));
+      const relative = path.relative(installed, target);
+      assert(relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative) && fs.existsSync(target), `Package documentation has an unavailable reference: ${file}`);
+    }
+  }
   const cli = path.join(installed, "bin", "cli.js");
   const checker = path.join(installed, "skills", "git-commit-suggest", "scripts", "check-message.mjs");
   const helper = path.join(installed, "skills", "git-commit-suggest", "scripts");
@@ -49,10 +62,12 @@ try {
       }
       if (kind === "small") run(process.execPath, ["--test", "tests/feature.test.mjs"], { cwd: project });
     }
-    // Personal setup is performed only in the temporary installed copy.
-    run(process.execPath, [path.join(helper, "configure.mjs"), "--defaults"], { cwd: project });
+    // First use must work in the installed copy without setup or persistence.
+    const personalConfig = path.join(helper, "..", "config.json");
+    assert(!fs.existsSync(personalConfig), "First-use pilot must not inherit personal setup");
     const statusBefore = run("git", ["status", "--porcelain"], { cwd: project });
     const context = JSON.parse(run(process.execPath, [path.join(helper, "prepare-context.mjs"), "--history"], { cwd: project }));
+    assert(!fs.existsSync(personalConfig), "Context unexpectedly persisted personal preferences");
     assert(!context.empty && !context.blocked, `${kind}: context unavailable`);
     if (kind === "history") {
       assert(context.source === "staged", "History pilot must preserve index selection");
@@ -64,11 +79,11 @@ try {
     const checked = JSON.parse(run(process.execPath, [cli, "check", "--ci", "--json"], { cwd: project, input: message }));
     assert(checked.ok, `${kind}: message check failed`);
     assert(run("git", ["status", "--porcelain"], { cwd: project }) === statusBefore, "Read commands changed Git state");
-    pilots.push({ kind, ok: true, source: context.source, selectedChanges: context.changes.length, messageValidated: true, scope: "temporary synthetic repository; no productivity measurement" });
+    pilots.push({ kind, ok: true, source: context.source, selectedChanges: context.changes.length, messageValidated: true, firstUseWithoutPersonalConfig: true, scope: "temporary synthetic repository; no productivity measurement" });
   }
   const realContext = JSON.parse(run(process.execPath, [path.join(helper, "prepare-context.mjs"), "--history"]));
   assert(!realContext.blocked, "Real repository context is blocked");
-  console.log(JSON.stringify({ schemaVersion: 1, ok: true, package: { version: packed.version, fileCount: files.size, personalConfigExcluded: true, cleanLocalInstall: true }, runtime: { node: process.versions.node, platform: process.platform }, pilots, sourceRepository: { collected: true, selectedChanges: realContext.changes.length } }, null, 2));
+  console.log(JSON.stringify({ schemaVersion: 1, ok: true, package: { version: packed.version, fileCount: files.size, packedBytes: packed.size, unpackedBytes: packed.unpackedSize, personalConfigExcluded: true, developmentFilesExcluded: true, cleanLocalInstall: true }, runtime: { node: process.versions.node, platform: process.platform }, pilots, sourceRepository: { collected: true, selectedChanges: realContext.changes.length } }, null, 2));
 } catch (error) { console.error(error.message); process.exitCode = 1; }
 finally {
   const relative = path.relative(fs.realpathSync(os.tmpdir()), fs.realpathSync(root));

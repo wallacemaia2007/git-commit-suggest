@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "docs-tests-007",
+  "allowedTypes": [
+    "docs"
+  ],
+  "expectedFacts": [
+    "Add a changelog fragment describing restored equality comparison of non-numeric pytest.approx expected values when rel is explicit, addressing a pytest 9.2.0 TypeError regression."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Implements the pytest.approx fix.",
+    "Changes numerical tolerances.",
+    "Adds tests."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

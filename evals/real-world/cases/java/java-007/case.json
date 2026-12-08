@@ -1,0 +1,46 @@
+{
+  "id": "java-007",
+  "category": "java",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/spring-projects/spring-boot",
+    "revision": "cf56f0c0159c01bca361ad5b524bf3c657fa364e",
+    "parent": "292da5c4ab2eaa09d9e1fa44b480f3023c1c854b",
+    "license": "Apache-2.0",
+    "licenseFiles": [
+      {
+        "file": "licenses/spring-projects--spring-boot-3-LICENSE",
+        "sourceUrl": "https://github.com/spring-projects/spring-boot/blob/cf56f0c0159c01bca361ad5b524bf3c657fa364e/LICENSE"
+      },
+      {
+        "file": "licenses/spring-projects--spring-boot-5-NOTICE",
+        "sourceUrl": "https://github.com/spring-projects/spring-boot/blob/cf56f0c0159c01bca361ad5b524bf3c657fa364e/NOTICE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "buildSrc/src/main/java/org/springframework/boot/build/classpath/CheckClasspathForConflicts.java"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 1,
+    "diffSha256": "d3a4258411a0ffc34943d699eddca59c93b72633ca50c3e418f382e6155d0f5d"
+  },
+  "originalCommit": {
+    "url": "https://github.com/spring-projects/spring-boot/commit/cf56f0c0159c01bca361ad5b524bf3c657fa364e",
+    "message": "Refine and unify LICENSE and NOTICE content",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

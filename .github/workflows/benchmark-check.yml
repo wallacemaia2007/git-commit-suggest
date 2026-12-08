@@ -1,0 +1,21 @@
+name: Benchmark data checks
+on:
+  pull_request:
+    paths:
+      - "evals/**"
+      - "skills/git-commit-suggest/**"
+      - ".github/workflows/benchmark-check.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run benchmark:check
+      - name: Verify public evaluation contracts
+        run: node --test tests/real-world.test.mjs tests/metrics.test.mjs tests/semantic-contracts.test.mjs

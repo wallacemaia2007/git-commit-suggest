@@ -1,0 +1,42 @@
+{
+  "id": "docs-tests-006",
+  "category": "docs-tests",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/pytest-dev/pytest",
+    "revision": "d02ef191078f9d84b8dfd0792a0b4061d11a80aa",
+    "parent": "c04305d82d23fba9f9a9440b61f999eaeac03e87",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/pytest-dev--pytest-12-LICENSE",
+        "sourceUrl": "https://github.com/pytest-dev/pytest/blob/d02ef191078f9d84b8dfd0792a0b4061d11a80aa/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "changelog/12731.bugfix.rst"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 0,
+    "diffSha256": "def1ba830be0f30f00c6e242ebab9410c1830de7a5f9ae0e1cb6f531cad04397"
+  },
+  "originalCommit": {
+    "url": "https://github.com/pytest-dev/pytest/commit/d02ef191078f9d84b8dfd0792a0b4061d11a80aa",
+    "message": "Do not share --basetemp between tests in Pytester.runpytest",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

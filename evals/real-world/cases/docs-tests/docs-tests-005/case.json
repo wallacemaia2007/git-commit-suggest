@@ -1,0 +1,42 @@
+{
+  "id": "docs-tests-005",
+  "category": "docs-tests",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/pytest-dev/pytest",
+    "revision": "b7cd93c1ab3379a242dcd2a52a840eac5eec90b0",
+    "parent": "d02ef191078f9d84b8dfd0792a0b4061d11a80aa",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/pytest-dev--pytest-12-LICENSE",
+        "sourceUrl": "https://github.com/pytest-dev/pytest/blob/b7cd93c1ab3379a242dcd2a52a840eac5eec90b0/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "changelog/12731.bugfix.rst"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 1,
+    "diffSha256": "def536072c04d9e27b987eafe5dba4bfdabb99a9b4c8e10b8ac4edae9e479a62"
+  },
+  "originalCommit": {
+    "url": "https://github.com/pytest-dev/pytest/commit/b7cd93c1ab3379a242dcd2a52a840eac5eec90b0",
+    "message": "Explain #12731 correctly and test that inner tmp_path survives",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

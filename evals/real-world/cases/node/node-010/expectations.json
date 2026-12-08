@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "node-010",
+  "allowedTypes": [
+    "fix"
+  ],
+  "expectedFacts": [
+    "Only enter res.send's chunk-length calculation block when a chunk exists and no Transfer-Encoding header is set.",
+    "Add a comment explaining that Content-Length and Transfer-Encoding cannot coexist in response headers."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Removes an already-set Content-Length header.",
+    "Adds or preserves ETag generation for chunked responses in unseen code."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

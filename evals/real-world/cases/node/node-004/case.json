@@ -1,0 +1,42 @@
+{
+  "id": "node-004",
+  "category": "node",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/expressjs/express",
+    "revision": "8c2fcfcb7d37c9c2e89363b7b86a092768c3a8a3",
+    "parent": "9efc29e280018dafc1f0617f3a3d28f4e463b7be",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/expressjs--express-8-LICENSE",
+        "sourceUrl": "https://github.com/expressjs/express/blob/8c2fcfcb7d37c9c2e89363b7b86a092768c3a8a3/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "lib/request.js"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 1,
+    "diffSha256": "1b6615d8bec9ddc0829b960e7f69f3ebb4e896b8d9e715b0740860c343704bfb"
+  },
+  "originalCommit": {
+    "url": "https://github.com/expressjs/express/commit/8c2fcfcb7d37c9c2e89363b7b86a092768c3a8a3",
+    "message": "docs: fix typos and a stale API reference in lib comments (#7512)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

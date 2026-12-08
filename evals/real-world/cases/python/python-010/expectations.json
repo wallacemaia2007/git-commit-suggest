@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "python-010",
+  "allowedTypes": [
+    "fix",
+    "refactor"
+  ],
+  "expectedFacts": [
+    "Use urlsplit(ctx.request.host_url).hostname with a localhost fallback as the cookie update host in session_transaction instead of splitting request.host at a colon."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes server configuration host parsing.",
+    "Adds IPv6 tests.",
+    "Changes cookie domain behavior across all request paths."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

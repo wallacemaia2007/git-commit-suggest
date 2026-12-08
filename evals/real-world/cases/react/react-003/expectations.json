@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "react-003",
+  "allowedTypes": [
+    "test",
+    "fix"
+  ],
+  "expectedFacts": [
+    "Change mocked selected and latest canary versions from major 16.6.0 to 99.0.0 while retaining canary.9 and canary.13 in the age-policy delegation test."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes the actual upgrade target or release-age policy.",
+    "Releases or upgrades Next.js to version 99."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

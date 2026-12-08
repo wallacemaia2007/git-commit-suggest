@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "react-010",
+  "allowedTypes": [
+    "test"
+  ],
+  "expectedFacts": [
+    "Update a Turbopack emit-collect inline snapshot to label a next/dynamic entry as 'loader' instead of 'async loader'."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes the Turbopack loader implementation from asynchronous to synchronous.",
+    "Changes emitted modules beyond the selected snapshot label."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

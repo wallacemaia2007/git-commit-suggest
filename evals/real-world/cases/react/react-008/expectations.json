@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "react-008",
+  "allowedTypes": [
+    "test"
+  ],
+  "expectedFacts": [
+    "Expand the prefetch evaluation criterion to accept prefetch=\"prefetch\" alongside prefetch={true} and the bare prefetch prop."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes Link runtime behavior or prefetch implementation.",
+    "Enables partial prefetching in the application."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

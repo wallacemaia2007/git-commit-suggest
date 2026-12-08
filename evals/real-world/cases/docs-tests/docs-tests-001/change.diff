@@ -1,0 +1,5 @@
+diff --git "a/changelog/12235.doc.rst" "b/changelog/12235.doc.rst"
+--- /dev/null
++++ "b/changelog/12235.doc.rst"
+@@ -0,0 +1 @@
++Documented why ``OutcomeException`` derives from ``BaseException``.

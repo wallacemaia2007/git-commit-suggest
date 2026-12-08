@@ -1,0 +1,42 @@
+{
+  "id": "react-007",
+  "category": "react",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/vercel/next.js",
+    "revision": "7ad7f7130b8454c3f1f8b931278df0f34d98ab08",
+    "parent": "ec8512f66be98c219048893806149392ea019862",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/vercel--next.js-7-license.md",
+        "sourceUrl": "https://github.com/vercel/next.js/blob/7ad7f7130b8454c3f1f8b931278df0f34d98ab08/license.md"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "test/e2e/next-image-new/preload-sizes/next.config.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 5,
+    "deletions": 0,
+    "diffSha256": "7341f3ea139001c109bb141cf74986c858568f3997368749898f275c5f5b253e"
+  },
+  "originalCommit": {
+    "url": "https://github.com/vercel/next.js/commit/7ad7f7130b8454c3f1f8b931278df0f34d98ab08",
+    "message": "Avoid another next/image preload for an already-loaded candidate (#102874)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

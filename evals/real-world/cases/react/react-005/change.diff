@@ -1,0 +1,10 @@
+diff --git "a/test/production/app-dir/isr-cache-control-restart/default/next.config.js" "b/test/production/app-dir/isr-cache-control-restart/default/next.config.js"
+--- "a/test/production/app-dir/isr-cache-control-restart/default/next.config.js"
++++ "b/test/production/app-dir/isr-cache-control-restart/default/next.config.js"
+@@ -1,6 +1,3 @@
+ module.exports = {
+   cacheComponents: false,
+-  experimental: {
+-    cachedNavigations: false,
+-  },
+ }

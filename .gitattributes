@@ -1,1 +1,5 @@
 examples/hooks/commit-msg text eol=lf
+# Patch context and upstream license/notice text must remain verbatim.
+evals/real-world/**/*.diff text eol=lf -whitespace
+evals/real-world/licenses/** -whitespace
+evals/prompts/** text eol=lf

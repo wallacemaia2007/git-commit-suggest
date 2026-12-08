@@ -1,0 +1,42 @@
+{
+  "id": "react-004",
+  "category": "react",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/vercel/next.js",
+    "revision": "6e90f5efae64628f41db0fb42b874f4adc493313",
+    "parent": "76b00ad1abe24e73b802a559b8f032f9e8c2c490",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/vercel--next.js-7-license.md",
+        "sourceUrl": "https://github.com/vercel/next.js/blob/6e90f5efae64628f41db0fb42b874f4adc493313/license.md"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "packages/next/src/lib/turbopack-cache-seed.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 14,
+    "deletions": 4,
+    "diffSha256": "9d5dca37076c1567d14423ae77876a64edfc9290b2dfd37f0e06a66a5272c467"
+  },
+  "originalCommit": {
+    "url": "https://github.com/vercel/next.js/commit/6e90f5efae64628f41db0fb42b874f4adc493313",
+    "message": "Turbopack cache seeding: only seed genuine git linked worktrees (#102882)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

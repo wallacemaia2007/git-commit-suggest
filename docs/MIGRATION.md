@@ -1,15 +1,17 @@
-# Migration to 1.3
+# Migration from v1.3 to v1.4
 
-Existing personal config version 1 remains valid and keeps its saved values. Defaults remain English, a 72-character subject, 2–4 bullets, optional scope and a blank separator. Do not edit the personal config manually; use the existing configure script. New project preferences are optional and do not silently complete personal setup.
+No personal-config schema migration is required: configVersion 1 remains supported. New installations without config use English, 72 subject characters, 0–4 details, a blank separator and optional scope in memory. First use does not open a browser or write preferences.
 
-Create project preferences with `config --init --project`. Inspect provenance with `config --effective --json`; the result is in `data`. Root project preferences override personal presentation preferences. Temporary presets/request settings override presentation only; mandatory project policy and imported rules still apply.
+Existing complete or valid partial version-1 configurations preserve saved choices and use historical missing-field defaults (2–4 details). A valid incomplete setup is readable and diagnosed without marking it saved. Invalid JSON, unsupported versions, malformed containers or invalid values fail with sanitized diagnostics and are never silently replaced. Use the configure script for deliberate changes; never edit personal config by hand. Explicit `--defaults` resets to the new profile. Canceling customization does not save.
 
-`check --ci` explicitly ignores personal settings and uses project/default settings. Without agent/global selection, the npm CLI uses its bundled helper in this mode, so pipelines do not require a separate skill installation. Pin the npm package version after publication. Read-only help, checks, context and doctor commands never open setup automatically.
+Explicit `check --ci` continues to ignore personal preferences and use historical 2–4 defaults, then project and request presentation settings. This protects existing hooks and CI. Configuration precedence remains defaults → personal → project → preset → request; mandatory project policy and supported conventions still apply.
 
-Context v1 gains additive fields for configuration origins, convention hints, coverage, per-file budgets, snapshots and units. Paths after `--` remain literal, not globs. Scope mapping patterns support globs separately. The default per-file cap is now 8000 characters; raise `--max-file-chars` and `--max-chars` together for a complete large-file view. Partial hunk previews are not patches to apply.
+New `--mode compact|standard|detailed` selects presentation independently of execution mode (`interactive|ci`). Compact uses 0–0 details, standard preserves resolved preferences, detailed uses 2–4. Existing `--preset` remains available; do not combine it with `--mode`. Pass the same overrides to context and checker. Neither persists.
 
-Static commitlint compatibility is intentionally limited to documented inline rules. Custom parsers, executable configs and extensions remain external validation responsibilities. Warnings report those gaps. The checker still does not judge language, imperative mood or factual fidelity.
+The default message remains plain text. `check --json` still returns a validation report; `check --format json` adds the validated structured message at `data.message`. Explicit `--format text` emits validated message text. Context schemaVersion 1 and existing checker exports remain compatible; metadata fields are additive. See [output formats](../skills/git-commit-suggest/references/output-formats.md) and [contracts](CONTRACTS.md).
 
-Plans use current unit IDs and snapshot IDs. Store plan artifacts outside the selection or in ignored locations. Recollect and review after any change; do not edit only the snapshot to force acceptance. Explicit exclusions remain visible as partial coverage.
+Update outdated installed copies using the same installation method, then run `doctor --json`. Windows path aliases are canonicalized during ancestor lookup. The local 1.4.0-rc.1 is prepared for review only; hosted CI, real agent acceptance, controlled benchmark metadata and publication are separate gates. See [compatibility](COMPATIBILITY.md) and [installation](INSTALLATION.md).
 
-Use `doctor --json` to identify outdated installed copies, then update through the installation method already used. Package/manifest version 1.3.0 is prepared locally; publication, remote CI and platform checks must be reported separately from local validation.
+## Existing v1.3 features retained
+
+Project preferences, provenance, mandatory policy, declarative commitlint rules, budgets, coverage, partial staging, snapshots and verifiable commit plans remain available. Paths after `--` are literal. Executable commitlint configs/custom parsers are not executed; warnings describe unsupported rules. Store plan artifacts outside the selection and recollect after changes. Language, imperative mood and factual fidelity remain agent responsibilities.

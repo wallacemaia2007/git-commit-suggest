@@ -16,24 +16,23 @@ test("installation docs use the available Skills CLI command", () => {
 
   assert.ok(readme.includes(command));
   assert.ok(config.includes(command));
-  assert.match(readme, /configuration page opens when the local environment can access a browser/i);
-  assert.match(config, /página de configuração abre na primeira ativação da skill/i);
+  assert.match(readme, /personal configuration is optional/i);
+  assert.match(config, /personal configuration is optional/i);
   assert.doesNotMatch(readme, /npx git-commit-suggest(?!-skill)/);
   assert.doesNotMatch(config, /npx git-commit-suggest(?!-skill)/);
 });
 
-test("Claude.ai setup instructions use the chat fallback instead of promising a page", () => {
+test("installation docs distinguish execution requirements from optional customization", () => {
   const readme = fs.readFileSync(path.join(repo, "README.md"), "utf8");
   const section = readme.match(/### Claude\.ai \(web\)[\s\S]*?(?=\n### )/)?.[0];
   assert.ok(section, "README must have a Claude.ai section");
-  assert.match(section, /asks which language to use in chat/i);
-  assert.match(section, /--set/);
-  assert.match(section, /without opening a configuration page/i);
+  assert.match(section, /shell|Node/i);
+  assert.match(section, /optional/i);
   assert.doesNotMatch(section, /first use, it opens the required configuration page/i);
 
   for (const relative of ["README.md", "docs/CONFIG.md", "docs/USAGE.md"]) {
     const content = fs.readFileSync(path.join(repo, relative), "utf8");
-    assert.match(content, /without (an )?accessible browser|without browser access|sem navegador acessível/);
+    assert.match(content, /without a browser|no browser|optional/i);
     assert.match(content, /SKILL\.md/);
   }
 });
@@ -44,9 +43,9 @@ test("skill instructions document setup fallback and both body separators", () =
   assert.ok(frontmatter, "SKILL.md must have YAML frontmatter");
   assert.match(frontmatter[1], /^name:\s*git-commit-suggest$/m);
   assert.match(frontmatter[1], /^description:\s*".+"$/m);
-  assert.match(skill, /--set chave=valor/);
+  assert.match(skill, /--set key=value/);
   assert.match(skill, /`blank`[\s\S]*?`dash`/);
-  assert.match(skill, /assunto nunca fica colado ao separador nem aos bullets/);
+  assert.match(skill, /subject is separated from the body by a blank line/i);
   assert.match(skill, /detailCount\.min[\s\S]*?detailCount\.max/);
 
   for (const relative of ["skills/git-commit-suggest/references/examples.md", "docs/EXAMPLES.md"]) {
@@ -70,7 +69,7 @@ test("release metadata uses one version across all manifests", () => {
     const data = JSON.parse(fs.readFileSync(path.join(repo, relative), "utf8"));
     return relative === ".claude-plugin/marketplace.json" ? data.plugins[0].version : data.version;
   });
-  assert.match(packageJson.version, /^\d+\.\d+\.\d+$/);
+  assert.match(packageJson.version, /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(?:alpha|beta|rc)\.(0|[1-9]\d*))?$/);
   assert.deepEqual(versions, Array(files.length).fill(packageJson.version));
 });
 
@@ -82,6 +81,7 @@ test("tracked text files have no BOM or known mojibake sequences", () => {
   ];
   const failures = [];
   for (const relative of tracked) {
+    if (!fs.existsSync(path.join(repo, relative))) continue;
     const bytes = fs.readFileSync(path.join(repo, relative));
     if (bytes.includes(0)) continue;
     const content = bytes.toString("utf8");

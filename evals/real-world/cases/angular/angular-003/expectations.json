@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "angular-003",
+  "allowedTypes": [
+    "test"
+  ],
+  "expectedFacts": [
+    "Allow the test compiler factory to omit virtual files via useVirtualFiles:false.",
+    "Add a rootDirs deletion test that currently asserts the deleted src file remains cached while its surviving bin peer is evicted."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "The new test expects the deleted file to be evicted and the surviving peer retained.",
+    "Fixes production cache invalidation."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

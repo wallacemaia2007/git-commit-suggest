@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "docs-tests-003",
+  "allowedTypes": [
+    "docs"
+  ],
+  "expectedFacts": [
+    "Add a changelog fragment describing skipping assertion rewriting directly in class bodies while retaining method assertion rewriting, including Enum TypeError and temporary namespace attribute effects."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Implements the assertion rewriter change.",
+    "Adds regression tests.",
+    "Tests passed."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

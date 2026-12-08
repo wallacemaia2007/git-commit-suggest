@@ -1,0 +1,42 @@
+{
+  "id": "monorepo-008",
+  "category": "monorepo",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/nrwl/nx",
+    "revision": "296ded96e0ccfd5e79c1a939fc9bdb6f8b698e48",
+    "parent": "ee3c1b4da043a74bc532f4ccfe0e65badcb084b9",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/nrwl--nx-11-LICENSE",
+        "sourceUrl": "https://github.com/nrwl/nx/blob/296ded96e0ccfd5e79c1a939fc9bdb6f8b698e48/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "package.json"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 1,
+    "diffSha256": "3ad9e4da5f1a0fe3c34f3ebccc051763ac5f2b58ba4119d2c0a518ee1f5276be"
+  },
+  "originalCommit": {
+    "url": "https://github.com/nrwl/nx/commit/296ded96e0ccfd5e79c1a939fc9bdb6f8b698e48",
+    "message": "chore(repo): migrate to nx 24.2.0-beta.3 (#38248)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

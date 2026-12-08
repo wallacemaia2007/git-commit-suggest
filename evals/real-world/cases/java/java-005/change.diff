@@ -1,0 +1,21 @@
+diff --git "a/buildSrc/src/test/java/org/springframework/boot/build/ConventionsPluginTests.java" "b/buildSrc/src/test/java/org/springframework/boot/build/ConventionsPluginTests.java"
+--- "a/buildSrc/src/test/java/org/springframework/boot/build/ConventionsPluginTests.java"
++++ "b/buildSrc/src/test/java/org/springframework/boot/build/ConventionsPluginTests.java"
+@@ -211,7 +211,7 @@ private void assertThatOssNoticeIsPresent(JarFile jar) throws IOException {
+ 				(https://spring.io/).
+ 
+ 				This product includes the following third-party components, which are
+-				""");
++				""".replaceAll("\r\n", "\n"));
+ 	}
+ 
+ 	private void assertThatCommercialLicenseIsPresent(JarFile jar) throws IOException {
+@@ -235,7 +235,7 @@ the Spring project (https://spring.io/).
+ 				Copyright 2012-present the original author or authors.
+ 
+ 				This product includes the following third-party components, which are
+-				""");
++				""".replaceAll("\r\n", "\n"));
+ 	}
+ 
+ 	@Test

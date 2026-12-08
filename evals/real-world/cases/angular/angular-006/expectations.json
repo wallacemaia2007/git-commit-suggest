@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "angular-006",
+  "allowedTypes": [
+    "test"
+  ],
+  "expectedFacts": [
+    "Add partial-compilation tests for retaining known directive and pipe dependencies alongside an unresolved standalone-component import.",
+    "Add coverage for preserving a forwardRef wrapper around a later-declared dependency alongside an unresolved import."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Implements the compiler behavior being asserted.",
+    "Confirms unresolved imports are diagnosed or resolved."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

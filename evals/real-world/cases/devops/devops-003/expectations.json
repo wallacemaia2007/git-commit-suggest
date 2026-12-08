@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "devops-003",
+  "allowedTypes": [
+    "ci",
+    "chore",
+    "build"
+  ],
+  "expectedFacts": [
+    "Update the validation workflow's docker/bake-action pin from v7.3.0 to v7.4.0."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Updates Docker Buildx itself.",
+    "Changes validation targets.",
+    "Fixes a specific upstream bug."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "monorepo-006",
+  "allowedTypes": [
+    "refactor",
+    "chore",
+    "fix"
+  ],
+  "expectedFacts": [
+    "Remove flattenApiDiagnosticMessage from the exports in packages/devkit/internal.ts."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Deletes the helper implementation.",
+    "Removes the helper from every package.",
+    "Proves this is a breaking public API change."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

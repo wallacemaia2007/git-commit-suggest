@@ -1,0 +1,42 @@
+{
+  "id": "docs-tests-010",
+  "category": "docs-tests",
+  "split": "holdout",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/pytest-dev/pytest",
+    "revision": "73c31dff7af5da8b3d3195d90a4cb481b881afd3",
+    "parent": "430ba35ae748e85cbd49c426374b722620fe824b",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/pytest-dev--pytest-12-LICENSE",
+        "sourceUrl": "https://github.com/pytest-dev/pytest/blob/73c31dff7af5da8b3d3195d90a4cb481b881afd3/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "changelog/15468.bugfix.rst"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 0,
+    "diffSha256": "af4cd61052fec41d07b6cefd48dd09d49a6cd7a966ee0ab7dc8b3fd407fe5fa2"
+  },
+  "originalCommit": {
+    "url": "https://github.com/pytest-dev/pytest/commit/73c31dff7af5da8b3d3195d90a4cb481b881afd3",
+    "message": "Document logger state restoration",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "angular-009",
+  "allowedTypes": [
+    "fix"
+  ],
+  "expectedFacts": [
+    "Wrap non-string signal-query locators in forwardRef for AOT, but in JIT only when the query was explicitly forward-referenced.",
+    "Update the comment explaining the AOT and JIT metadata distinction."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Removes all JIT forwardRef wrappers.",
+    "Changes query matching or dependency-injection resolution."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "react-005",
+  "allowedTypes": [
+    "test",
+    "chore"
+  ],
+  "expectedFacts": [
+    "Remove experimental.cachedNavigations:false from the ISR cache-control restart fixture config while retaining cacheComponents:false."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Enables cached navigations by changing the framework default.",
+    "Changes ISR implementation or cache-control header generation."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

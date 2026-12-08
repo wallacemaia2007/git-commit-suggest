@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "devops-001",
+  "allowedTypes": [
+    "ci",
+    "chore",
+    "fix"
+  ],
+  "expectedFacts": [
+    "Run the local e2e install script with bash using a quoted path, removing sudo -E and the recursive ~/.docker ownership change."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes install.sh internals.",
+    "Removes every privileged operation in the workflow.",
+    "E2E tests passed."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

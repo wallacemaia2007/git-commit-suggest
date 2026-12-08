@@ -1,0 +1,42 @@
+{
+  "id": "monorepo-001",
+  "category": "monorepo",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/nrwl/nx",
+    "revision": "0b5aab580243d90153c47a546d9316e117775a39",
+    "parent": "4d918c3354c71a48bfb40cbc5268e586a1eb9c60",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/nrwl--nx-11-LICENSE",
+        "sourceUrl": "https://github.com/nrwl/nx/blob/0b5aab580243d90153c47a546d9316e117775a39/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "packages/nx/src/tasks-runner/pseudo-terminal.spec.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 29,
+    "deletions": 0,
+    "diffSha256": "cf8c15cab2b53541652f60e741fbd0da97f7a83dc87664f5476fc9d802115334"
+  },
+  "originalCommit": {
+    "url": "https://github.com/nrwl/nx/commit/0b5aab580243d90153c47a546d9316e117775a39",
+    "message": "fix(core): use a pty on windows by default and keep conpty input modes out of the cache (#38226)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

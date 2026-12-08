@@ -1,0 +1,21 @@
+diff --git "a/test/acceptance/downloads.js" "b/test/acceptance/downloads.js"
+--- "a/test/acceptance/downloads.js"
++++ "b/test/acceptance/downloads.js"
+@@ -1,7 +1,6 @@
+ 
+ var app = require('../../examples/downloads')
+   , request = require('supertest');
+-var utils = require('../support/utils');
+ 
+ describe('downloads', function(){
+   describe('GET /', function(){
+@@ -40,7 +39,8 @@ describe('downloads', function(){
+ 
+   describe('GET /files/../index.js', function () {
+     it('should respond with 403', function (done) {
+-      utils.getRawPath(request(app), '/files/../index.js')
++      request(app)
++        .get('/files/../index.js')
+         .expect(403, done)
+     })
+   })

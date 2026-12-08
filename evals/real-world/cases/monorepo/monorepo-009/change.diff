@@ -1,0 +1,8 @@
+diff --git "a/packages/playwright/src/executors/install-browsers/schema.d.ts" "b/packages/playwright/src/executors/install-browsers/schema.d.ts"
+--- /dev/null
++++ "b/packages/playwright/src/executors/install-browsers/schema.d.ts"
+@@ -0,0 +1,4 @@
++export interface Schema {
++  browsers?: string[];
++  withDeps?: boolean;
++}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "node-007",
+  "allowedTypes": [
+    "test"
+  ],
+  "expectedFacts": [
+    "Add a res.send test checking ETag generation for a chunked response containing 'hello'.",
+    "Assert Transfer-Encoding is present, Content-Length is absent, and the expected weak ETag and 200 body are returned."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Implements ETag generation for chunked responses.",
+    "Confirms the test was executed or passed."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

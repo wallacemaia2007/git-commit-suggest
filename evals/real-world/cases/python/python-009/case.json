@@ -1,0 +1,42 @@
+{
+  "id": "python-009",
+  "category": "python",
+  "split": "holdout",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/pallets/flask",
+    "revision": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+    "parent": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+    "license": "BSD-3-Clause",
+    "licenseFiles": [
+      {
+        "file": "licenses/pallets--flask-9-LICENSE.txt",
+        "sourceUrl": "https://github.com/pallets/flask/blob/7203feabf723edae0286ae5dc64fec8ac4c91735/LICENSE.txt"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "tests/test_basic.py"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 0,
+    "diffSha256": "81ab3a8fb79dbf66c7a83ca58e5128e0ebb81867020a09acfe782e99ae621ee1"
+  },
+  "originalCommit": {
+    "url": "https://github.com/pallets/flask/commit/7203feabf723edae0286ae5dc64fec8ac4c91735",
+    "message": "Fix IPv6 server name parsing",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

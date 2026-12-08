@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "java-002",
+  "allowedTypes": [
+    "test"
+  ],
+  "expectedFacts": [
+    "Add a test asserting that 1.10.2-SNAPSHOT is not a snapshot for the four-component release 1.10.2.1."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes production snapshot-version parsing or comparison.",
+    "Confirms the test was executed successfully."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

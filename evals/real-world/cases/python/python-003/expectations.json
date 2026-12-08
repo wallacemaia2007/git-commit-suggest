@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "python-003",
+  "allowedTypes": [
+    "test",
+    "refactor",
+    "chore"
+  ],
+  "expectedFacts": [
+    "Use str(request.user_agent) instead of request.user_agent.string in two testing environment test routes."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes production user-agent parsing.",
+    "Adds new test cases.",
+    "Tests were executed successfully."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

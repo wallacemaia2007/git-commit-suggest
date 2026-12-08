@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "devops-010",
+  "allowedTypes": [
+    "ci",
+    "chore",
+    "build"
+  ],
+  "expectedFacts": [
+    "Update CodeQL init and analyze action pins from v4.37.5 to v4.37.6."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes analyzed languages.",
+    "Fixes a specific security issue.",
+    "CodeQL analysis passed."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

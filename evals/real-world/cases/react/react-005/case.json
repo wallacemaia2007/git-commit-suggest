@@ -1,0 +1,42 @@
+{
+  "id": "react-005",
+  "category": "react",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/vercel/next.js",
+    "revision": "859148d498504372932e1bc927af7d68be9099e7",
+    "parent": "2954bd25a2860c3421c1343f07e76109f7acf181",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/vercel--next.js-7-license.md",
+        "sourceUrl": "https://github.com/vercel/next.js/blob/859148d498504372932e1bc927af7d68be9099e7/license.md"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "test/production/app-dir/isr-cache-control-restart/default/next.config.js"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 0,
+    "deletions": 3,
+    "diffSha256": "7667e3d5221e520f970755df99aec9bb86747efbd4c30fafadad54726dbeef30"
+  },
+  "originalCommit": {
+    "url": "https://github.com/vercel/next.js/commit/859148d498504372932e1bc927af7d68be9099e7",
+    "message": "Retire experimental.cachedNavigations (#103017)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

@@ -1,0 +1,42 @@
+{
+  "id": "monorepo-007",
+  "category": "monorepo",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/nrwl/nx",
+    "revision": "8dd8bd89dfa92be33c08a4735605f48c42722ca0",
+    "parent": "296ded96e0ccfd5e79c1a939fc9bdb6f8b698e48",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/nrwl--nx-11-LICENSE",
+        "sourceUrl": "https://github.com/nrwl/nx/blob/8dd8bd89dfa92be33c08a4735605f48c42722ca0/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "packages/webpack/src/plugins/generate-package-json-plugin.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 3,
+    "deletions": 1,
+    "diffSha256": "2ee232d85665ff081708597dccc57c1e1b5a9bf615419f7b2eb768388ba60a20"
+  },
+  "originalCommit": {
+    "url": "https://github.com/nrwl/nx/commit/8dd8bd89dfa92be33c08a4735605f48c42722ca0",
+    "message": "fix(webpack): resolve inferred tsconfig from workspace root (#38251)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

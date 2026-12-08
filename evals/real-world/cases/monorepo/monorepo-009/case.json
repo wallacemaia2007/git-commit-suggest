@@ -1,0 +1,42 @@
+{
+  "id": "monorepo-009",
+  "category": "monorepo",
+  "split": "holdout",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/nrwl/nx",
+    "revision": "ee3c1b4da043a74bc532f4ccfe0e65badcb084b9",
+    "parent": "247d3384a4ade59cccfa3bc413c5d6f43dd98335",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/nrwl--nx-11-LICENSE",
+        "sourceUrl": "https://github.com/nrwl/nx/blob/ee3c1b4da043a74bc532f4ccfe0e65badcb084b9/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "packages/playwright/src/executors/install-browsers/schema.d.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 4,
+    "deletions": 0,
+    "diffSha256": "200b68161071b7114830219eceb79b13725300995703d324ba3304943e0a0f09"
+  },
+  "originalCommit": {
+    "url": "https://github.com/nrwl/nx/commit/ee3c1b4da043a74bc532f4ccfe0e65badcb084b9",
+    "message": "feat(testing): infer a playwright browser install task (#38054)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

@@ -1,0 +1,42 @@
+{
+  "id": "monorepo-006",
+  "category": "monorepo",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/nrwl/nx",
+    "revision": "8899f5bb292d2c93de2e48211283a783b4f7221b",
+    "parent": "8dd8bd89dfa92be33c08a4735605f48c42722ca0",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/nrwl--nx-11-LICENSE",
+        "sourceUrl": "https://github.com/nrwl/nx/blob/8899f5bb292d2c93de2e48211283a783b4f7221b/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "packages/devkit/internal.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 0,
+    "deletions": 1,
+    "diffSha256": "b35dd6f10accbeca3d2df899020d4b31b1bba553e1a92056cd5630d1542a35b1"
+  },
+  "originalCommit": {
+    "url": "https://github.com/nrwl/nx/commit/8899f5bb292d2c93de2e48211283a783b4f7221b",
+    "message": "feat(core): adapt Nx's TypeScript API calls to the TypeScript 7.1 RC (#38240)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

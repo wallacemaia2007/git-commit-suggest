@@ -1,0 +1,42 @@
+{
+  "id": "python-002",
+  "category": "python",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/pallets/flask",
+    "revision": "d086db856be187255b8ec61ef409357393020f32",
+    "parent": "329c32b916938d33fec41f40eb7ed854bf0b3e2b",
+    "license": "BSD-3-Clause",
+    "licenseFiles": [
+      {
+        "file": "licenses/pallets--flask-9-LICENSE.txt",
+        "sourceUrl": "https://github.com/pallets/flask/blob/d086db856be187255b8ec61ef409357393020f32/LICENSE.txt"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "src/flask/sansio/app.py"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 2,
+    "deletions": 1,
+    "diffSha256": "60d17a2e2bd8743c83cb80c81112080c572feb8c9008c6139a96ee0615ab73d9"
+  },
+  "originalCommit": {
+    "url": "https://github.com/pallets/flask/commit/d086db856be187255b8ec61ef409357393020f32",
+    "message": "fix typing",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

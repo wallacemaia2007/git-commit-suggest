@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "angular-005",
+  "allowedTypes": [
+    "fix",
+    "refactor"
+  ],
+  "expectedFacts": [
+    "Move currentNavigation.targetRouterState updates until after component loading and resource setup complete.",
+    "Replace the router-state-creation switchMap/of sequence with map."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Moves router-state creation itself until after resource loading.",
+    "Changes guard evaluation or route-matching rules."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

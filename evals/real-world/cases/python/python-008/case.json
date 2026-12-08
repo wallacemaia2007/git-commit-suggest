@@ -1,0 +1,42 @@
+{
+  "id": "python-008",
+  "category": "python",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/pallets/flask",
+    "revision": "89992954ec71b594b1b911f98977cdc8ad46a057",
+    "parent": "3596b1ab61cea85edb8970e83ff61daa073facf8",
+    "license": "BSD-3-Clause",
+    "licenseFiles": [
+      {
+        "file": "licenses/pallets--flask-9-LICENSE.txt",
+        "sourceUrl": "https://github.com/pallets/flask/blob/89992954ec71b594b1b911f98977cdc8ad46a057/LICENSE.txt"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "src/flask/sansio/scaffold.py"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 8,
+    "deletions": 0,
+    "diffSha256": "5b35c031a26b22494d58aba9e0e303381f88eb816516e76dc8a2799dceedd80f"
+  },
+  "originalCommit": {
+    "url": "https://github.com/pallets/flask/commit/89992954ec71b594b1b911f98977cdc8ad46a057",
+    "message": "add app.query route decorator",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

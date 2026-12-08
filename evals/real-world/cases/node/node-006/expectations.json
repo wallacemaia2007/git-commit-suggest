@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "node-006",
+  "allowedTypes": [
+    "docs",
+    "chore"
+  ],
+  "expectedFacts": [
+    "Correct 'cant' to 'can't' in the MVC user-controller example comment."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes missing-user routing or database lookup behavior."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "node-003",
+  "allowedTypes": [
+    "test",
+    "fix"
+  ],
+  "expectedFacts": [
+    "Use utils.getRawPath for the '/files/../index.js' downloads acceptance request and add the support-utils import.",
+    "Keep the expected response status of 403."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Describes the unseen helper's exact URL normalization behavior.",
+    "Changes server directory-traversal handling."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

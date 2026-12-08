@@ -22,4 +22,4 @@ Se o pedido for uma mensagem única e houver assuntos claramente independentes, 
 
 Descreva a mudança observável: “retry timed-out requests once” é mais útil que “update API files”. Testes adicionados não provam que passaram. Inclua `!`/`BREAKING CHANGE:` quando houver incompatibilidade comprovada e descreva o impacto na migração; não marque apenas porque houve refatoração.
 
-Para mudanças pequenas, `detailCount.min: 0` permite assunto sem corpo; `detailCount.max: 0` desabilita bullets. As configurações padrão continuam exigindo 2–4 detalhes. Se faltarem fatos para o mínimo, informe a limitação e sugira ajustar a preferência, sem mudar a configuração sozinho.
+Para mudanças pequenas, `detailCount.min: 0` permite assunto sem corpo; `detailCount.max: 0` desabilita bullets. New users use 0-4 details; existing settings and CI retain historical defaults. Se faltarem fatos para o mínimo, informe a limitação e sugira ajustar a preferência, sem mudar a configuração sozinho.

@@ -1,0 +1,42 @@
+{
+  "id": "monorepo-010",
+  "category": "monorepo",
+  "split": "holdout",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/nrwl/nx",
+    "revision": "247d3384a4ade59cccfa3bc413c5d6f43dd98335",
+    "parent": "8f8c6bf18d00e7f4933774cb244d3c706bb01292",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/nrwl--nx-11-LICENSE",
+        "sourceUrl": "https://github.com/nrwl/nx/blob/247d3384a4ade59cccfa3bc413c5d6f43dd98335/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "astro-docs/src/content/approved-community-plugins.json"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 5,
+    "deletions": 0,
+    "diffSha256": "e6ad84e1ec51da2982e6609b1a3dc885aaf79da9757a6e2ba836bfd46d31dbe9"
+  },
+  "originalCommit": {
+    "url": "https://github.com/nrwl/nx/commit/247d3384a4ade59cccfa3bc413c5d6f43dd98335",
+    "message": "chore(core): nx plugin submission @cdwr/nx-payload (#38250)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

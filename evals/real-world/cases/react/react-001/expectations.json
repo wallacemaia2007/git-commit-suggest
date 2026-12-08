@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "react-001",
+  "allowedTypes": [
+    "test"
+  ],
+  "expectedFacts": [
+    "Add a minimal app page rendering 'hello world' in the throw-path-tracing end-to-end fixture."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Implements path tracing or exception handling.",
+    "Adds a path-tracing assertion or executes an end-to-end test."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

@@ -1,0 +1,11 @@
+diff --git "a/build-plugin/spring-boot-antlib/src/main/java/org/springframework/boot/ant/package-info.java" "b/build-plugin/spring-boot-antlib/src/main/java/org/springframework/boot/ant/package-info.java"
+--- "a/build-plugin/spring-boot-antlib/src/main/java/org/springframework/boot/ant/package-info.java"
++++ "b/build-plugin/spring-boot-antlib/src/main/java/org/springframework/boot/ant/package-info.java"
+@@ -1,5 +1,6 @@
+ /*
+- * Copyright 2012-present the original author or authors.
++ * Copyright and licensing information for this source code can be found in
++ * the NOTICE and LICENSE files distributed with this project.
+  */
+ 
+ /**

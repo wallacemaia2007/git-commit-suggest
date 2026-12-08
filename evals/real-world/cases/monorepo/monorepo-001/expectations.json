@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "monorepo-001",
+  "allowedTypes": [
+    "test"
+  ],
+  "expectedFacts": [
+    "Add supportedPtyPlatform test cases for Windows builds at and below the 1809 threshold, a Windows NX_WINDOWS_PTY_SUPPORT=false opt-out, and ignoring that variable on Linux."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Implements or changes supportedPtyPlatform.",
+    "Proves behavior on a real Windows machine.",
+    "Tests passed."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

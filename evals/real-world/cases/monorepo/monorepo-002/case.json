@@ -1,0 +1,42 @@
+{
+  "id": "monorepo-002",
+  "category": "monorepo",
+  "split": "development",
+  "complexity": "medium",
+  "repository": {
+    "url": "https://github.com/nrwl/nx",
+    "revision": "4d918c3354c71a48bfb40cbc5268e586a1eb9c60",
+    "parent": "4d374829423cd426e04c7930a75ca648c1fef759",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/nrwl--nx-11-LICENSE",
+        "sourceUrl": "https://github.com/nrwl/nx/blob/4d918c3354c71a48bfb40cbc5268e586a1eb9c60/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "packages/nx/src/plugins/js/utils/typescript.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 26,
+    "deletions": 7,
+    "diffSha256": "9cb81247299095f44ef6414b6b35f83e049ae055a92c9de5ec4d636c26a9ebe3"
+  },
+  "originalCommit": {
+    "url": "https://github.com/nrwl/nx/commit/4d918c3354c71a48bfb40cbc5268e586a1eb9c60",
+    "message": "fix(core): read root tsconfig custom conditions without loading typescript (#38164)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

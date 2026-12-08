@@ -1,0 +1,42 @@
+{
+  "id": "angular-004",
+  "category": "angular",
+  "split": "development",
+  "complexity": "medium",
+  "repository": {
+    "url": "https://github.com/angular/angular",
+    "revision": "88ed4f4bfbcf352183f832b11a145293eac842ab",
+    "parent": "f319da0b6bb923251cd7ed12a4938e1c70e91b6d",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/angular--angular-6-LICENSE",
+        "sourceUrl": "https://github.com/angular/angular/blob/88ed4f4bfbcf352183f832b11a145293eac842ab/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "packages/core/src/linker/view_container_ref.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 39,
+    "deletions": 16,
+    "diffSha256": "c17f6e3ea3c32b440c8c47f3e89515b58ac3f89b5ec8cddbe4ee5382d2fdaefc"
+  },
+  "originalCommit": {
+    "url": "https://github.com/angular/angular/commit/88ed4f4bfbcf352183f832b11a145293eac842ab",
+    "message": "fix(core): correctly infer namespace for dynamic content",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

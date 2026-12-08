@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "java-005",
+  "allowedTypes": [
+    "test",
+    "fix"
+  ],
+  "expectedFacts": [
+    "Normalize CRLF to LF in the expected open-source and commercial notice text blocks used by ConventionsPluginTests."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Normalizes generated JAR resources or production notice files.",
+    "Changes license requirements."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "monorepo-008",
+  "allowedTypes": [
+    "chore",
+    "build"
+  ],
+  "expectedFacts": [
+    "Bump the root package.json @nx/conformance dependency from 24.2.0-beta.2 to 24.2.0-beta.3."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Updates all Nx packages.",
+    "Changes a lockfile.",
+    "Fixes a specific upstream defect."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

@@ -173,7 +173,7 @@ test("bad options and non-repositories fail instead of returning an empty select
   assert.throws(() => collectContext({ cwd }), /Git falhou/);
 });
 
-test("CLI checks setup before reading Git and returns preferences with prepared context", t => {
+test("CLI uses in-memory defaults on first use and returns saved preferences when present", t => {
   const cwd = fixture(t);
   const skill = path.join(temporaryDirectory(t), "skill");
   fs.cpSync(sourceSkill, skill, { recursive: true });
@@ -181,8 +181,9 @@ test("CLI checks setup before reading Git and returns preferences with prepared 
   const script = path.join(skill, "scripts", "prepare-context.mjs");
   const run = (...args) => spawnSync(process.execPath, [script, ...args], { cwd, encoding: "utf8" });
   const missing = run();
-  assert.equal(missing.status, 1);
-  assert.match(missing.stderr, /configuração ainda não foi concluída/);
+  assert.equal(missing.status, 0, missing.stderr);
+  assert.equal(JSON.parse(missing.stdout).config.detailCount.min, 0);
+  assert.equal(fs.existsSync(path.join(skill, "config.json")), false);
   assert.equal(run("--help").status, 0);
   fs.writeFileSync(path.join(skill, "config.json"), JSON.stringify({ ...getDefaultConfig(), language: "pt-BR", setupCompleted: true }));
   fs.writeFileSync(path.join(cwd, "new.txt"), "new content\n");

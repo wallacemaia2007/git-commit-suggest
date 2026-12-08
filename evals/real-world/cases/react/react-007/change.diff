@@ -1,0 +1,9 @@
+diff --git "a/test/e2e/next-image-new/preload-sizes/next.config.ts" "b/test/e2e/next-image-new/preload-sizes/next.config.ts"
+--- /dev/null
++++ "b/test/e2e/next-image-new/preload-sizes/next.config.ts"
+@@ -0,0 +1,5 @@
++import type { NextConfig } from 'next'
++
++const nextConfig: NextConfig = {}
++
++export default nextConfig

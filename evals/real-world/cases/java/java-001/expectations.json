@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "java-001",
+  "allowedTypes": [
+    "fix",
+    "refactor",
+    "build"
+  ],
+  "expectedFacts": [
+    "Resolve BOM upgrade versions through loadReleaseTrain() and the loaded release train's getVersions(library), retaining the superclass resolver when no release train is loaded."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Adds release-train caching or changes GitHub authentication.",
+    "Changes version comparison rules."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

@@ -5,7 +5,8 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { getDefaultConfig } from "../skills/git-commit-suggest/scripts/options.mjs";
+import { getDefaultConfig as defaults } from "../skills/git-commit-suggest/scripts/options.mjs";
+const getDefaultConfig = () => defaults({ legacy: true });
 import { validateMessage } from "../skills/git-commit-suggest/scripts/check-message.mjs";
 
 const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -27,7 +28,7 @@ test("accepts a correctly formatted Conventional Commit within configured limits
 
 test("subject-only messages are allowed only when the configured minimum is zero", () => {
   const message = "docs: correct installation example";
-  assert.equal(validateMessage(message).valid, false);
+  assert.equal(validateMessage(message, getDefaultConfig()).valid, false);
   for (const bodySeparator of ["blank", "dash"]) {
     const config = { ...getDefaultConfig(), bodySeparator, detailCount: { min: 0, max: 0 } };
     assert.equal(validateMessage(message, config).valid, true);
@@ -85,7 +86,7 @@ test("footers do not bypass detail format or count requirements", () => {
     "Refs: #123",
     "- First detail\n- Second detail\n\nBREAKING CHANGE: "
   ]) {
-    assert.equal(validateMessage(`feat(api): update response\n\n${body}`).valid, false, body);
+    assert.equal(validateMessage(`feat(api): update response\n\n${body}`, getDefaultConfig()).valid, false, body);
   }
 });
 
@@ -123,15 +124,15 @@ test("CLI validates stdin using the saved skill configuration", t => {
   assert.match(invalid.stderr, /Use de 2 a 4 bullets/);
 });
 
-test("CLI refuses to validate before setup is completed", t => {
+test("CLI validates with optional personal setup without writing preferences", t => {
   const skill = temporarySkill(t);
 
   const result = spawnSync(process.execPath, [path.join(skill, "scripts", "check-message.mjs")], {
     input: "fix(api): handle timeout\n\n- Retry once\n- Return an error\n",
     encoding: "utf8"
   });
-  assert.equal(result.status, 1);
-  assert.match(result.stderr, /configuração ainda não foi concluída/);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(fs.existsSync(path.join(skill, "config.json")), false);
 });
 
 test("CLI validates through a linked skill directory instead of silently succeeding", t => {

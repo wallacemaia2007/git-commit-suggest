@@ -1,0 +1,42 @@
+{
+  "id": "node-009",
+  "category": "node",
+  "split": "holdout",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/expressjs/express",
+    "revision": "ae6dd37680e3a00618d6c8a3e522f0ee4eeba1a4",
+    "parent": "ba006766fb964571723138708eacaba0f55759cd",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/expressjs--express-8-LICENSE",
+        "sourceUrl": "https://github.com/expressjs/express/blob/ae6dd37680e3a00618d6c8a3e522f0ee4eeba1a4/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "lib/request.js"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 2,
+    "deletions": 2,
+    "diffSha256": "9824e1605bab3a195a521ffcc47e397f4dffdb595ef050aa1a417256176c1b02"
+  },
+  "originalCommit": {
+    "url": "https://github.com/expressjs/express/commit/ae6dd37680e3a00618d6c8a3e522f0ee4eeba1a4",
+    "message": "feat: allow conditional revalidation for QUERY requests (#7366)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

@@ -1,0 +1,42 @@
+{
+  "id": "angular-003",
+  "category": "angular",
+  "split": "development",
+  "complexity": "medium",
+  "repository": {
+    "url": "https://github.com/angular/angular",
+    "revision": "f0729fdf408f448c76e2b282424a027d1087dfc7",
+    "parent": "0080bd7f40d4c6e25df8e250302f89af91deaa99",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/angular--angular-6-LICENSE",
+        "sourceUrl": "https://github.com/angular/angular/blob/f0729fdf408f448c76e2b282424a027d1087dfc7/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "packages/compiler-cli/preprocessor/test/hybrid_compiler_cache_invalidation_spec.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 42,
+    "deletions": 1,
+    "diffSha256": "a0f84f550a6c6364b37eaaca0795e79a9c881c2967da790ee634ae11047b1a32"
+  },
+  "originalCommit": {
+    "url": "https://github.com/angular/angular/commit/f0729fdf408f448c76e2b282424a027d1087dfc7",
+    "message": "test(compiler-cli): add rootDirs path canonicalization baseline tests",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

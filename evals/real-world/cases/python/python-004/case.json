@@ -1,0 +1,42 @@
+{
+  "id": "python-004",
+  "category": "python",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/pallets/flask",
+    "revision": "7689f98403e2c0b0bc8d1031e60f8cff2620e86a",
+    "parent": "d73fa1cdcbd8b1465c151db8924ba58b1dd14e35",
+    "license": "BSD-3-Clause",
+    "licenseFiles": [
+      {
+        "file": "licenses/pallets--flask-9-LICENSE.txt",
+        "sourceUrl": "https://github.com/pallets/flask/blob/7689f98403e2c0b0bc8d1031e60f8cff2620e86a/LICENSE.txt"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "tests/test_config.py"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 1,
+    "diffSha256": "61cc0dcf3cd85acc1e0480a3071f4ec55d63445515939507ac564e2f007ce639"
+  },
+  "originalCommit": {
+    "url": "https://github.com/pallets/flask/commit/7689f98403e2c0b0bc8d1031e60f8cff2620e86a",
+    "message": "drop support for Python 3.10",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

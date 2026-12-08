@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local quality metrics",
+  "type": "object",
+  "required": ["schemaVersion", "metadata", "sample", "metrics", "targets", "negativeCases", "limitations"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "sample": { "type": "object", "required": ["planned", "executed", "notExecuted", "independentlyReviewed", "humanDecided"] },
+    "metrics": { "type": "object", "additionalProperties": { "type": "object", "required": ["numerator", "denominator", "rate", "source"], "properties": { "numerator": { "type": "integer", "minimum": 0 }, "denominator": { "type": "integer", "minimum": 0 }, "rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }, "source": { "type": "string" } } } },
+    "negativeCases": { "type": "array" }, "limitations": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "java-006",
+  "allowedTypes": [
+    "docs",
+    "chore"
+  ],
+  "expectedFacts": [
+    "Replace the ant package-info source copyright header with a pointer to the project's distributed NOTICE and LICENSE files."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes the project's license terms.",
+    "Updates all source-file headers."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "react-009",
+  "category": "react",
+  "split": "holdout",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/vercel/next.js",
+    "revision": "aabd3aec259a0abf563cbfdb1aa0108524994ef4",
+    "parent": "dbbfacb7217974c4d6e37f2897fe54cefc5cc402",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/vercel--next.js-7-license.md",
+        "sourceUrl": "https://github.com/vercel/next.js/blob/aabd3aec259a0abf563cbfdb1aa0108524994ef4/license.md"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "turbopack/crates/turbopack-tests/tests/execution/turbopack/remove-unused-imports/local-reexport-import-shared/input/lib/patterns.js"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 0,
+    "deletions": 1,
+    "diffSha256": "e8be90ace8b878104fd137edc6f58e08d7f760b1c1876081259a1a24e010c973"
+  },
+  "originalCommit": {
+    "url": "https://github.com/vercel/next.js/commit/aabd3aec259a0abf563cbfdb1aa0108524994ef4",
+    "message": "Revert \"Turbopack: tree-shake imports re-exported through local export lists\" (#102777, #102776) (#102989)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

@@ -1,0 +1,42 @@
+{
+  "id": "docs-tests-002",
+  "category": "docs-tests",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/pytest-dev/pytest",
+    "revision": "8f91a8e09552ad5f7cca34dad18f0e2e3c61d39e",
+    "parent": "4f7d20e1be8c9b1659ef37458abe0cec694f4abd",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/pytest-dev--pytest-12-LICENSE",
+        "sourceUrl": "https://github.com/pytest-dev/pytest/blob/8f91a8e09552ad5f7cca34dad18f0e2e3c61d39e/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "doc/en/example/simple.rst"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 0,
+    "deletions": 1,
+    "diffSha256": "3d13854cae848a4728b69a2da16e903d026a320a8500bd5568372402002601ea"
+  },
+  "originalCommit": {
+    "url": "https://github.com/pytest-dev/pytest/commit/8f91a8e09552ad5f7cca34dad18f0e2e3c61d39e",
+    "message": "Upgrade black in blacken-docs to 26.10.1",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

@@ -1,0 +1,42 @@
+{
+  "id": "docs-tests-009",
+  "category": "docs-tests",
+  "split": "holdout",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/pytest-dev/pytest",
+    "revision": "4aab11fa64c525593378b5178e4e76fdeb678fc3",
+    "parent": "e3ad0868ef64756cb7755c11b031ae528eda32f3",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/pytest-dev--pytest-12-LICENSE",
+        "sourceUrl": "https://github.com/pytest-dev/pytest/blob/4aab11fa64c525593378b5178e4e76fdeb678fc3/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "changelog/13296.bugfix.rst"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 0,
+    "diffSha256": "0c4d5a9f523cd0b6d466a83ad97dddda3742c563297d25710c156673c4859704"
+  },
+  "originalCommit": {
+    "url": "https://github.com/pytest-dev/pytest/commit/4aab11fa64c525593378b5178e4e76fdeb678fc3",
+    "message": "Do not import conftest.py twice for paths differing only in case",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

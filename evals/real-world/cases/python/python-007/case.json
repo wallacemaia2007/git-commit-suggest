@@ -1,0 +1,42 @@
+{
+  "id": "python-007",
+  "category": "python",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/pallets/flask",
+    "revision": "2a8a38b051fc248865730bf3511bf2e2ea325e81",
+    "parent": "d8eaaba824655046958d1a97f11780de460c3271",
+    "license": "BSD-3-Clause",
+    "licenseFiles": [
+      {
+        "file": "licenses/pallets--flask-9-LICENSE.txt",
+        "sourceUrl": "https://github.com/pallets/flask/blob/2a8a38b051fc248865730bf3511bf2e2ea325e81/LICENSE.txt"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "src/flask/views.py"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 1,
+    "diffSha256": "b1daa74729eebdbbce6485d17d51a09719ba2d59f2a60f4171f18f9b15cb8c32"
+  },
+  "originalCommit": {
+    "url": "https://github.com/pallets/flask/commit/2a8a38b051fc248865730bf3511bf2e2ea325e81",
+    "message": "support query in methodview",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

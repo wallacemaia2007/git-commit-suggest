@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "node-004",
+  "allowedTypes": [
+    "docs"
+  ],
+  "expectedFacts": [
+    "Correct 'The is' to 'This is' in the request remote-address documentation."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes trusted-proxy handling or remote-address computation."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

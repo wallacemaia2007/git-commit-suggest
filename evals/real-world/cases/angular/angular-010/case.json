@@ -1,0 +1,42 @@
+{
+  "id": "angular-010",
+  "category": "angular",
+  "split": "holdout",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/angular/angular",
+    "revision": "add510ed82482b30e4b974433621ed6ef1cfb75f",
+    "parent": "e2b30299bca33e5e856e0c7f9f78602f833e4158",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/angular--angular-6-LICENSE",
+        "sourceUrl": "https://github.com/angular/angular/blob/add510ed82482b30e4b974433621ed6ef1cfb75f/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "ngp-vscode-ng-language-service/tests/test_helpers.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 2,
+    "deletions": 1,
+    "diffSha256": "0677fc06da0b9d1c2a8d1b20abe62a6ae45ae609824d213b5dfccf10dc29de19"
+  },
+  "originalCommit": {
+    "url": "https://github.com/angular/angular/commit/add510ed82482b30e4b974433621ed6ef1cfb75f",
+    "message": "build(vscode-extension): align NGP LSP dependencies with classic extension on v9",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

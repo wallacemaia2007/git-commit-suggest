@@ -1,0 +1,42 @@
+{
+  "id": "docs-tests-003",
+  "category": "docs-tests",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/pytest-dev/pytest",
+    "revision": "f8229198459edd2083b38436fce6ba54eb30d826",
+    "parent": "461052fc4697c3c60d8bb629bc0b2a92a9ce651a",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/pytest-dev--pytest-12-LICENSE",
+        "sourceUrl": "https://github.com/pytest-dev/pytest/blob/f8229198459edd2083b38436fce6ba54eb30d826/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "changelog/9582.bugfix.rst"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 0,
+    "diffSha256": "4f47b6f3aad3252de289a7a61e44809db4f4f78b85722e508fa95d100e54ab4e"
+  },
+  "originalCommit": {
+    "url": "https://github.com/pytest-dev/pytest/commit/f8229198459edd2083b38436fce6ba54eb30d826",
+    "message": "fix(rewrite): skip assertion rewriting in class bodies (#15476)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

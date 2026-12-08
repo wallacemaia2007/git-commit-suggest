@@ -1,0 +1,12 @@
+diff --git "a/packages/nx/src/daemon/server/planning-context.spec.ts" "b/packages/nx/src/daemon/server/planning-context.spec.ts"
+--- "a/packages/nx/src/daemon/server/planning-context.spec.ts"
++++ "b/packages/nx/src/daemon/server/planning-context.spec.ts"
+@@ -32,7 +32,7 @@ const payload = {
+     dependencies: {},
+     continuousDependencies: {},
+   },
+-  perTaskEnvs: {},
++  taskEnvs: { envs: [], envIndexByTask: {} },
+   cwd: '/',
+ };
+ 

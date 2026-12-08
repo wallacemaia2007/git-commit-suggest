@@ -1,0 +1,42 @@
+{
+  "id": "docs-tests-008",
+  "category": "docs-tests",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/pytest-dev/pytest",
+    "revision": "98b6887efeeb73a0b0e3703c4e313824183a7f8a",
+    "parent": "b5b89d99ef8e8b13f50f87e73aefb50eb5b6ada2",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/pytest-dev--pytest-12-LICENSE",
+        "sourceUrl": "https://github.com/pytest-dev/pytest/blob/98b6887efeeb73a0b0e3703c4e313824183a7f8a/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "testing/test_collection.py"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 3,
+    "deletions": 1,
+    "diffSha256": "4abefd2147cf0929de60a9e96de5ce099449b2fb56da7b2e9fdd289e1732992d"
+  },
+  "originalCommit": {
+    "url": "https://github.com/pytest-dev/pytest/commit/98b6887efeeb73a0b0e3703c4e313824183a7f8a",
+    "message": "Warn when `monkeypatch.setenv(prepend=...)` hits a set but empty variable, add `empty=` (#15433)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

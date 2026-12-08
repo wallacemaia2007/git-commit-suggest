@@ -1,0 +1,46 @@
+{
+  "id": "java-005",
+  "category": "java",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/spring-projects/spring-boot",
+    "revision": "3a24c6b4298ae1d97a75b1a9a303ae875bf972d0",
+    "parent": "f2280b95d1e4855d0bed967c162ad291b6b0321c",
+    "license": "Apache-2.0",
+    "licenseFiles": [
+      {
+        "file": "licenses/spring-projects--spring-boot-1-LICENSE",
+        "sourceUrl": "https://github.com/spring-projects/spring-boot/blob/3a24c6b4298ae1d97a75b1a9a303ae875bf972d0/LICENSE"
+      },
+      {
+        "file": "licenses/spring-projects--spring-boot-2-NOTICE",
+        "sourceUrl": "https://github.com/spring-projects/spring-boot/blob/3a24c6b4298ae1d97a75b1a9a303ae875bf972d0/NOTICE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "buildSrc/src/test/java/org/springframework/boot/build/ConventionsPluginTests.java"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 2,
+    "deletions": 2,
+    "diffSha256": "a547e3e6527eee344d4837db1f2e9ca9349a6b102b06afe95fc2d94db5a76e4e"
+  },
+  "originalCommit": {
+    "url": "https://github.com/spring-projects/spring-boot/commit/3a24c6b4298ae1d97a75b1a9a303ae875bf972d0",
+    "message": "Use UNIX line endings for legal resource files",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

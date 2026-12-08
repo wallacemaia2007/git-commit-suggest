@@ -1,0 +1,42 @@
+{
+  "id": "angular-006",
+  "category": "angular",
+  "split": "development",
+  "complexity": "medium",
+  "repository": {
+    "url": "https://github.com/angular/angular",
+    "revision": "37fba39d56fd05c71b39eaa5ebb3d1760863f1f9",
+    "parent": "6d706a2c4c62f88bb7b65e4106c1103cc39205e3",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/angular--angular-6-LICENSE",
+        "sourceUrl": "https://github.com/angular/angular/blob/37fba39d56fd05c71b39eaa5ebb3d1760863f1f9/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "packages/compiler-cli/preprocessor/test/partial_compilation_spec.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 67,
+    "deletions": 0,
+    "diffSha256": "6a7234931c459f85d1739e1cd4f35a6837201e9985b5e837d0fc29644883dd12"
+  },
+  "originalCommit": {
+    "url": "https://github.com/angular/angular/commit/37fba39d56fd05c71b39eaa5ebb3d1760863f1f9",
+    "message": "fix(compiler-cli): do not drop statically resolved dependencies during partial compilation",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

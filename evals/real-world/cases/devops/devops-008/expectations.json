@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "devops-008",
+  "allowedTypes": [
+    "ci",
+    "chore",
+    "build"
+  ],
+  "expectedFacts": [
+    "Update aws-actions/configure-aws-credentials in the e2e workflow from v6.2.3 to v6.2.4."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes the AWS role or region.",
+    "Rotates AWS credentials.",
+    "Fixes a specific upstream vulnerability."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

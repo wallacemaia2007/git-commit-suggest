@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "9576a4193e8304ad96cda7fcc8f41ba462162b20",
+  "candidateStage": "v1.4 development after phase 03; not a released stable version",
+  "inputsSha256": "c9b24a2221f9bf955d2c60c4f607e4bf6dda3850f3a0b7457f9647ef0abc5443",
+  "trialPlan": {
+    "preferred": 3,
+    "currentlyScheduled": 1
+  },
+  "prompts": [
+    {
+      "group": "A",
+      "path": "A-generic.md",
+      "sha256": "b317bfc37f30b9c4ef851284fa76a2343ccfe764ff3beff83461922a689350d2"
+    },
+    {
+      "group": "B",
+      "path": "B-v1.3.md",
+      "sha256": "9b17ab11afb0da39c1efacdc5e82a8f24e3d71ddb84e4ae956e67b392c65b183"
+    },
+    {
+      "group": "C",
+      "path": "C-v1.4-development.md",
+      "sha256": "e36590220254bb24ff917f46bff1003dcd5b9246d99fda0c70ee5fcb2bb8cf49"
+    }
+  ]
+}

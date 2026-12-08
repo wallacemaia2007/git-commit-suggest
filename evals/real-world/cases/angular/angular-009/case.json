@@ -1,0 +1,42 @@
+{
+  "id": "angular-009",
+  "category": "angular",
+  "split": "holdout",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/angular/angular",
+    "revision": "0f912001844362fabbef0e5c9059b1df8bc4a347",
+    "parent": "add510ed82482b30e4b974433621ed6ef1cfb75f",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/angular--angular-6-LICENSE",
+        "sourceUrl": "https://github.com/angular/angular/blob/0f912001844362fabbef0e5c9059b1df8bc4a347/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "packages/compiler-cli/preprocessor/src/processor.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 4,
+    "deletions": 4,
+    "diffSha256": "615a3fc017e587147a65510f3ed3c179e50878d5bd7da4b5a32a4eb1a667ae86"
+  },
+  "originalCommit": {
+    "url": "https://github.com/angular/angular/commit/0f912001844362fabbef0e5c9059b1df8bc4a347",
+    "message": "refactor(compiler-cli): do not wrap JIT signal query predicates in forwardRef in preprocessor",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

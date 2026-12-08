@@ -1,0 +1,42 @@
+{
+  "id": "node-008",
+  "category": "node",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/expressjs/express",
+    "revision": "91d333b4cfea158c9798d32e6665d36bd8e37c3d",
+    "parent": "28f732e98f5414391a4de55081f8c1cf239de9fc",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/expressjs--express-8-LICENSE",
+        "sourceUrl": "https://github.com/expressjs/express/blob/91d333b4cfea158c9798d32e6665d36bd8e37c3d/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "lib/response.js"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 4,
+    "diffSha256": "bab5d5af3c76adb06c46e26e4e5fff162cbafd8f46d6147eddc07cedf99018b2"
+  },
+  "originalCommit": {
+    "url": "https://github.com/expressjs/express/commit/91d333b4cfea158c9798d32e6665d36bd8e37c3d",
+    "message": "docs(res.location): clean up deprecated back string references (#7406)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

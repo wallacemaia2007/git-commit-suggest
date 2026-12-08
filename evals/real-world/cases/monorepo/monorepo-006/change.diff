@@ -1,0 +1,11 @@
+diff --git "a/packages/devkit/internal.ts" "b/packages/devkit/internal.ts"
+--- "a/packages/devkit/internal.ts"
++++ "b/packages/devkit/internal.ts"
+@@ -288,7 +288,6 @@ export {
+   findMatchingTargetNames,
+   findProjectForPath,
+   findProjectsNpmDependencies,
+-  flattenApiDiagnosticMessage,
+   flushChanges,
+   forceRegisterEsmLoader,
+   generatePrunedDeployOutput,

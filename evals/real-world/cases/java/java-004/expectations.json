@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "java-004",
+  "allowedTypes": [
+    "fix",
+    "refactor",
+    "build"
+  ],
+  "expectedFacts": [
+    "Read the commercial notice preamble through the local readString helper instead of directly calling Files.readString with UTF-8."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "The helper normalizes line endings, trims content, or changes encoding.",
+    "Changes commercial license text."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

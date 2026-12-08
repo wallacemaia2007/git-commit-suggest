@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-08",
+  "scope": "Aggregate of one local writing trial; detailed local run artifacts are not distributed",
+  "cases": 80,
+  "categories": 8,
+  "trialsPerGroup": 1,
+  "candidatePrompt": "Frozen v1.4 development prompt after semantic-validation phase",
+  "groups": {
+    "A": {
+      "generated": 80,
+      "independentlyReviewed": 80,
+      "passed": 78,
+      "failed": 2,
+      "criticalFindings": 2,
+      "structuralValidity": {
+        "numerator": 80,
+        "denominator": 80,
+        "rate": 1,
+        "source": "deterministic-check"
+      },
+      "classificationAccuracy": {
+        "numerator": 80,
+        "denominator": 80,
+        "rate": 1,
+        "source": "independently-curated-allowed-types"
+      },
+      "selectionFidelity": {
+        "numerator": 80,
+        "denominator": 80,
+        "rate": 1,
+        "source": "independent-review"
+      }
+    },
+    "B": {
+      "generated": 80,
+      "independentlyReviewed": 80,
+      "passed": 80,
+      "failed": 0,
+      "criticalFindings": 0,
+      "structuralValidity": {
+        "numerator": 80,
+        "denominator": 80,
+        "rate": 1,
+        "source": "deterministic-check"
+      },
+      "classificationAccuracy": {
+        "numerator": 80,
+        "denominator": 80,
+        "rate": 1,
+        "source": "independently-curated-allowed-types"
+      },
+      "selectionFidelity": {
+        "numerator": 80,
+        "denominator": 80,
+        "rate": 1,
+        "source": "independent-review"
+      }
+    },
+    "C": {
+      "generated": 80,
+      "independentlyReviewed": 80,
+      "passed": 80,
+      "failed": 0,
+      "criticalFindings": 0,
+      "structuralValidity": {
+        "numerator": 80,
+        "denominator": 80,
+        "rate": 1,
+        "source": "deterministic-check"
+      },
+      "classificationAccuracy": {
+        "numerator": 80,
+        "denominator": 80,
+        "rate": 1,
+        "source": "independently-curated-allowed-types"
+      },
+      "selectionFidelity": {
+        "numerator": 80,
+        "denominator": 80,
+        "rate": 1,
+        "source": "independent-review"
+      }
+    }
+  },
+  "controlledComparison": {
+    "comparable": false,
+    "issues": [
+      "unreported-model",
+      "unreported-settings"
+    ],
+    "observedRegressions": []
+  },
+  "humanDecisions": 0,
+  "negativeFindings": [
+    {
+      "group": "A",
+      "caseId": "node-008",
+      "finding": "Comment removal described as removal of runtime support"
+    },
+    {
+      "group": "A",
+      "caseId": "docs-tests-008",
+      "finding": "Unseen helper option described as established path-list behavior"
+    }
+  ],
+  "limitations": [
+    "No controlled model/settings metadata",
+    "One trial rather than three",
+    "No measured human acceptance or productivity",
+    "Small selected public licensed patches; sample is not statistically representative",
+    "Aggregate summary cannot substitute for independently replaying detailed run outputs"
+  ]
+}

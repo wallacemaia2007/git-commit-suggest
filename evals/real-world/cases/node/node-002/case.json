@@ -1,0 +1,42 @@
+{
+  "id": "node-002",
+  "category": "node",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/expressjs/express",
+    "revision": "a419aa7350389a275ab45fde2e849ed1f02449ef",
+    "parent": "6d2df035a95f3d1002be3e29997b7a4bfe976b5f",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/expressjs--express-8-LICENSE",
+        "sourceUrl": "https://github.com/expressjs/express/blob/a419aa7350389a275ab45fde2e849ed1f02449ef/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "test/acceptance/downloads.js"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 2,
+    "deletions": 2,
+    "diffSha256": "aa47c26cbc9eee52abab1251c9a616d9307c12b78b16a6e8b85f5818a6e83350"
+  },
+  "originalCommit": {
+    "url": "https://github.com/expressjs/express/commit/a419aa7350389a275ab45fde2e849ed1f02449ef",
+    "message": "Revert \"build(deps-dev): bump supertest from 6.3.0 to 7.3.0 (#7494)\" (#7518)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

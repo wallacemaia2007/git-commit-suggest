@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "react-007",
+  "allowedTypes": [
+    "test",
+    "chore"
+  ],
+  "expectedFacts": [
+    "Add a TypeScript Next.js config exporting an empty NextConfig object for the image preload-sizes end-to-end fixture."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Configures image preload sizes or image optimization settings.",
+    "Changes framework defaults."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "react-001",
+  "category": "react",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/vercel/next.js",
+    "revision": "95b66549020d2dc0d70266481abfb31f6d8603fb",
+    "parent": "16ce17958bf77ea3934635751e1f388ec80559d3",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/vercel--next.js-7-license.md",
+        "sourceUrl": "https://github.com/vercel/next.js/blob/95b66549020d2dc0d70266481abfb31f6d8603fb/license.md"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "test/e2e/app-dir/throw-path-tracing/app/page.tsx"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 3,
+    "deletions": 0,
+    "diffSha256": "b75337e1206cacb49cede02c31ead9911d6c43d6694f7f9a05cef96cb02326db"
+  },
+  "originalCommit": {
+    "url": "https://github.com/vercel/next.js/commit/95b66549020d2dc0d70266481abfb31f6d8603fb",
+    "message": "Turbopack: treat throw statements as early exits during analysis (#101052)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "angular-002",
+  "allowedTypes": [
+    "test",
+    "fix"
+  ],
+  "expectedFacts": [
+    "Change rootDirs deletion test expectations to evict the deleted src file's cache entry and retain the surviving bin peer's entry.",
+    "Remove the comment describing the previous baseline behavior."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Implements compiler cache invalidation.",
+    "Confirms the updated assertions pass."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "java-009",
+  "category": "java",
+  "split": "holdout",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/spring-projects/spring-boot",
+    "revision": "17b79503901965d1836a553a9d1ca10249434cce",
+    "parent": "0274313ccd4ecc8a669bcb0c5c447afa6cb4e51b",
+    "license": "Apache-2.0",
+    "licenseFiles": [
+      {
+        "file": "licenses/spring-projects--spring-boot-3-LICENSE",
+        "sourceUrl": "https://github.com/spring-projects/spring-boot/blob/17b79503901965d1836a553a9d1ca10249434cce/LICENSE.txt"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "core/spring-boot/src/main/java/org/springframework/boot/env/OriginTrackedPropertiesLoader.java"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 8,
+    "deletions": 11,
+    "diffSha256": "56836bb11c6cc52b88d8675697ce074780ef76d4ebd457a9e7ab3f49b3e5e8bb"
+  },
+  "originalCommit": {
+    "url": "https://github.com/spring-projects/spring-boot/commit/17b79503901965d1836a553a9d1ca10249434cce",
+    "message": "Preserve escaped whitespace in properties keys",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

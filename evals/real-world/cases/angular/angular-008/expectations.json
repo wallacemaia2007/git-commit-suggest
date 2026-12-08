@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "angular-008",
+  "allowedTypes": [
+    "fix",
+    "refactor"
+  ],
+  "expectedFacts": [
+    "Import SymbolKind for references and rename handling from @angular/compiler-cli/private/hybrid_analysis instead of the local symbols module."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes the SymbolKind enum values.",
+    "Changes rename search or reference-matching algorithms."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

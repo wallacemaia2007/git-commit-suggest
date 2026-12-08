@@ -3,7 +3,7 @@
   "language": "en",
   "maxSubjectLength": 72,
   "detailCount": {
-    "min": 2,
+    "min": 0,
     "max": 4
   },
   "bodySeparator": "blank",

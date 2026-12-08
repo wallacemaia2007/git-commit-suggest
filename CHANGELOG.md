@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.0-rc.1 - 2026-12-08 (prepared locally, unpublished)
+
+- Separate ignored local plans/run evidence from public source and restrict the installed npm package to runtime files, user guides and optional integration examples.
+- Make personal setup optional, with in-memory new-user defaults and preserved legacy saved/CI behavior; reject invalid preferences without overwriting them.
+- Add compact/standard/detailed modes and validated text/JSON message output while retaining existing report contracts and footers.
+- Strengthen evidence-based writing, classification, selection fidelity and critical semantic review rules.
+- Add 80 licensed real-world cases, frozen prompts, 240 independently reviewed trial responses and reproducible quality metrics; retain negative results and document missing controlled-comparison/human evidence.
+- Fix Windows installation lookup through equivalent paths, add worktree/submodule regression coverage and configure Node 18/20/22/24 CI.
+- Add English/Portuguese onboarding, migration/security guides, agent metadata and a real-helper execution video.
+- Prepare local package validation and first-use pilots. Hosted matrix, external-agent acceptance, final owner review and publication remain pending.
+
 ## 1.3.0 - 2026-12-08 (prepared locally)
 
 - Adiciona configuração por projeto com proveniência, policy, mapeamentos de scopes e perfis temporários.

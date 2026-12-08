@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "monorepo-009",
+  "allowedTypes": [
+    "feat",
+    "fix",
+    "build",
+    "chore"
+  ],
+  "expectedFacts": [
+    "Add an install-browsers Schema TypeScript interface with optional browsers: string[] and withDeps: boolean properties."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Implements browser installation.",
+    "Adds runtime validation or defaults.",
+    "Changes executor runtime behavior."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

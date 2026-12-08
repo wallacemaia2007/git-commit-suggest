@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "devops-005",
+  "allowedTypes": [
+    "fix",
+    "refactor"
+  ],
+  "expectedFacts": [
+    "Print the serialized metadata with GitHub.printUntrusted instead of core.info while retaining the metadata output assignment."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Proves a particular workflow-command injection exploit is prevented.",
+    "Changes the metadata JSON contents.",
+    "Changes GitHub.printUntrusted internals."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

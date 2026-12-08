@@ -1,0 +1,42 @@
+{
+  "id": "monorepo-005",
+  "category": "monorepo",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/nrwl/nx",
+    "revision": "62c36769c03405ef863b3b0100b48659b4b675a2",
+    "parent": "47a6c6268ca95b21b135d43c10c8cb3afbbcdc98",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/nrwl--nx-11-LICENSE",
+        "sourceUrl": "https://github.com/nrwl/nx/blob/62c36769c03405ef863b3b0100b48659b4b675a2/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "nx.json"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 0,
+    "diffSha256": "efc8a1c6b08f3200755a3b881d9bb3f6c49ecd8180c6bce634f268243b651c00"
+  },
+  "originalCommit": {
+    "url": "https://github.com/nrwl/nx/commit/62c36769c03405ef863b3b0100b48659b4b675a2",
+    "message": "feat(core): add NX_NATIVE_EXPERIMENT and restart the daemon when it changes (#38225)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

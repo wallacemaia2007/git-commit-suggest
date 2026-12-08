@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "python-005",
+  "allowedTypes": [
+    "docs"
+  ],
+  "expectedFacts": [
+    "Fix malformed Sphinx data references to g in request_context and test_request_context docstrings."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes request context behavior.",
+    "Changes global object availability."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

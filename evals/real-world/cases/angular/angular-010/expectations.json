@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "angular-010",
+  "allowedTypes": [
+    "test",
+    "fix",
+    "chore"
+  ],
+  "expectedFacts": [
+    "Change the language-service test helper's vscode-jsonrpc import from node to node.js.",
+    "Add a TODO about reverting the import when upgrading Classic and NGP to v10+."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Upgrades vscode-jsonrpc or the language-service dependencies.",
+    "Changes production language-service transport behavior."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

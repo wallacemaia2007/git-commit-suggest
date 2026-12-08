@@ -33,6 +33,19 @@ test("global mode puts global copies first and prioritizes the selected agent", 
   assert.equal(resolverWithAllCopies({ global: true })[0], scriptAt(home, ".claude/skills"));
 });
 
+test("aliased project paths resolve to the physical root without searching parent repositories", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "gcs-resolver-alias-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const project = path.join(root, "project"), alias = path.join(root, "alias");
+  fs.mkdirSync(path.join(project, "src", "nested"), { recursive: true });
+  const script = scriptAt(project, ".agents/skills");
+  fs.mkdirSync(path.dirname(script), { recursive: true });
+  fs.writeFileSync(script, "// fixture\n");
+  fs.symlinkSync(project, alias, process.platform === "win32" ? "junction" : "dir");
+  const found = findConfigureScript({ cwd: path.join(alias, "src", "nested"), projectRoot: project, home: path.join(root, "home"), agent: "codex", exists: fs.existsSync });
+  assert.deepEqual(found, [path.join(fs.realpathSync.native(project), ".agents", "skills", "git-commit-suggest", "scripts", "configure.mjs")]);
+});
+
 test("no flags preserves the previous project then global order and returns every copy", () => {
   const scripts = resolverWithAllCopies();
   assert.equal(scripts[0], scriptAt(cwd, ".claude/skills"));

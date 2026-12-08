@@ -1,0 +1,42 @@
+{
+  "id": "node-010",
+  "category": "node",
+  "split": "holdout",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/expressjs/express",
+    "revision": "18e5985b8a9d5e8423db0a9121f22bdaecd5b120",
+    "parent": "59e205a57a04fced6bb7b8ec0b5dec29461a9996",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/expressjs--express-8-LICENSE",
+        "sourceUrl": "https://github.com/expressjs/express/blob/18e5985b8a9d5e8423db0a9121f22bdaecd5b120/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "lib/response.js"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 4,
+    "deletions": 3,
+    "diffSha256": "5515f6b24845cb1f84feb8710f7bdfb206601ef7f613b1f269ceae6c442d6a47"
+  },
+  "originalCommit": {
+    "url": "https://github.com/expressjs/express/commit/18e5985b8a9d5e8423db0a9121f22bdaecd5b120",
+    "message": "fix(res.send): add Content-Length header only if Transfer-Encoding is not present (#4893)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

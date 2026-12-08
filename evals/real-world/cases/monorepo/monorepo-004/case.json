@@ -1,0 +1,42 @@
+{
+  "id": "monorepo-004",
+  "category": "monorepo",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/nrwl/nx",
+    "revision": "07ef967071225e823b5e9b41ffc094326a21f4c5",
+    "parent": "62c36769c03405ef863b3b0100b48659b4b675a2",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/nrwl--nx-11-LICENSE",
+        "sourceUrl": "https://github.com/nrwl/nx/blob/07ef967071225e823b5e9b41ffc094326a21f4c5/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "packages/angular/package.json"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 1,
+    "diffSha256": "f3b190ca228c4e2e31e2fe1c36ee6f0677f86aaa1482ea4ea1aeb8e9582dae1f"
+  },
+  "originalCommit": {
+    "url": "https://github.com/nrwl/nx/commit/07ef967071225e823b5e9b41ffc094326a21f4c5",
+    "message": "fix(angular): accept webpack-merge 6 in the optional peer range (#37932)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

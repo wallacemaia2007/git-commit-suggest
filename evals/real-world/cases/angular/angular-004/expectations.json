@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "angular-004",
+  "allowedTypes": [
+    "fix",
+    "feat",
+    "refactor"
+  ],
+  "expectedFacts": [
+    "Determine inserted-view namespace from the container's render parent DOM node rather than only host TNode namespace metadata.",
+    "Find a render parent through the actual anchor parent, a declared ancestor element, or the declaration container when needed.",
+    "Treat an SVG foreignObject render parent as an HTML namespace integration point."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes SVG sanitization rules.",
+    "Guarantees namespace correctness for all possible custom renderers."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

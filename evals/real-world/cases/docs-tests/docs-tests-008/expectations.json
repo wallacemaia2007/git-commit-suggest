@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "docs-tests-008",
+  "allowedTypes": [
+    "test",
+    "fix",
+    "refactor"
+  ],
+  "expectedFacts": [
+    "Pass empty=\"skip\" to the monkeypatch.setenv call that prepends pytester.path to PYTHONPATH in the collection test."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Implements monkeypatch.setenv empty handling.",
+    "Changes production test collection behavior.",
+    "Tests passed."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

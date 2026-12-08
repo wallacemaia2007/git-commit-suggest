@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "monorepo-003",
+  "allowedTypes": [
+    "test",
+    "fix",
+    "refactor",
+    "chore"
+  ],
+  "expectedFacts": [
+    "Change the planning-context test payload from perTaskEnvs: {} to taskEnvs with empty envs and envIndexByTask fields."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes the production daemon payload implementation.",
+    "Adds tests.",
+    "Tests passed."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

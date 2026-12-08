@@ -1,0 +1,42 @@
+{
+  "id": "devops-004",
+  "category": "devops",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/docker/build-push-action",
+    "revision": "7ed0556ffafb8eb312463411ef0a84a1dfe24d94",
+    "parent": "91670ba5a4df99a24efff8637a78c83fd1b0f6b1",
+    "license": "Apache-2.0",
+    "licenseFiles": [
+      {
+        "file": "licenses/docker--build-push-action-10-LICENSE",
+        "sourceUrl": "https://github.com/docker/build-push-action/blob/7ed0556ffafb8eb312463411ef0a84a1dfe24d94/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "src/main.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 4,
+    "deletions": 4,
+    "diffSha256": "d09a13387f4fe6bb400caad9f12d7a1244748d3a73bded27299c925ada6428c0"
+  },
+  "originalCommit": {
+    "url": "https://github.com/docker/build-push-action/commit/7ed0556ffafb8eb312463411ef0a84a1dfe24d94",
+    "message": "use the shared Buildx error summary helper",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

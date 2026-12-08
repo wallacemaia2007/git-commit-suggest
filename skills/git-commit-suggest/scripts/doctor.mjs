@@ -11,7 +11,7 @@ export function inspectInstallation(scripts) {
   const diagnostics = [];
   const installations = scripts.map((script, index) => {
     const directory = path.dirname(script);
-    const required = ["configure.mjs", "check-message.mjs", "prepare-context.mjs", "check-plan.mjs", "doctor.mjs", "saved-config.mjs", "options.mjs", "lib/effective-config.mjs", "lib/diagnostics.mjs", "lib/snapshot.mjs"];
+    const required = ["configure.mjs", "check-message.mjs", "prepare-context.mjs", "check-plan.mjs", "doctor.mjs", "saved-config.mjs", "options.mjs", "lib/effective-config.mjs", "lib/diagnostics.mjs", "lib/snapshot.mjs", "lib/message.mjs", "lib/output-format.mjs"];
     const missing = required.filter(name => !fs.existsSync(path.join(directory, name)));
     let configured = false;
     try { configured = JSON.parse(fs.readFileSync(path.join(directory, "..", "config.json"), "utf8"))?.setupCompleted === true; } catch {}
@@ -33,7 +33,7 @@ export function diagnose({ cwd = process.cwd(), scripts } = {}) {
       effective = resolveConfig({ cwd, personalDirectory: path.dirname(path.dirname(inventory.installations[0].path)), allowOutsideRepository: true });
       diagnostics.push(...effective.diagnostics);
       if (!effective.root) diagnostics.push(diagnostic("REPOSITORY_MISSING", "Execute dentro de um projeto Git para verificar preferências do projeto.", { severity: "warning" }));
-    } catch { diagnostics.push(diagnostic("CONFIG_INVALID_OR_INCOMPLETE", "Configuração ausente ou inválida. Use config --print ou config --effective para localizar e corrigir o problema.")); }
+    } catch (error) { diagnostics.push(diagnostic(error.code?.startsWith("CONFIG_") ? error.code : "CONFIG_INVALID", "Configuração inválida. Use config --print ou config --effective para localizar e corrigir o problema.")); }
   }
   if (Number(process.versions.node.split(".")[0]) < 18) diagnostics.push(diagnostic("RUNTIME_UNSUPPORTED", "Esta versão requer Node.js 18 ou superior."));
   return report({ runtime: { node: process.versions.node, platform: process.platform }, git: git(cwd, ["--version"], { optional: true })?.trim() ?? null, installations: inventory.installations, effective }, diagnostics);

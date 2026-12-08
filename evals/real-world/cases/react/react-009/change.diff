@@ -1,0 +1,5 @@
+diff --git "a/turbopack/crates/turbopack-tests/tests/execution/turbopack/remove-unused-imports/local-reexport-import-shared/input/lib/patterns.js" "b/turbopack/crates/turbopack-tests/tests/execution/turbopack/remove-unused-imports/local-reexport-import-shared/input/lib/patterns.js"
+--- "a/turbopack/crates/turbopack-tests/tests/execution/turbopack/remove-unused-imports/local-reexport-import-shared/input/lib/patterns.js"
++++ /dev/null
+@@ -1 +0,0 @@
+-export const PATTERN = /bot/i

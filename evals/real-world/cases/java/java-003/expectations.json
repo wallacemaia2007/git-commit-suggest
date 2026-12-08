@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "java-003",
+  "allowedTypes": [
+    "fix",
+    "feat",
+    "build"
+  ],
+  "expectedFacts": [
+    "Require BuildType when constructing ReleaseSchedule and choose its title-matching pattern accordingly.",
+    "Allow an optional ' (Enterprise)' suffix for non-open-source build release titles while keeping the open-source pattern unchanged."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Open-source builds now include Enterprise releases.",
+    "Changes the remote release-schedule endpoint or release dates."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

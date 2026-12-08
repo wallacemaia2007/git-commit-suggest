@@ -1,0 +1,42 @@
+{
+  "id": "docs-tests-004",
+  "category": "docs-tests",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/pytest-dev/pytest",
+    "revision": "6487e0a0a0e38556f586031feb07ea8097232008",
+    "parent": "b7cd93c1ab3379a242dcd2a52a840eac5eec90b0",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/pytest-dev--pytest-12-LICENSE",
+        "sourceUrl": "https://github.com/pytest-dev/pytest/blob/6487e0a0a0e38556f586031feb07ea8097232008/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "testing/test_pytester.py"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 6,
+    "deletions": 4,
+    "diffSha256": "3df8ec78bbe249fb1766e6fbf51571946e48bc579d9af45eedf9ef6e8c080644"
+  },
+  "originalCommit": {
+    "url": "https://github.com/pytest-dev/pytest/commit/6487e0a0a0e38556f586031feb07ea8097232008",
+    "message": "Pass encoding= in the #12731 test",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

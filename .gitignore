@@ -3,3 +3,11 @@ Thumbs.db
 *.log
 skills/git-commit-suggest/config.json
 /skills-lock.json
+
+# Local planning, evaluation runs and machine-specific validation evidence.
+/.local/
+/docs/v1.4/
+/docs/validation/
+/evals/results/v1.4/
+/assets/demo-execution.json
+*.tgz

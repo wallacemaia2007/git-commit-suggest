@@ -1,0 +1,42 @@
+{
+  "id": "node-006",
+  "category": "node",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/expressjs/express",
+    "revision": "9169cbe1127ed1f9bc4f80a70b82c412467dd156",
+    "parent": "7ef98448f8b38099ab1ded55e458538ad47a51e7",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/expressjs--express-8-LICENSE",
+        "sourceUrl": "https://github.com/expressjs/express/blob/9169cbe1127ed1f9bc4f80a70b82c412467dd156/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "examples/mvc/controllers/user/index.js"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 1,
+    "diffSha256": "44e7c8268dbfefcbf8d3656cdf22a71248b3cc77612910f526c51fd4d4885eac"
+  },
+  "originalCommit": {
+    "url": "https://github.com/expressjs/express/commit/9169cbe1127ed1f9bc4f80a70b82c412467dd156",
+    "message": "docs: add missing apostrophe in example (#7483)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

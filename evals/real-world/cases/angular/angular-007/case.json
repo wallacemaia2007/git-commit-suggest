@@ -1,0 +1,42 @@
+{
+  "id": "angular-007",
+  "category": "angular",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/angular/angular",
+    "revision": "6d706a2c4c62f88bb7b65e4106c1103cc39205e3",
+    "parent": "f21d075b7f4519c9dda61d288d666ffc93a7b3fe",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/angular--angular-6-LICENSE",
+        "sourceUrl": "https://github.com/angular/angular/blob/6d706a2c4c62f88bb7b65e4106c1103cc39205e3/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "packages/compiler-cli/preprocessor/api.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 7,
+    "deletions": 3,
+    "diffSha256": "86dc5991c038d6c661fcfc6db192987394e41535d64b6cd08ae161ff2af4460a"
+  },
+  "originalCommit": {
+    "url": "https://github.com/angular/angular/commit/6d706a2c4c62f88bb7b65e4106c1103cc39205e3",
+    "message": "refactor(compiler-cli): add internal _overlayDir sparse output mode to preprocessor",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

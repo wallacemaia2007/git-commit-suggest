@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "react-004",
+  "allowedTypes": [
+    "fix"
+  ],
+  "expectedFacts": [
+    "Return without cache seeding if getGitWorktreeInfo throws.",
+    "Suppress temporary-directory cleanup failures after seeding errors and include the original seeding error in the warning log."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Retries failed seeding.",
+    "Guarantees all cache errors are ignored or improves startup speed by a measured amount."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

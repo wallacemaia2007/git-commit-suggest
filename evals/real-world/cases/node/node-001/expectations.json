@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "node-001",
+  "allowedTypes": [
+    "test"
+  ],
+  "expectedFacts": [
+    "Add a View test checking that construction without an options object throws the missing-default-engine-and-extension error."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Implements missing-options handling in View.",
+    "Allows construction without a default engine or extension to succeed."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

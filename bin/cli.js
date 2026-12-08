@@ -21,8 +21,8 @@ Select an installation with -a <agent> and/or -g (global).
 Pass literal repository paths after -- to context. Read commands make no Git changes.`;
 const details = {
   config: "config [--print|--terminal|--set key=value|--init --project|--effective --json]",
-  check: "check [--file message.txt] [--json] [--ci] [--preset compact|detailed] [--set key=value]",
-  context: "context [--source auto|staged|unstaged|all] [--preset compact|detailed] [--set key=value] [--history] [--max-chars N] [--max-file-chars N] [-- paths...]",
+  check: "check [--file message.txt] [--json] [--format text|json] [--ci] [--mode compact|standard|detailed | --preset compact|detailed] [--set key=value]",
+  context: "context [--source auto|staged|unstaged|all] [--mode compact|standard|detailed | --preset compact|detailed] [--set key=value] [--history] [--max-chars N] [--max-file-chars N] [-- paths...]",
   plan: "plan check --file plan.json [--json] [--ci]",
   doctor: "doctor [--json]"
 };

@@ -1,0 +1,42 @@
+{
+  "id": "docs-tests-001",
+  "category": "docs-tests",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/pytest-dev/pytest",
+    "revision": "903f67d537482f4e9c8af14972518e477731d45b",
+    "parent": "f0b067d1921ab1fcb96aa484aa9ce0574e1fe8c0",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/pytest-dev--pytest-12-LICENSE",
+        "sourceUrl": "https://github.com/pytest-dev/pytest/blob/903f67d537482f4e9c8af14972518e477731d45b/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "changelog/12235.doc.rst"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 0,
+    "diffSha256": "89ff71975c0d233befc214be5fea787dec8b23a8308bfa9bdbca7ff33edef51a"
+  },
+  "originalCommit": {
+    "url": "https://github.com/pytest-dev/pytest/commit/903f67d537482f4e9c8af14972518e477731d45b",
+    "message": "Explain why OutcomeException derives from BaseException",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

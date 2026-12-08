@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "docs-tests-006",
+  "allowedTypes": [
+    "docs"
+  ],
+  "expectedFacts": [
+    "Add a changelog fragment describing Pytester.runpytest no longer sharing --basetemp across tests using pytester."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Implements the basetemp change.",
+    "Changes tmp_path_factory code.",
+    "Tests passed."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

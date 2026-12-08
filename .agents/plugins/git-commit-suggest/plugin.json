@@ -1,6 +1,6 @@
 {
   "name": "git-commit-suggest",
-  "version": "1.3.0",
+  "version": "1.4.0-rc.1",
   "description": "Configurable Conventional Commits suggestion skill",
   "repository": "https://github.com/wallacemaia2007/git-commit-suggest-skill",
   "skills": [

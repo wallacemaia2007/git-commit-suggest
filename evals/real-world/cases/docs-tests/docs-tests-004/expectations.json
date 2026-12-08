@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "docs-tests-004",
+  "allowedTypes": [
+    "test",
+    "fix",
+    "refactor"
+  ],
+  "expectedFacts": [
+    "Specify UTF-8 for artifact and artifact-path text reads and writes in the nested pytester artifact-preservation test."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes production pytester temporary-directory handling.",
+    "Adds new test cases.",
+    "Tests passed."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

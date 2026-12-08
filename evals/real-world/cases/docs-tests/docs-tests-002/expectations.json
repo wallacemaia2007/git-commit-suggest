@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "docs-tests-002",
+  "allowedTypes": [
+    "docs",
+    "style"
+  ],
+  "expectedFacts": [
+    "Remove an extra blank line between import os and the PYTEST_VERSION check in a documentation example."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes PYTEST_VERSION detection.",
+    "Changes runtime code.",
+    "Adds an example."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

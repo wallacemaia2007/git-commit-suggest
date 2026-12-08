@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "react-002",
+  "allowedTypes": [
+    "refactor"
+  ],
+  "expectedFacts": [
+    "Type getStagedFallbackParams input with a Pick of fallbackRouteParams, remainingPrerenderableParams, and throwOnEmptyStaticShell from DynamicPrerenderManifestRouteRuntime instead of an inline object type."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes runtime fallback parameter resolution.",
+    "Changes manifest generation or route prerendering."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "angular-002",
+  "category": "angular",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/angular/angular",
+    "revision": "c28850edd810a1667183e524ef6a97f0dfdc6b43",
+    "parent": "f0729fdf408f448c76e2b282424a027d1087dfc7",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/angular--angular-6-LICENSE",
+        "sourceUrl": "https://github.com/angular/angular/blob/c28850edd810a1667183e524ef6a97f0dfdc6b43/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "packages/compiler-cli/preprocessor/test/hybrid_compiler_cache_invalidation_spec.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 2,
+    "deletions": 4,
+    "diffSha256": "85e267395c38224ba74779e095f22b55b08655c977d0fa5bcf999f05ff600fee"
+  },
+  "originalCommit": {
+    "url": "https://github.com/angular/angular/commit/c28850edd810a1667183e524ef6a97f0dfdc6b43",
+    "message": "fix(compiler-cli): avoid rootDirs fallback when canonicalizing host paths",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

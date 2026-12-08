@@ -2,10 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { getDefaultConfig, options, getValue, setValue, validateConfig } from "../options.mjs";
-import { readSavedConfig } from "../saved-config.mjs";
+import { inspectSavedConfig } from "../saved-config.mjs";
 import { gitRoot, git } from "./git.mjs";
 import { diagnostic } from "./diagnostics.mjs";
 import { readConventions } from "./conventions.mjs";
+import { presentationPreset } from "./output-format.mjs";
 
 export const projectFileName = ".git-commit-suggest.json";
 export const presets = { compact: { detailCount: { min: 0, max: 0 } }, detailed: { detailCount: { min: 2, max: 4 } } };
@@ -93,11 +94,13 @@ function layer(config, input, label, origins) {
   }
 }
 
-export function resolveConfig({ cwd = process.cwd(), personalDirectory, ci = false, preset, overrides = {}, history = false, historyLimit = 20, allowOutsideRepository = false } = {}) {
-  const personal = ci ? {} : readSavedConfig(personalDirectory);
+export function resolveConfig({ cwd = process.cwd(), personalDirectory, ci = false, preset, presentationMode, overrides = {}, history = false, historyLimit = 20, allowOutsideRepository = false } = {}) {
+  preset = presentationPreset(presentationMode, preset);
+  const personalState = ci ? { state: "ignored", config: {} } : inspectSavedConfig(personalDirectory);
+  const personal = personalState.state === "absent" ? {} : personalState.config;
   const root = allowOutsideRepository ? git(cwd, ["rev-parse", "--show-toplevel"], { optional: true })?.replace(/\r?\n$/, "") ?? null : gitRoot(cwd);
   const project = root ? readProject(root) : {};
-  const config = getDefaultConfig();
+  const config = getDefaultConfig({ legacy: ci || personalState.state !== "absent" });
   const origins = Object.fromEntries(options.map(option => [option.key, "defaults"]));
   layer(config, personal, "personal", origins);
   layer(config, project, "project", origins);
@@ -111,6 +114,7 @@ export function resolveConfig({ cwd = process.cwd(), personalDirectory, ci = fal
   const policy = project.policy ?? {};
   const conventions = root ? readConventions(root, { history, historyLimit }) : { source: null, rules: [], diagnostics: [] };
   const diagnostics = [...conventions.diagnostics];
+  if (personalState.state === "incomplete") diagnostics.push(diagnostic("CONFIG_SETUP_OPTIONAL", "Preferências existentes usadas em memória; configuração não marcada como salva.", { severity: "warning" }));
   const mappings = project.scopeMappings ?? [];
   for (let index = 0; index < mappings.length; index++) {
     const prefix = mappings[index].pattern.split(/[?*]/)[0];
@@ -118,7 +122,7 @@ export function resolveConfig({ cwd = process.cwd(), personalDirectory, ci = fal
       diagnostics.push(diagnostic("SCOPE_MAPPING_OVERLAP", "Mapeamentos podem se sobrepor; vence o primeiro declarado.", { severity: "warning", field: `scopeMappings.${index}` }));
     }
   }
-  return { schemaVersion: 1, root, config: { ...checked.config, policy, conventionRules: conventions.rules }, origins, policy, scopeMappings: mappings, conventions, diagnostics, mode: ci ? "ci" : "interactive" };
+  return { schemaVersion: 1, root, config: { ...checked.config, policy, conventionRules: conventions.rules }, origins, personalState: personalState.state, presentationMode: presentationMode ?? preset ?? "standard", policy, scopeMappings: mappings, conventions, diagnostics, mode: ci ? "ci" : "interactive" };
 }
 
 export function suggestScope(files, effective) {

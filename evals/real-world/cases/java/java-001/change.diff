@@ -1,0 +1,15 @@
+diff --git "a/buildSrc/src/main/java/org/springframework/boot/build/bom/bomr/UpgradeBom.java" "b/buildSrc/src/main/java/org/springframework/boot/build/bom/bomr/UpgradeBom.java"
+--- "a/buildSrc/src/main/java/org/springframework/boot/build/bom/bomr/UpgradeBom.java"
++++ "b/buildSrc/src/main/java/org/springframework/boot/build/bom/bomr/UpgradeBom.java"
+@@ -79,9 +79,8 @@ protected void upgradesApplied(List<Upgrade> upgrades) {
+ 
+ 	@Override
+ 	protected VersionResolver getVersionResolver() {
+-		String releaseTrain = getReleaseTrain().getOrNull();
+-		return (releaseTrain != null)
+-				? new ReleaseTrainVersionResolver(createGitHub("bomr.github.release-train-token"), releaseTrain)
++		ReleaseTrain releaseTrain = loadReleaseTrain();
++		return (releaseTrain != null) ? (groupId, artifactId, library) -> releaseTrain.getVersions(library)
+ 				: super.getVersionResolver();
+ 	}
+ 

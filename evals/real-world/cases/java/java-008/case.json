@@ -1,0 +1,42 @@
+{
+  "id": "java-008",
+  "category": "java",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/spring-projects/spring-boot",
+    "revision": "8f7dbcb68b7024c8ea95eb7181ce2494e1cc3a71",
+    "parent": "d0cb75349e3438524065f7418f8f5f760e64d930",
+    "license": "Apache-2.0",
+    "licenseFiles": [
+      {
+        "file": "licenses/spring-projects--spring-boot-3-LICENSE",
+        "sourceUrl": "https://github.com/spring-projects/spring-boot/blob/8f7dbcb68b7024c8ea95eb7181ce2494e1cc3a71/LICENSE.txt"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "core/spring-boot/src/test/java/org/springframework/boot/task/SimpleAsyncTaskExecutorBuilderTests.java"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 12,
+    "deletions": 1,
+    "diffSha256": "7a197c978788108a079cfad67afe8a30a3b9c0921b6252132e8834b75e10d47c"
+  },
+  "originalCommit": {
+    "url": "https://github.com/spring-projects/spring-boot/commit/8f7dbcb68b7024c8ea95eb7181ce2494e1cc3a71",
+    "message": "Start building against Spring Framework 7.1.1 snapshots",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

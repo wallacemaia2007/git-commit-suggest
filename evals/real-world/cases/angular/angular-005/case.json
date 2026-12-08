@@ -1,0 +1,42 @@
+{
+  "id": "angular-005",
+  "category": "angular",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/angular/angular",
+    "revision": "46c079369f2882588fbf1ed814ff86accd6b8d7d",
+    "parent": "37fba39d56fd05c71b39eaa5ebb3d1760863f1f9",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/angular--angular-6-LICENSE",
+        "sourceUrl": "https://github.com/angular/angular/blob/46c079369f2882588fbf1ed814ff86accd6b8d7d/LICENSE"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "packages/router/src/navigation_transition.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 7,
+    "deletions": 8,
+    "diffSha256": "5adb917769dedda543adacbd5ed2f0e11d4a9f3157e3a9f91f32714ac38c842d"
+  },
+  "originalCommit": {
+    "url": "https://github.com/angular/angular/commit/46c079369f2882588fbf1ed814ff86accd6b8d7d",
+    "message": "fix(router): set currentNavigation.targetRouterState after loading components and resources",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

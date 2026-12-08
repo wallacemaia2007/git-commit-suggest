@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "python-004",
+  "allowedTypes": [
+    "test",
+    "refactor",
+    "chore"
+  ],
+  "expectedFacts": [
+    "Import tomllib directly at module scope and remove the importorskip from the TOML config test."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes the project's supported Python version.",
+    "Adds a third-party TOML dependency.",
+    "Tests passed."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

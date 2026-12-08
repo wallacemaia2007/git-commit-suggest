@@ -1,0 +1,4 @@
+interface:
+  display_name: "Git Commit Suggest"
+  short_description: "Evidence-based commit suggestions from selected Git changes"
+  default_prompt: "Use $git-commit-suggest to suggest a validated commit for my selected Git changes."

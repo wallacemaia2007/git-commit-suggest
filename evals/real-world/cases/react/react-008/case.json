@@ -1,0 +1,42 @@
+{
+  "id": "react-008",
+  "category": "react",
+  "split": "development",
+  "complexity": "small",
+  "repository": {
+    "url": "https://github.com/vercel/next.js",
+    "revision": "cbc43ee65c83efcc3de37f3a2abd3f14387bf9d2",
+    "parent": "aabd3aec259a0abf563cbfdb1aa0108524994ef4",
+    "license": "MIT",
+    "licenseFiles": [
+      {
+        "file": "licenses/vercel--next.js-7-license.md",
+        "sourceUrl": "https://github.com/vercel/next.js/blob/cbc43ee65c83efcc3de37f3a2abd3f14387bf9d2/license.md"
+      }
+    ]
+  },
+  "input": {
+    "source": "staged",
+    "paths": [
+      "evals/evals/agent-051-prefetch-until-navigation/EVAL.ts"
+    ],
+    "diffFile": "change.diff",
+    "completeSelectedFile": true,
+    "additions": 1,
+    "deletions": 1,
+    "diffSha256": "ec2230cf4a35e5673cfb9aa0ba0bf87b967a5eaddb5e62fa23b37cbd932e0145"
+  },
+  "originalCommit": {
+    "url": "https://github.com/vercel/next.js/commit/cbc43ee65c83efcc3de37f3a2abd3f14387bf9d2",
+    "message": "Accept the per-link prefetch alias in the project eval (#102993)",
+    "role": "review reference only; not a gold answer and never exported to writer"
+  },
+  "sanitization": {
+    "publicSource": true,
+    "credentialMarkerScreened": true,
+    "redactions": 0,
+    "limitation": "Pattern screening is not a complete secret scanner"
+  },
+  "dataset": "real-world",
+  "schemaVersion": 1
+}

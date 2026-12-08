@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "python-002",
+  "allowedTypes": [
+    "refactor",
+    "fix",
+    "chore"
+  ],
+  "expectedFacts": [
+    "Annotate App.default_config as collections.abc.Mapping[str, Any] instead of dict[str, Any]."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Makes default_config immutable at runtime.",
+    "Changes configuration values or loading behavior."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

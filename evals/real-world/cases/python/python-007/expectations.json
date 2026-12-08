@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "python-007",
+  "allowedTypes": [
+    "feat",
+    "fix"
+  ],
+  "expectedFacts": [
+    "Add query to the recognized HTTP method names in http_method_funcs."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Adds a query route decorator.",
+    "Implements a new query handler.",
+    "Updates routing tests."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "node-002",
+  "allowedTypes": [
+    "test",
+    "refactor"
+  ],
+  "expectedFacts": [
+    "Use request(app).get('/files/../index.js') instead of utils.getRawPath in the downloads acceptance test and remove the utils import.",
+    "Keep the assertion that the response status is 403."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes directory-traversal protection in the server.",
+    "Proves the request helper preserves a raw traversal path."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

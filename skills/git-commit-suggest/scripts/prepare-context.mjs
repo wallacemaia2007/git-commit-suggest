@@ -11,7 +11,8 @@ const scriptPath = fs.realpathSync(fileURLToPath(import.meta.url));
 const sources = ["auto", "staged", "unstaged", "all"];
 const help = `Usage: node <skill-dir>/scripts/prepare-context.mjs [options] [-- paths...]
 
-Collect read-only Git context as JSON. Requires completed skill configuration.
+Collect read-only Git context as JSON. Personal configuration is optional.
+  --mode compact|standard|detailed  Temporary detail level (or use --preset)
   --source auto|staged|unstaged|all  Default: auto (staged, otherwise unstaged + new files)
   --max-chars NUMBER               Content budget, 1000–200000 (default: 24000)
   --max-file-chars NUMBER          Per-file limit (default: 8000, at most total budget)
@@ -124,20 +125,22 @@ function main(args) {
   const options = { paths: [] };
   const assignments = [];
   let preset;
+  let presentationMode;
   let history = false;
   for (let index = 0; index < args.length; index++) {
     if (args[index] === "--") { options.paths = args.slice(index + 1); break; }
     if (args[index] === "--source" && args[index + 1]) options.source = args[++index];
     else if (args[index] === "--preset" && args[index + 1]) preset = args[++index];
+    else if (args[index] === "--mode" && args[index + 1]) presentationMode = args[++index];
     else if (args[index] === "--history") history = true;
     else if (args[index] === "--set" && args[index + 1]) assignments.push(args[++index]);
     else if (args[index] === "--max-chars" && args[index + 1]) options.maxChars = Number(args[++index]);
     else if (args[index] === "--max-file-chars" && args[index + 1]) options.maxFileChars = Number(args[++index]);
     else throw new Error("Argumento inválido. Use --help; informe arquivos depois de --.");
   }
-  const effective = resolveConfig({ preset, history, overrides: parseAssignments(assignments) });
+  const effective = resolveConfig({ preset, presentationMode, history, overrides: parseAssignments(assignments) });
   const context = collectContext(options);
-  console.log(JSON.stringify({ ...context, config: effective.config, configOrigins: effective.origins, conventions: effective.conventions, diagnostics: effective.diagnostics, suggestedScope: suggestScope(context.changes.map(change => change.path), effective) }, null, 2));
+  console.log(JSON.stringify({ ...context, config: effective.config, configOrigins: effective.origins, presentationMode: effective.presentationMode, conventions: effective.conventions, diagnostics: effective.diagnostics, suggestedScope: suggestScope(context.changes.map(change => change.path), effective) }, null, 2));
   if (context.blocked) process.exitCode = 2;
 }
 

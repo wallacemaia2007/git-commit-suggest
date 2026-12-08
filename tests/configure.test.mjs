@@ -59,21 +59,21 @@ test("zero detail counts allow optional bodies without altering the defaults", (
     assert.deepEqual(result.errors, []);
     assert.deepEqual(result.config.detailCount, detailCount);
   }
-  assert.deepEqual(getDefaultConfig().detailCount, { min: 2, max: 4 });
+  assert.deepEqual(getDefaultConfig().detailCount, { min: 0, max: 4 });
+  assert.deepEqual(getDefaultConfig({ legacy: true }).detailCount, { min: 2, max: 4 });
   assert.ok(validateConfig({ detailCount: { min: 1, max: 0 } }).errors.length > 0);
 });
 
-test("configuration merge preserves choices, adds defaults, and replaces invalid values", t => {
+test("configuration merge preserves choices and rejects invalid values without writing", t => {
   const dir = temporarySkill(t);
   saveConfig({ ...getDefaultConfig(), language: "fr", maxSubjectLength: 80 }, () => {}, dir);
   const merged = loadConfig(() => {}, dir);
   assert.equal(merged.language, "fr");
   assert.equal(merged.maxSubjectLength, 80);
   fs.writeFileSync(path.join(dir, "config.json"), JSON.stringify({ language: "xx", imperativeMood: false }));
-  const invalid = loadConfig(() => {}, dir);
-  assert.equal(invalid.language, "en");
-  assert.equal(invalid.imperativeMood, false);
-  assert.equal(invalid.detailCount.min, 2);
+  const before = fs.readFileSync(path.join(dir, "config.json"));
+  assert.throws(() => loadConfig(() => {}, dir), /valores inválidos/);
+  assert.deepEqual(fs.readFileSync(path.join(dir, "config.json")), before);
 });
 
 test("API rejects missing token and invalid Host, then saves valid config and closes", async t => {
@@ -95,6 +95,11 @@ test("API rejects missing token and invalid Host, then saves valid config and cl
   const headers = { "X-Token": token, "Content-Type": "application/json" };
   const invalid = await fetch(`${base}/api/save`, { method: "POST", headers, body: JSON.stringify({ config: { language: "xx" } }) });
   assert.equal(invalid.status, 400);
+  for (const config of [null, [], "invalid", { detailCount: [] }, { scope: false }, { configVersion: 99 }]) {
+    const rejected = await fetch(`${base}/api/save`, { method: "POST", headers, body: JSON.stringify({ config }) });
+    assert.equal(rejected.status, 400);
+    assert.throws(() => saveConfig(config, () => {}, dir));
+  }
   assert.equal(fs.existsSync(path.join(dir, "config.json")), false);
   const closed = once(server, "close");
   const saved = await fetch(`${base}/api/save`, { method: "POST", headers, body: JSON.stringify({ config: { ...getDefaultConfig(), language: "pt-BR" } }) });

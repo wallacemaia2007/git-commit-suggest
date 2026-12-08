@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "python-001",
+  "allowedTypes": [
+    "refactor",
+    "fix",
+    "chore"
+  ],
+  "expectedFacts": [
+    "Remove Response's explicit autocorrect_location_header=False class override."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Sets autocorrect_location_header to true.",
+    "Changes Werkzeug's inherited default.",
+    "Adds redirect tests."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "angular-001",
+  "allowedTypes": [
+    "docs"
+  ],
+  "expectedFacts": [
+    "Document reload() returning false while loading, for undefined params, or when params evaluation fails, including dependency errors."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes resource reload runtime behavior.",
+    "Adds new error handling."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

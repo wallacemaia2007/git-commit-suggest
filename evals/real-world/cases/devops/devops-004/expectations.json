@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "devops-004",
+  "allowedTypes": [
+    "fix",
+    "refactor"
+  ],
+  "expectedFacts": [
+    "On a nonzero buildx exit, retain the check stdout warning summary branch and otherwise construct an error using Buildx.getErrorMessage(res.stderr), including when stderr is empty."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Defines how Buildx.getErrorMessage parses stderr.",
+    "Adds error-handling tests.",
+    "Changes successful build results."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

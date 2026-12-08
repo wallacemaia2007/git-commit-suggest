@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "docs-tests-009",
+  "allowedTypes": [
+    "docs"
+  ],
+  "expectedFacts": [
+    "Add a changelog fragment describing duplicate Windows conftest.py imports caused by differing command-line path casing and the resulting duplicate-option errors."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Implements Windows path normalization.",
+    "Changes conftest importing code.",
+    "Adds regression tests."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}

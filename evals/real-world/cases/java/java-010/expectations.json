@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "java-010",
+  "allowedTypes": [
+    "test",
+    "fix"
+  ],
+  "expectedFacts": [
+    "Update stack-trace maximum-length tests to expect a minimum accepted length of 3.",
+    "Add rejection coverage for length 2 and limit ellipsis cases to values of at least 3."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Implements production validation of maximum length.",
+    "The negative-length test newly passes a negative value; its visible argument remains 0."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

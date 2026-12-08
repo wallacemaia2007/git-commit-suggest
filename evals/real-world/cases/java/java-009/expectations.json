@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "java-009",
+  "allowedTypes": [
+    "fix",
+    "refactor"
+  ],
+  "expectedFacts": [
+    "Stop property-key collection at whitespace or a property delimiter, then consume following whitespace and an optional delimiter.",
+    "Remove the separate trim() call from loaded property keys."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Changes property-value escaping or list expansion rules.",
+    "Improves parsing performance by a measured amount."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-one"
+  }
+}

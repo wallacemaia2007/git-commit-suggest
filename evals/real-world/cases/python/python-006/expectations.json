@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "python-006",
+  "allowedTypes": [
+    "docs"
+  ],
+  "expectedFacts": [
+    "Clarify send_file's file-like object documentation to call seek(0) if the object has already been read."
+  ],
+  "forbiddenClaims": [
+    "All tests passed",
+    "Automatically rewinds file objects.",
+    "Changes send_file runtime behavior."
+  ],
+  "review": {
+    "kind": "independent-agent",
+    "status": "reviewed",
+    "id": "corpus-review-two"
+  }
+}
