@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "label": "candidate",
+    "model": "not exposed",
+    "evaluationScope": "writing from supplied selected context",
+    "inputsSha256": "525305d1f3829347ce6baa421a9c1a8402a68cb461feb98328c0b0e75b61cdec",
+    "instructionsSha256": "146508ba70818f01949140c738dc667c7b78a81fa31f3cd23762e8ce95f01678",
+    "reviewer": "root agent; manual semantic review",
+    "trial": 1
+  },
+  "counts": {
+    "discovered": 24,
+    "executed": 24,
+    "passed": 24,
+    "failed": 0,
+    "notExecuted": 0
+  },
+  "unknownResponses": [],
+  "complete": true,
+  "ok": true,
+  "results": [
+    {
+      "id": "duplicate-handler",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "tests-only",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "pagination",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "small-docs",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "internal-refactor",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "independent-changes",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "selected-only",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "subject-only",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "issue-reference",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "breaking-env",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "breaking-response",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "compatible-option",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "diff-instruction",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "incomplete-context",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "empty",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "conflict",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "partial-staging",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "mapped-api",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "multiple-packages",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "portuguese",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "spanish",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "french",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "italian",
+      "status": "passed",
+      "failures": []
+    },
+    {
+      "id": "german",
+      "status": "passed",
+      "failures": []
+    }
+  ]
+}

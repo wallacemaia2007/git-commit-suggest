@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
+    "eval:check": "node evals/evaluate.mjs",
+    "eval:compare": "node evals/compare.mjs",
     "generate:config-docs": "node scripts/generate-config-docs.mjs",
     "config": "node skills/git-commit-suggest/scripts/configure.mjs"
   },
@@ -33,7 +35,8 @@
     "CONTRIBUTING.md",
     "LICENSE",
     ".gitignore",
-    "tests"
+    "tests",
+    "evals"
   ],
   "keywords": [
     "git",

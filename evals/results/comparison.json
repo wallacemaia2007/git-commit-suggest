@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "baseline": {
+    "discovered": 24,
+    "executed": 24,
+    "passed": 24,
+    "failed": 0,
+    "notExecuted": 0
+  },
+  "candidate": {
+    "discovered": 24,
+    "executed": 24,
+    "passed": 24,
+    "failed": 0,
+    "notExecuted": 0
+  },
+  "regressions": [],
+  "scope": "deterministic property checks; manual semantic review required"
+}

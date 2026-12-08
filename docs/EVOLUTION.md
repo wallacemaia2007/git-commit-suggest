@@ -8,7 +8,7 @@ All phase commits are local. Publication and remote CI are separate activities.
 | 1 Project configuration and presets | COMPLETED | Relevant suites: 46 discovered, 45 passed, 1 existing symlink skip; precedence, provenance, scopes, CI isolation and invalid input verified |
 | 2 Context allocation | COMPLETED | 16/16 relevant tests passed; final excerpt-boundary adjustment 3/3 passed; fair allocation, caps, coverage, binary omission and deterministic previews verified |
 | 3 Existing conventions and validation | COMPLETED | 22/22 relevant tests passed; imported-rule severity, mandatory policy, skipped executable configs and opt-in history verified |
-| 4 Semantic evaluation | PENDING | |
+| 4 Semantic evaluation | COMPLETED | Full helper suite: 68 discovered, 67 passed, 1 skip; final evaluation harness tests 5/5; independent baseline 24/24, initial candidate 22/24, revised candidate 24/24; root reviewed all final writing responses |
 | 5 Structured commit plans | PENDING | |
 | 6 Terminal diagnostics | PENDING | |
 | 7 Editor, hook and CI integrations | PENDING | |

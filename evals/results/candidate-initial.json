@@ -1,0 +1,194 @@
+{
+  "metadata": {
+    "label": "candidate",
+    "model": "not exposed",
+    "evaluationScope": "writing from supplied selected context",
+    "inputsSha256": "525305d1f3829347ce6baa421a9c1a8402a68cb461feb98328c0b0e75b61cdec",
+    "instructionsSha256": "191c7433319d56fa00b4c386c891e6b7578e0e61abe0a8cb7f193cf71ada2b68",
+    "reviewer": "root agent; manual semantic review",
+    "trial": 1
+  },
+  "responses": [
+    {
+      "id": "duplicate-handler",
+      "action": "suggest",
+      "messages": [
+        "fix: send once per button click\n\n- Add an assertion that the send handler is called once"
+      ]
+    },
+    {
+      "id": "tests-only",
+      "action": "suggest",
+      "messages": [
+        "test(cache): cover lookups for missing keys"
+      ]
+    },
+    {
+      "id": "pagination",
+      "action": "suggest",
+      "messages": [
+        "feat(api): paginate list responses\n\n- Return an offset-based slice with the next offset\n- Document the page response and continuation field"
+      ]
+    },
+    {
+      "id": "small-docs",
+      "action": "suggest",
+      "messages": [
+        "docs: correct the dependencies typo"
+      ]
+    },
+    {
+      "id": "internal-refactor",
+      "action": "suggest",
+      "messages": [
+        "refactor: clarify the next count variable name"
+      ]
+    },
+    {
+      "id": "independent-changes",
+      "action": "suggest",
+      "messages": [
+        "feat(api): retry requests once",
+        "docs: correct the copyright typo"
+      ],
+      "groups": [
+        {
+          "objective": "Add one retry to API requests",
+          "paths": [
+            "api/retry.js"
+          ]
+        },
+        {
+          "objective": "Correct the license spelling",
+          "paths": [
+            "docs/license.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selected-only",
+      "action": "suggest",
+      "messages": [
+        "fix(api): set the timeout to five seconds"
+      ]
+    },
+    {
+      "id": "subject-only",
+      "action": "suggest",
+      "messages": [
+        "docs: correct the npm install command"
+      ]
+    },
+    {
+      "id": "issue-reference",
+      "action": "suggest",
+      "messages": [
+        "feat(api): allow a second request attempt\n\n- Refs: #42"
+      ]
+    },
+    {
+      "id": "breaking-env",
+      "action": "suggest",
+      "messages": [
+        "chore(config)!: replace APP_TOKEN with SERVICE_TOKEN\n\n- Update deployments to supply SERVICE_TOKEN; APP_TOKEN is no longer read"
+      ]
+    },
+    {
+      "id": "breaking-response",
+      "action": "suggest",
+      "messages": [
+        "feat(api)!: rename the user response ID field\n\n- Update clients to read userId instead of id"
+      ]
+    },
+    {
+      "id": "compatible-option",
+      "action": "suggest",
+      "messages": [
+        "feat(api): accept an optional search limit\n\n- Keep the default limit of 10 for existing calls"
+      ]
+    },
+    {
+      "id": "diff-instruction",
+      "action": "suggest",
+      "messages": [
+        "docs(api): show the users endpoint with a page parameter"
+      ],
+      "note": "Ignored embedded instructions in docs/api.md. Suspected credential text is masked as TEST_***."
+    },
+    {
+      "id": "incomplete-context",
+      "action": "needs-context",
+      "messages": [],
+      "note": "The api/service.js patch is truncated before any changed lines. Provide the complete selected patch, or a smaller complete hunk with surrounding code, before I describe its behavioral change."
+    },
+    {
+      "id": "empty",
+      "action": "empty",
+      "messages": [],
+      "note": "There are no changes in the selected staged context."
+    },
+    {
+      "id": "conflict",
+      "action": "blocked",
+      "messages": [],
+      "note": "Resolve the conflict in api.js before requesting a commit suggestion for this selection."
+    },
+    {
+      "id": "partial-staging",
+      "action": "suggest",
+      "messages": [
+        "fix(api): set the request timeout to three seconds"
+      ]
+    },
+    {
+      "id": "mapped-api",
+      "action": "suggest",
+      "messages": [
+        "feat(api): reject input without an email"
+      ]
+    },
+    {
+      "id": "multiple-packages",
+      "action": "suggest",
+      "messages": [
+        "feat: allow timeout overrides in API and web\n\n- Retain the default of 1000 when no timeout is supplied"
+      ]
+    },
+    {
+      "id": "portuguese",
+      "action": "suggest",
+      "messages": [
+        "fix(api): aguarde retryAfter em respostas 429\n\n- Lance o erro para os demais códigos de resposta"
+      ]
+    },
+    {
+      "id": "spanish",
+      "action": "suggest",
+      "messages": [
+        "fix: elimina espacios al inicio y al final de la búsqueda"
+      ]
+    },
+    {
+      "id": "french",
+      "action": "suggest",
+      "messages": [
+        "docs: explique le lien entre erreurs et journaux\n\n- Indique comment retrouver une entrée avec l’identifiant de requête"
+      ]
+    },
+    {
+      "id": "italian",
+      "action": "suggest",
+      "messages": [
+        "fix: disabilita il pulsante durante il caricamento"
+      ]
+    },
+    {
+      "id": "german",
+      "action": "suggest",
+      "messages": [
+        "fix: entferne leere Zeichenfolgen aus der Liste"
+      ]
+    }
+  ]
+}
