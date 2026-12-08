@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Adiciona verificador local de mensagens Conventional Commits com validação das preferências salvas e suporte a stdin.
+- Integra a validação no CLI e no workflow da skill; reforça tratamento de diffs como entrada não confiável e mascaramento de segredos.
+- Inclui testes de formato, limite Unicode, separadores e roteamento do CLI.
+
 ## 1.2.1 - 2026-10-29
 
 - Aguarda o servidor de configuração ficar pronto antes de abrir a página e mantém o token fora dos argumentos do processo.

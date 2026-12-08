@@ -127,7 +127,17 @@ The skill will:
 1. Read your staged/unstaged diff
 2. Pick the main change and classify it
 3. Generate a clean message in your configured language
-4. Return it ready to paste into `git commit`
+4. Validate the format against your saved preferences
+5. Return it ready to paste into `git commit`
+
+You can also validate a message yourself before committing. From the repository root, pipe the exact message into the installed skill's checker; it exits with status `1` and explains any formatting issues:
+
+```bash
+printf '%s\n' 'feat(api): adiciona paginação' '' '- Retorna resultados em páginas' '- Permite continuar com cursor' \
+  | node .agents/skills/git-commit-suggest/scripts/check-message.mjs
+```
+
+Adjust the script path if you installed the skill for another agent. The checker uses the saved language-independent format settings; it does not create a commit.
 
 ## Configuration
 
