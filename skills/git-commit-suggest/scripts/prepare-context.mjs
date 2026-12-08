@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { readSavedConfig } from "./saved-config.mjs";
+import { resolveConfig, parseAssignments, suggestScope } from "./lib/effective-config.mjs";
+import { git } from "./lib/git.mjs";
 
 const scriptPath = fs.realpathSync(fileURLToPath(import.meta.url));
 const sources = ["auto", "staged", "unstaged", "all"];
@@ -17,16 +17,6 @@ Collect read-only Git context as JSON. Requires completed skill configuration.
 
 Generated and likely sensitive files are listed without content. This is not a secret scanner.
 Exit codes: 0 context collected (including an empty selection), 1 error, 2 unresolved conflicts.`;
-
-function git(cwd, args) {
-  const result = spawnSync("git", ["--no-pager", "-c", "core.quotepath=false", "-c", "core.fsmonitor=false", ...args], {
-    cwd, encoding: "utf8", maxBuffer: 16 * 1024 * 1024, windowsHide: true
-  });
-  if (result.error?.code === "ENOBUFS") throw new Error("Diff muito grande. Limite os arquivos usando -- caminhos.");
-  if (result.error) throw result.error;
-  if (result.status !== 0) throw new Error(`Git falhou (${args[0]}). Confira o repositório e os caminhos selecionados.`);
-  return result.stdout;
-}
 
 function changedFiles(cwd, source, pathspec) {
   const flags = source === "staged" ? ["--cached"] : [];
@@ -109,15 +99,19 @@ function main(args) {
   const delimiter = args.indexOf("--");
   if ((delimiter === -1 ? args : args.slice(0, delimiter)).includes("--help")) { console.log(help); return; }
   const options = { paths: [] };
+  const assignments = [];
+  let preset;
   for (let index = 0; index < args.length; index++) {
     if (args[index] === "--") { options.paths = args.slice(index + 1); break; }
     if (args[index] === "--source" && args[index + 1]) options.source = args[++index];
+    else if (args[index] === "--preset" && args[index + 1]) preset = args[++index];
+    else if (args[index] === "--set" && args[index + 1]) assignments.push(args[++index]);
     else if (args[index] === "--max-chars" && args[index + 1]) options.maxChars = Number(args[++index]);
     else throw new Error("Argumento inválido. Use --help; informe arquivos depois de --.");
   }
-  const config = readSavedConfig();
+  const effective = resolveConfig({ preset, overrides: parseAssignments(assignments) });
   const context = collectContext(options);
-  console.log(JSON.stringify({ ...context, config }, null, 2));
+  console.log(JSON.stringify({ ...context, config: effective.config, configOrigins: effective.origins, diagnostics: effective.diagnostics, suggestedScope: suggestScope(context.changes.map(change => change.path), effective) }, null, 2));
   if (context.blocked) process.exitCode = 2;
 }
 

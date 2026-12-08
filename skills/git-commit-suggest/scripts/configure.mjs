@@ -8,6 +8,7 @@ import { spawn } from "node:child_process";
 import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 import { options, getDefaultConfig, getValue, setValue, validateConfig } from "./options.mjs";
+import { resolveConfig, writeProject, parseAssignments } from "./lib/effective-config.mjs";
 
 const scriptPath = fs.realpathSync(fileURLToPath(import.meta.url));
 export const skillDir = path.dirname(path.dirname(scriptPath));
@@ -205,6 +206,22 @@ function runServer(port) {
 }
 
 async function main(args) {
+  if (args.includes("--project") || args.includes("--effective")) {
+    const assignments = [];
+    let init = false, effective = false, preset, ci = false;
+    for (let index = 0; index < args.length; index++) {
+      const value = args[index];
+      if (value === "--set" && args[index + 1]) assignments.push(args[++index]);
+      else if (value === "--preset" && args[index + 1]) preset = args[++index];
+      else if (value === "--init") init = true;
+      else if (value === "--effective") effective = true;
+      else if (value === "--ci") ci = true;
+      else if (!["--project", "--json"].includes(value)) throw new Error("Argumento de configuração inválido.");
+    }
+    const result = effective ? resolveConfig({ preset, ci, overrides: parseAssignments(assignments) }) : writeProject({ init, assignments });
+    console.log(JSON.stringify(result, null, 2));
+    return;
+  }
   if (args[0] === "--serve") {
     if (args.length !== 2) {
       console.error("O modo --serve aceita apenas a porta; passe o token pelo ambiente.");

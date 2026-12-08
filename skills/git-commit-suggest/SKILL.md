@@ -26,6 +26,8 @@ Se o usuário pedir para mudar o idioma ou ajustar a skill, execute `node <pasta
 
 O agente nunca edita `config.json` manualmente; use sempre o script, que valida e grava o arquivo.
 
+O contexto já inclui preferências efetivas, origem de cada valor e policy do projeto. Perfis `--preset compact|detailed` e `--set chave=valor` valem só para o pedido. Use `configure.mjs --effective --json` para diagnóstico e `--init --project` para criar configuração versionada quando solicitado. Consulte [references/project-config.md](references/project-config.md) para regras e monorepos.
+
 ## Workflow
 
 1. Use o contexto coletado. `auto` prioriza staged; se estiver vazio, inclui unstaged e arquivos novos. Não misture alterações fora da seleção: um mesmo arquivo pode ter versões diferentes no index e no diretório de trabalho. `all` inclui as duas versões separadamente e só deve ser usado quando solicitado.

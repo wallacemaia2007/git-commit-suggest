@@ -5,7 +5,7 @@ All phase commits are local. Publication and remote CI are separate activities.
 | Phase | Status | Evidence |
 | --- | --- | --- |
 | 0 Contracts and compatibility | COMPLETED | Baseline: 53 discovered, 52 passed, 1 symlink skip; contract tests: 2/2 passed; diff whitespace check passed |
-| 1 Project configuration and presets | PENDING | |
+| 1 Project configuration and presets | COMPLETED | Relevant suites: 46 discovered, 45 passed, 1 existing symlink skip; precedence, provenance, scopes, CI isolation and invalid input verified |
 | 2 Context allocation | PENDING | |
 | 3 Existing conventions and validation | PENDING | |
 | 4 Semantic evaluation | PENDING | |
