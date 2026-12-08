@@ -42,6 +42,8 @@ O contexto já inclui preferências efetivas, origem de cada valor e policy do p
 
 Quando houver mudanças independentes, o usuário pedir vários commits ou limitar a sugestão ao trabalho do agente, consulte [references/workflow.md](references/workflow.md). Não agrupe automaticamente por extensão ou por pasta.
 
+Se o usuário pedir um plano verificável, consulte [references/commit-plan.md](references/commit-plan.md). Use os IDs de unidades e o snapshot do contexto; valide cobertura e atualidade com `check-plan.mjs` antes de entregar o plano.
+
 Nunca execute `git add`, `git commit` ou `git push`. Entregue uma mensagem pronta para colar, com a quantidade de bullets configurada. Consulte [references/examples.md](references/examples.md) para exemplos.
 
 Retorne somente a mensagem validada, sem introdução ou cercas Markdown, a menos que o usuário peça explicações ou alternativas.

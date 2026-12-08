@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { resolveConfig, parseAssignments, suggestScope } from "./lib/effective-config.mjs";
 import { git } from "./lib/git.mjs";
 import { allocateContent, roleOf, previewPatch, textPattern } from "./lib/context-content.mjs";
+import { identifyChange, snapshotId } from "./lib/snapshot.mjs";
 
 const scriptPath = fs.realpathSync(fileURLToPath(import.meta.url));
 const sources = ["auto", "staged", "unstaged", "all"];
@@ -91,7 +92,7 @@ export function collectContext({ cwd = process.cwd(), source = "auto", paths = [
       detail = { patch, truncated: false, textPattern: textPattern(patch) };
     }
     const role = roleOf(change.path);
-    candidates.push({ change, detail, role, length: (detail.patch ?? detail.content ?? "").length, priority: change.source === "untracked" || role === "test" ? 0 : role === "source" ? 1 : 2 });
+    candidates.push({ change: { ...change, ...identifyChange(root, change, detail) }, detail, role, length: (detail.patch ?? detail.content ?? "").length, priority: change.source === "untracked" || role === "test" ? 0 : role === "source" ? 1 : 2 });
   }
   const allocations = allocateContent(candidates, maxChars, maxFileChars);
   context.budget = { maxChars, maxFileChars, includedChars: 0 };
@@ -113,6 +114,7 @@ export function collectContext({ cwd = process.cwd(), source = "auto", paths = [
     context.coverage[entry.omitted ? "omitted" : truncated ? "partial" : "complete"]++;
     context.changes.push(entry);
   }
+  context.snapshotId = snapshotId(root, context.changes);
   return context;
 }
 

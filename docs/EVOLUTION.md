@@ -9,7 +9,7 @@ All phase commits are local. Publication and remote CI are separate activities.
 | 2 Context allocation | COMPLETED | 16/16 relevant tests passed; final excerpt-boundary adjustment 3/3 passed; fair allocation, caps, coverage, binary omission and deterministic previews verified |
 | 3 Existing conventions and validation | COMPLETED | 22/22 relevant tests passed; imported-rule severity, mandatory policy, skipped executable configs and opt-in history verified |
 | 4 Semantic evaluation | COMPLETED | Full helper suite: 68 discovered, 67 passed, 1 skip; final evaluation harness tests 5/5; independent baseline 24/24, initial candidate 22/24, revised candidate 24/24; root reviewed all final writing responses |
-| 5 Structured commit plans | PENDING | |
+| 5 Structured commit plans | COMPLETED | 21/21 relevant tests passed; split-file hunks, duplicate/unassigned units, cycles, exclusions, live CLI checks and changes beyond previews verified |
 | 6 Terminal diagnostics | PENDING | |
 | 7 Editor, hook and CI integrations | PENDING | |
 | 8 Pilots and distribution | PENDING | |
