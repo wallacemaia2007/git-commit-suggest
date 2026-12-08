@@ -1,0 +1,17 @@
+# Implementation and validation record
+
+All phase commits are local. Publication and remote CI are separate activities.
+
+| Phase | Status | Evidence |
+| --- | --- | --- |
+| 0 Contracts and compatibility | COMPLETED | Baseline: 53 discovered, 52 passed, 1 symlink skip; contract tests: 2/2 passed; diff whitespace check passed |
+| 1 Project configuration and presets | PENDING | |
+| 2 Context allocation | PENDING | |
+| 3 Existing conventions and validation | PENDING | |
+| 4 Semantic evaluation | PENDING | |
+| 5 Structured commit plans | PENDING | |
+| 6 Terminal diagnostics | PENDING | |
+| 7 Editor, hook and CI integrations | PENDING | |
+| 8 Pilots and distribution | PENDING | |
+
+Validation reports distinguish automated helper tests, actual agent evaluation, local pilots and remote/platform checks. An unexecuted check is never counted as passing.

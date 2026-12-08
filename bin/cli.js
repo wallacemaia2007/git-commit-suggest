@@ -6,6 +6,10 @@ import { findConfigureScript } from "./resolve-skill.mjs";
 
 const repo = "wallacemaia2007/git-commit-suggest-skill";
 const args = process.argv.slice(2);
+if (args[0] && !args[0].startsWith("-") && !["config", "check", "context", "help"].includes(args[0])) {
+  console.error("Comando desconhecido. Use --help para consultar os comandos disponíveis.");
+  process.exit(1);
+}
 if (["--help", "-h", "help"].includes(args[0])) {
   console.log(`Usage: git-commit-suggest [config|check|context] [options]
 
