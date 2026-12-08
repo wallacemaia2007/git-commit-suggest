@@ -66,9 +66,10 @@ const rootResult = spawnSync("git", ["rev-parse", "--show-toplevel"], { encoding
 const projectRoot = rootResult.status === 0 ? rootResult.stdout.replace(/\r?\n$/, "") : undefined;
 const scripts = findConfigureScript({ agent, global: installFlags.includes("-g"), cwd: process.cwd(), projectRoot, home: os.homedir(), exists: fs.existsSync });
 const script = scripts[0];
-if (!script && command !== "doctor") fail("INSTALLATION_MISSING", "Não encontrei a skill instalada. Confira os destinos do comando skills add.");
+const bundledCI = ["check", "plan"].includes(command) && rest.includes("--ci") && !agent && !installFlags.includes("-g");
+if (!script && command !== "doctor" && !bundledCI) fail("INSTALLATION_MISSING", "Não encontrei a skill instalada. Confira os destinos do comando skills add.");
 if ((!command || command === "config") && scripts.length > 1) console.warn(`Aviso: vou configurar a cópia em "${script}". Para configurar as outras, execute: ${scripts.slice(1).map(candidate => `node ${candidate}`).join("; ")}`);
-const target = command === "doctor" ? path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../skills/git-commit-suggest/scripts/doctor.mjs") : path.join(path.dirname(script), routes[command ?? "config"]);
+const target = command === "doctor" || bundledCI ? path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../skills/git-commit-suggest/scripts", routes[command]) : path.join(path.dirname(script), routes[command ?? "config"]);
 if (!fs.existsSync(target)) fail("INSTALLATION_OUTDATED", "Esta cópia da skill não oferece o comando. Atualize a instalação selecionada.");
 const result = spawnSync(process.execPath, [target, ...rest], { stdio: "inherit", windowsHide: true, env: command === "doctor" ? { ...process.env, GCS_INSTALLATIONS: JSON.stringify(scripts) } : process.env });
 if (result.error) fail("CLI_EXECUTION", "Não foi possível executar o helper selecionado.");

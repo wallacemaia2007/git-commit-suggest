@@ -243,6 +243,7 @@ More examples in [docs/EXAMPLES.md](docs/EXAMPLES.md).
 - [Project preferences and monorepos](docs/PROJECT-CONFIG.md)
 - [Existing conventions](docs/CONVENTIONS.md)
 - [Terminal diagnostics and CI mode](docs/TERMINAL.md)
+- [Optional editor, hook and CI integrations](docs/INTEGRATIONS.md)
 
 ## Contributing
 

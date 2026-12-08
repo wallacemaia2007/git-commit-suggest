@@ -11,7 +11,7 @@ All phase commits are local. Publication and remote CI are separate activities.
 | 4 Semantic evaluation | COMPLETED | Full helper suite: 68 discovered, 67 passed, 1 skip; final evaluation harness tests 5/5; independent baseline 24/24, initial candidate 22/24, revised candidate 24/24; root reviewed all final writing responses |
 | 5 Structured commit plans | COMPLETED | 21/21 relevant tests passed; split-file hunks, duplicate/unassigned units, cycles, exclusions, live CLI checks and changes beyond previews verified |
 | 6 Terminal diagnostics | COMPLETED | Full suite: 81 discovered, 80 passed, 1 existing symlink skip; file/BOM/CRLF, clean JSON, explicit CI, ancestor lookup, doctor and offline help verified |
-| 7 Editor, hook and CI integrations | PENDING | |
+| 7 Editor, hook and CI integrations | COMPLETED | 8/8 integration/terminal tests passed; real temporary Git commits accepted/rejected by hook, message preservation, range failures and editor process arguments verified; hosted workflow not executed |
 | 8 Pilots and distribution | PENDING | |
 
 Validation reports distinguish automated helper tests, actual agent evaluation, local pilots and remote/platform checks. An unexecuted check is never counted as passing.

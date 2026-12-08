@@ -36,7 +36,8 @@
     "LICENSE",
     ".gitignore",
     "tests",
-    "evals"
+    "evals",
+    "examples"
   ],
   "keywords": [
     "git",
