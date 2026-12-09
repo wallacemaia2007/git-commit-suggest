@@ -10,7 +10,7 @@ New `--mode compact|standard|detailed` selects presentation independently of exe
 
 The default message remains plain text. `check --json` still returns a validation report; `check --format json` adds the validated structured message at `data.message`. Explicit `--format text` emits validated message text. Context schemaVersion 1 and existing checker exports remain compatible; metadata fields are additive. See [output formats](../skills/git-commit-suggest/references/output-formats.md) and [contracts](CONTRACTS.md).
 
-Update outdated installed copies using the same installation method, then run `doctor --json`. Windows path aliases are canonicalized during ancestor lookup. The local 1.4.0-rc.1 is prepared for review only; hosted CI, real agent acceptance, controlled benchmark metadata and publication are separate gates. See [compatibility](COMPATIBILITY.md) and [installation](INSTALLATION.md).
+Update outdated installed copies using the same installation method, then run `doctor --json`. Windows path aliases are canonicalized during ancestor lookup. The behavior checkpoint was prepared locally as 1.4.0-rc.1. Repository polish reset package/plugin metadata to the requested 1.0.0 while retaining that implementation; this does not revert runtime features or establish a release. The candidate is for review only; hosted CI, real agent acceptance, controlled benchmark metadata and publication are separate gates. See [compatibility](COMPATIBILITY.md) and [installation](INSTALLATION.md).
 
 ## Existing v1.3 features retained
 
