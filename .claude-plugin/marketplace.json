@@ -11,12 +11,12 @@
       "name": "git-commit-suggest",
       "source": "./",
       "description": "Suggest commit messages based on git diff. Conventional Commit types stay in English, summary and details follow config.json language.",
-      "version": "1.4.0-rc.1",
+      "version": "1.0.0",
       "author": {
         "name": "Wallace"
       },
-      "homepage": "https://github.com/wallacemaia2007/git-commit-suggest-skill",
-      "repository": "https://github.com/wallacemaia2007/git-commit-suggest-skill",
+      "homepage": "https://github.com/wallacemaia2007/git-commit-suggest",
+      "repository": "https://github.com/wallacemaia2007/git-commit-suggest",
       "license": "MIT",
       "keywords": [
         "git",

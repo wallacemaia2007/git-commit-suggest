@@ -1,8 +1,8 @@
 {
   "name": "git-commit-suggest",
-  "version": "1.4.0-rc.1",
+  "version": "1.0.0",
   "description": "Suggest clean, Conventional Commits in your preferred language.",
-  "repository": "https://github.com/wallacemaia2007/git-commit-suggest-skill",
+  "repository": "https://github.com/wallacemaia2007/git-commit-suggest",
   "skills": [
     "skills/git-commit-suggest/SKILL.md"
   ]

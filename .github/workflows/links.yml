@@ -1,0 +1,22 @@
+name: Optional README link check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check English and Portuguese README links
+        uses: lycheeverse/lychee-action@v2
+        continue-on-error: true
+        with:
+          args: --verbose --no-progress --max-retries 2 README.md README.pt-BR.md
+          fail: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

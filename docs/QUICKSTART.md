@@ -5,7 +5,7 @@ Requirements: an agent that can load a local skill and run Git/Node commands, an
 This checkout is an unpublished candidate. Public installation fetches upstream; for local review copy the complete candidate skill or use the temporary tarball pilots. See [installation and verification](INSTALLATION.md).
 
 ```text
-npx skills add wallacemaia2007/git-commit-suggest-skill --skill git-commit-suggest
+npx skills add wallacemaia2007/git-commit-suggest --skill git-commit-suggest
 ```
 
 Ask: **Suggest a commit for my changes.** No browser or saved personal setup is required. The agent collects evidence, writes a message and checks it before returning plain text.

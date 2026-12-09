@@ -1,0 +1,9 @@
+diff --git a/docs/installation.md b/docs/installation.md
+--- a/docs/installation.md
++++ b/docs/installation.md
+@@ -1 +1,5 @@
+ # Installation
++
++Requirements: Node.js and Git.
++
++Run `node bin/help.js --help` to inspect available commands.

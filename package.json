@@ -1,9 +1,11 @@
 {
   "name": "git-commit-suggest",
-  "version": "1.4.0-rc.1",
+  "version": "1.0.0",
   "description": "Configurable Conventional Commits suggestion skill for AI agents. Types stay in English, summary and details follow your config language.",
   "type": "module",
   "scripts": {
+    "sync": "node scripts/sync-skill.mjs",
+    "validate": "node scripts/validate.mjs",
     "test": "node --test",
     "eval:check": "node evals/evaluate.mjs",
     "eval:compare": "node evals/compare.mjs",
@@ -44,6 +46,7 @@
     "docs/QUICKSTART.md",
     "docs/INSTALLATION.md",
     "docs/TROUBLESHOOTING.md",
+    "docs/BREAKING-CHANGES.md",
     "docs/COMPATIBILITY.md",
     "docs/RELEASE-VALIDATION.md",
     "docs/BENCHMARK.md",
@@ -52,6 +55,8 @@
     "README.md",
     "README.pt-BR.md",
     "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
     "CHANGELOG.md",
     "LICENSE",
     "examples"
@@ -71,10 +76,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wallacemaia2007/git-commit-suggest-skill.git"
+    "url": "git+https://github.com/wallacemaia2007/git-commit-suggest.git"
   },
   "bugs": {
-    "url": "https://github.com/wallacemaia2007/git-commit-suggest-skill/issues"
+    "url": "https://github.com/wallacemaia2007/git-commit-suggest/issues"
   },
-  "homepage": "https://github.com/wallacemaia2007/git-commit-suggest-skill#readme"
+  "homepage": "https://github.com/wallacemaia2007/git-commit-suggest#readme"
 }

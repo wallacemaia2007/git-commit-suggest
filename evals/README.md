@@ -1,5 +1,11 @@
 # Writing evaluation
 
+## Manual reference pairs
+
+[cases/](cases/README.md) contains ten synthetic `.diff` / `.expected.md` pairs for manual or agent review in English and Brazilian Portuguese. They have **no automatic runner**. Expected wording is illustrative; review factual fidelity and use matching request-only preferences for structural checking. The empty-diff case expects a notice rather than a commit message. These pairs are distinct from the existing automated tools described below, which remain available.
+
+## Existing evaluation tools
+
 `cases.mjs` supplies 24 independent requests, resolved preferences and selected Git evidence. `expectations.mjs` is for reviewers only. Cases cover six languages, factual accuracy, selection boundaries, grouping, optional bodies, breaking changes, untrusted diffs, incomplete context, empty selections and conflicts.
 
 Give an evaluator the skill instructions, needed references and exported raw cases only. Ask for `{metadata, responses:[{id,action,messages,note?,groups?}]}`; actions are `suggest`, `empty`, `blocked`, `needs-context`. Use a fresh independent pass, an isolated workspace and the same inputs for baseline and candidate. Record actual model information when available; otherwise say `not exposed`. Never infer settings or model identity. This evaluates writing from supplied evidence, not end-to-end setup or context collection.

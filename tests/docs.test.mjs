@@ -12,7 +12,7 @@ const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 test("installation docs use the available Skills CLI command", () => {
   const readme = fs.readFileSync(path.join(repo, "README.md"), "utf8");
   const config = fs.readFileSync(path.join(repo, "docs", "CONFIG.md"), "utf8");
-  const command = "npx skills add wallacemaia2007/git-commit-suggest-skill --skill git-commit-suggest";
+  const command = "npx skills add wallacemaia2007/git-commit-suggest --skill git-commit-suggest";
 
   assert.ok(readme.includes(command));
   assert.ok(config.includes(command));

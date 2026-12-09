@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a reproducible problem with sanitized evidence.
+title: "[Bug]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: For vulnerabilities, follow SECURITY.md and use private reporting. Never paste credentials or private diffs.
+  - type: input
+    id: version
+    attributes:
+      label: Skill version and installation method
+      placeholder: Version or commit, agent, local folder / marketplace / npm
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: OS, Node version, Git version and agent version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the exact command and a minimal sanitized diff when relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and diagnostics
+      description: Remove secrets and personal paths before sharing output.
+    validations:
+      required: true
