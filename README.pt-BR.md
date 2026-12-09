@@ -1,7 +1,7 @@
 [English](README.md) · [Português brasileiro](README.pt-BR.md)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wallacemaia2007/git-commit-suggest-skill/main/assets/hero.png" alt="Git Commit Suggest — Conventional Commits para Claude Code e Codex" width="900" />
+  <img src="https://raw.githubusercontent.com/wallacemaia2007/git-commit-suggest/main/assets/hero.png" alt="Git Commit Suggest — Conventional Commits para Claude Code e Codex" width="900" />
 </p>
 
 <!-- demo.gif -->
@@ -14,16 +14,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wallacemaia2007/git-commit-suggest-skill/releases"><img src="https://img.shields.io/github/v/release/wallacemaia2007/git-commit-suggest-skill?style=for-the-badge&amp;color=8a63d2&amp;label=release" alt="Versão publicada mais recente" /></a>
-  <a href="https://github.com/wallacemaia2007/git-commit-suggest-skill/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/wallacemaia2007/git-commit-suggest-skill/validate.yml?branch=main&amp;style=for-the-badge&amp;label=validation" alt="Workflow de validação do repositório" /></a>
-  <a href="https://github.com/wallacemaia2007/git-commit-suggest-skill/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/wallacemaia2007/git-commit-suggest-skill/test.yml?branch=main&amp;style=for-the-badge&amp;label=tests" alt="Testes no GitHub Actions" /></a>
+  <a href="https://github.com/wallacemaia2007/git-commit-suggest/releases"><img src="https://img.shields.io/github/v/release/wallacemaia2007/git-commit-suggest?style=for-the-badge&amp;color=8a63d2&amp;label=release" alt="Versão publicada mais recente" /></a>
+  <a href="https://github.com/wallacemaia2007/git-commit-suggest/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/wallacemaia2007/git-commit-suggest/validate.yml?branch=main&amp;style=for-the-badge&amp;label=validation" alt="Workflow de validação do repositório" /></a>
+  <a href="https://github.com/wallacemaia2007/git-commit-suggest/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/wallacemaia2007/git-commit-suggest/test.yml?branch=main&amp;style=for-the-badge&amp;label=tests" alt="Testes no GitHub Actions" /></a>
   <a href="https://github.com/anthropics/claude-code"><img src="https://img.shields.io/badge/Claude_Code-Skill-D97757?style=for-the-badge&amp;logo=anthropic&amp;logoColor=white" alt="Skill para Claude Code" /></a>
   <a href="https://github.com/openai/codex"><img src="https://img.shields.io/badge/Codex-Skill-111827?style=for-the-badge&amp;logo=openai&amp;logoColor=white" alt="Skill para Codex" /></a>
   <br />
   <a href="https://github.com/anthropics/skills"><img src="https://img.shields.io/badge/Claude-Skills-8A63D2?style=for-the-badge" alt="Claude Skills" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge" alt="Licença MIT" /></a>
-  <a href="https://github.com/wallacemaia2007/git-commit-suggest-skill/stargazers"><img src="https://img.shields.io/github/stars/wallacemaia2007/git-commit-suggest-skill?style=for-the-badge&amp;logo=github" alt="Estrelas no GitHub" /></a>
-  <a href="https://github.com/wallacemaia2007/git-commit-suggest-skill/pulls"><img src="https://img.shields.io/badge/PRs-welcome-F59E0B?style=for-the-badge" alt="Contribuições bem-vindas" /></a>
+  <a href="https://github.com/wallacemaia2007/git-commit-suggest/stargazers"><img src="https://img.shields.io/github/stars/wallacemaia2007/git-commit-suggest?style=for-the-badge&amp;logo=github" alt="Estrelas no GitHub" /></a>
+  <a href="https://github.com/wallacemaia2007/git-commit-suggest/pulls"><img src="https://img.shields.io/badge/PRs-welcome-F59E0B?style=for-the-badge" alt="Contribuições bem-vindas" /></a>
 </p>
 
 <p align="center">
@@ -48,7 +48,7 @@ Escrever um commit manualmente funciona bem quando a mudança é fácil de expli
 ## Início rápido
 
 ```bash
-npx skills add wallacemaia2007/git-commit-suggest-skill --skill git-commit-suggest
+npx skills add wallacemaia2007/git-commit-suggest --skill git-commit-suggest
 ```
 
 Depois, peça ao agente: **Sugira um commit para minhas alterações.**
@@ -124,7 +124,7 @@ Esses comandos exigem o CLI npm opcional e uma instalação atual da skill. Os h
 ### Codex
 
 ```text
-codex plugin marketplace add wallacemaia2007/git-commit-suggest-skill
+codex plugin marketplace add wallacemaia2007/git-commit-suggest
 ```
 
 Depois selecione o plugin na interface de instalação disponível no aplicativo. Consulte [métodos e verificação](docs/INSTALLATION.md). Comandos públicos buscam a revisão upstream; teste este candidato ainda não publicado a partir de cópia ou tarball local.
@@ -132,7 +132,7 @@ Depois selecione o plugin na interface de instalação disponível no aplicativo
 ### Claude Code
 
 ```text
-/plugin marketplace add wallacemaia2007/git-commit-suggest-skill
+/plugin marketplace add wallacemaia2007/git-commit-suggest
 /plugin install git-commit-suggest@git-commit-suggest
 ```
 
@@ -161,12 +161,12 @@ Veja [métodos de instalação](docs/INSTALLATION.md) e [limites de compatibilid
 ## Demonstração
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wallacemaia2007/git-commit-suggest-skill/main/assets/git-commit-suggest-demo.webp" alt="Demonstração animada do agente revisando alterações do Git e validando uma sugestão de commit" width="960" />
+  <img src="https://raw.githubusercontent.com/wallacemaia2007/git-commit-suggest/main/assets/git-commit-suggest-demo.webp" alt="Demonstração animada do agente revisando alterações do Git e validando uma sugestão de commit" width="960" />
 </p>
 
 A animação mostra o agente lendo as alterações selecionadas e retornando uma sugestão de commit validada. A mídia fica no código-fonte público, fora do pacote npm instalado.
 
-O [vídeo separado dos helpers](https://github.com/wallacemaia2007/git-commit-suggest-skill/blob/main/assets/demo.webm) cobre instalação manual isolada, coleta de contexto, validação e configuração opcional de idioma. As sugestões desse vídeo foram escritas antes da gravação. [Detalhes do vídeo](https://github.com/wallacemaia2007/git-commit-suggest-skill/blob/main/assets/DEMO.md).
+O [vídeo separado dos helpers](https://github.com/wallacemaia2007/git-commit-suggest/blob/main/assets/demo.webm) cobre instalação manual isolada, coleta de contexto, validação e configuração opcional de idioma. As sugestões desse vídeo foram escritas antes da gravação. [Detalhes do vídeo](https://github.com/wallacemaia2007/git-commit-suggest/blob/main/assets/DEMO.md).
 
 ## Qualidade, compatibilidade e privacidade
 
@@ -206,8 +206,8 @@ npm run validate
 npm test
 ```
 
-Edite `skills/git-commit-suggest/SKILL.md` e suas referências, depois sincronize as cópias geradas na raiz. Os [pares de referência manual](https://github.com/wallacemaia2007/git-commit-suggest-skill/blob/main/evals/cases/README.md) não possuem runner automático; os avaliadores existentes de redação são separados.
+Edite `skills/git-commit-suggest/SKILL.md` e suas referências, depois sincronize as cópias geradas na raiz. Os [pares de referência manual](https://github.com/wallacemaia2007/git-commit-suggest/blob/main/evals/cases/README.md) não possuem runner automático; os avaliadores existentes de redação são separados.
 
-[Migração da v1.3](docs/MIGRATION.md) · [Exemplos](docs/EXAMPLES.md) · [Integrações](docs/INTEGRATIONS.md) · [Solução de problemas](docs/TROUBLESHOOTING.md) · [Contribuição](https://github.com/wallacemaia2007/git-commit-suggest-skill/blob/main/CONTRIBUTING.md)
+[Migração da v1.3](docs/MIGRATION.md) · [Exemplos](docs/EXAMPLES.md) · [Integrações](docs/INTEGRATIONS.md) · [Solução de problemas](docs/TROUBLESHOOTING.md) · [Contribuição](https://github.com/wallacemaia2007/git-commit-suggest/blob/main/CONTRIBUTING.md)
 
 [MIT](LICENSE). Trechos do benchmark preservam as licenças e notices dos respectivos projetos.

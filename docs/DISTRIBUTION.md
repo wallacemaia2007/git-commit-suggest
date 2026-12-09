@@ -2,14 +2,14 @@
 
 ## Repository and plugin identity
 
-The canonical repository is `wallacemaia2007/git-commit-suggest-skill`. The npm package, skill, plugin and Claude marketplace retain the shorter name `git-commit-suggest`; repository renaming does not rename those identifiers.
+The canonical repository is `wallacemaia2007/git-commit-suggest`. The npm package, skill, plugin and Claude marketplace also use `git-commit-suggest`; their identifiers remain unchanged after the repository rename.
 
 | Source | Declared identity / command |
 | --- | --- |
-| `package.json` repository, bugs and homepage | `https://github.com/wallacemaia2007/git-commit-suggest-skill` and its issue/readme paths |
+| `package.json` repository, bugs and homepage | `https://github.com/wallacemaia2007/git-commit-suggest` and its issue/readme paths |
 | `.claude-plugin/plugin.json` | Plugin `git-commit-suggest` |
 | `.claude-plugin/marketplace.json` | Marketplace `git-commit-suggest`, plugin `git-commit-suggest` |
-| Claude Code installation | `/plugin marketplace add wallacemaia2007/git-commit-suggest-skill`, then `/plugin install git-commit-suggest@git-commit-suggest` |
+| Claude Code installation | `/plugin marketplace add wallacemaia2007/git-commit-suggest`, then `/plugin install git-commit-suggest@git-commit-suggest` |
 | `.codex-plugin/plugin.json`, `.codex-marketplace/git-commit-suggest/plugin.json`, `.agents/plugins/git-commit-suggest/plugin.json` | Plugin `git-commit-suggest`, canonical skill under `skills/git-commit-suggest/` |
 
 These identities are verified against local manifests and the configured Git remote. External marketplace availability, installation and activation require separate checks; see [installation evidence](INSTALLATION.md).

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { findConfigureScript } from "./resolve-skill.mjs";
 
-const repo = "wallacemaia2007/git-commit-suggest-skill";
+const repo = "wallacemaia2007/git-commit-suggest";
 const routes = { config: "configure.mjs", check: "check-message.mjs", context: "prepare-context.mjs", plan: "check-plan.mjs", doctor: "doctor.mjs" };
 const help = `Usage: git-commit-suggest [config|check|context|plan|doctor] [options]
 

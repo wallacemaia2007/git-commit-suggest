@@ -74,6 +74,16 @@ test("validation resolves Markdown, reference and HTML links in both README lang
   assert.ok(found.some(error => error.includes("missing-guide.md")));
 });
 
+test("validation checks GitHub and raw media links under the renamed repository", t => {
+  const root = fixture(t);
+  fs.appendFileSync(path.join(root, "README.md"), '\n[Guide](https://github.com/wallacemaia2007/git-commit-suggest/blob/main/docs/guide.md)\n<img src="https://raw.githubusercontent.com/wallacemaia2007/git-commit-suggest/main/assets/hero.png" />\n[Missing](https://github.com/wallacemaia2007/git-commit-suggest/blob/main/docs/missing.md)\n');
+  fs.appendFileSync(path.join(root, "README.pt-BR.md"), '<img src="https://raw.githubusercontent.com/wallacemaia2007/git-commit-suggest/main/assets/missing.png" />\n');
+  const found = errors(root);
+  assert.equal(found.length, 2, found.join("\n"));
+  assert.ok(found.some(error => error.includes("docs/missing.md")));
+  assert.ok(found.some(error => error.includes("assets/missing.png")));
+});
+
 test("validator exits one for broken repositories and never repairs drift", t => {
   const root = fixture(t);
   write(root, "SKILL.md", "outdated");

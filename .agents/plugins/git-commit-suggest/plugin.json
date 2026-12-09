@@ -2,7 +2,7 @@
   "name": "git-commit-suggest",
   "version": "1.0.0",
   "description": "Configurable Conventional Commits suggestion skill",
-  "repository": "https://github.com/wallacemaia2007/git-commit-suggest-skill",
+  "repository": "https://github.com/wallacemaia2007/git-commit-suggest",
   "skills": [
     "../../../skills/git-commit-suggest/SKILL.md"
   ]

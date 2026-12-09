@@ -35,7 +35,7 @@ export function readmeReferences(text) {
 
 function localReference(reference) {
   // Public-source links in the same repository are also checked against this tree.
-  const ownFile = reference.match(/^https:\/\/(?:github\.com\/wallacemaia2007\/git-commit-suggest-skill\/(?:blob|raw)\/main\/|raw\.githubusercontent\.com\/wallacemaia2007\/git-commit-suggest-skill\/main\/)([^?#]+)/);
+  const ownFile = reference.match(/^https:\/\/(?:github\.com\/wallacemaia2007\/git-commit-suggest\/(?:blob|raw)\/main\/|raw\.githubusercontent\.com\/wallacemaia2007\/git-commit-suggest\/main\/)([^?#]+)/);
   if (ownFile) return ownFile[1];
   if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(reference)) return null;
   return reference.split(/[?#]/)[0];

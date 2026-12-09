@@ -76,10 +76,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wallacemaia2007/git-commit-suggest-skill.git"
+    "url": "git+https://github.com/wallacemaia2007/git-commit-suggest.git"
   },
   "bugs": {
-    "url": "https://github.com/wallacemaia2007/git-commit-suggest-skill/issues"
+    "url": "https://github.com/wallacemaia2007/git-commit-suggest/issues"
   },
-  "homepage": "https://github.com/wallacemaia2007/git-commit-suggest-skill#readme"
+  "homepage": "https://github.com/wallacemaia2007/git-commit-suggest#readme"
 }

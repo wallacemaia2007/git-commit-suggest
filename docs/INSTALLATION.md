@@ -4,9 +4,9 @@ The public commands below install the revision available upstream. They do not i
 
 | Method | Instructions | Evidence for this candidate |
 | --- | --- | --- |
-| Skills CLI | `npx skills add wallacemaia2007/git-commit-suggest-skill --skill git-commit-suggest` | Syntax verified; external activation pending |
-| Codex marketplace | Add the marketplace with `codex plugin marketplace add wallacemaia2007/git-commit-suggest-skill`; install through the app's plugin interface supported by your version | Manifest/resolver checks; actual activation pending |
-| Claude Code | `/plugin marketplace add wallacemaia2007/git-commit-suggest-skill`, then `/plugin install git-commit-suggest@git-commit-suggest` | Manifest/resolver checks; actual activation pending |
+| Skills CLI | `npx skills add wallacemaia2007/git-commit-suggest --skill git-commit-suggest` | Syntax verified; external activation pending |
+| Codex marketplace | Add the marketplace with `codex plugin marketplace add wallacemaia2007/git-commit-suggest`; install through the app's plugin interface supported by your version | Manifest/resolver checks; actual activation pending |
+| Claude Code | `/plugin marketplace add wallacemaia2007/git-commit-suggest`, then `/plugin install git-commit-suggest@git-commit-suggest` | Manifest/resolver checks; actual activation pending |
 | Manual skill folder | Copy the complete folder to the target agent's skills directory | Temporary copy and real helper execution verified |
 | ZIP upload | ZIP the complete skill folder; use a target environment with Node, Git and shell access | Upload/activation not exercised |
 | npm CLI | Install the prepared tarball in an isolated prefix; run its CLI with a selected installation | Clean tarball install and three first-use pilots verified |

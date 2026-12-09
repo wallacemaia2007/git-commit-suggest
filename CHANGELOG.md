@@ -7,6 +7,7 @@ Versions describe local development checkpoints unless publication is explicitly
 
 ### Changed
 
+- Update active repository URLs, badges, installation commands and local README-link validation to `wallacemaia2007/git-commit-suggest` after the repository rename; skill/plugin identifiers remain unchanged.
 - Reset package and plugin metadata from 1.4.0-rc.1 to the requested 1.0.0 during repository polish. This is a metadata change on the current implementation, not a runtime rollback, release, tag or publication. Historical 1.1–1.4 entries below remain intact.
 - Establish canonical skill synchronization, repository integrity validation and a main-branch CI gate.
 - Expand bilingual onboarding, community guidance, manual review examples and breaking-change documentation.
@@ -82,7 +83,7 @@ Versions describe local development checkpoints unless publication is explicitly
 
 ### Added
 
-- Initial repository checkpoint [249b212](https://github.com/wallacemaia2007/git-commit-suggest-skill/commit/249b212763bf1c49fa494c29a38f03270326e571), whose Git subject is "feat: release v1.0 with npx installer and web UI": installer, local web configuration, terminal fallback and project/global installation targets.
+- Initial repository checkpoint [249b212](https://github.com/wallacemaia2007/git-commit-suggest/commit/249b212763bf1c49fa494c29a38f03270326e571), whose Git subject is "feat: release v1.0 with npx installer and web UI": installer, local web configuration, terminal fallback and project/global installation targets.
 - Configuration validation, generated guides, Node tests and agent plugin manifests present in that commit.
 
 This heading records the requested historical baseline, not a verified published 1.0.0 release. The initial commit already stores package version 1.2.0; no local tags establish a separate 1.0.0 package. The current metadata reset is recorded under Unreleased above.
