@@ -1,0 +1,12 @@
+diff --git a/apps/api/locale.js b/apps/api/locale.js
+new file mode 100644
+--- /dev/null
++++ b/apps/api/locale.js
+@@ -0,0 +1 @@
++export const defaultLocale = "en";
+diff --git a/apps/web/locale.js b/apps/web/locale.js
+new file mode 100644
+--- /dev/null
++++ b/apps/web/locale.js
+@@ -0,0 +1 @@
++export const defaultLocale = "en";
