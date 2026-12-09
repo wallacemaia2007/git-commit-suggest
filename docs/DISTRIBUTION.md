@@ -16,6 +16,8 @@ These identities are verified against local manifests and the configured Git rem
 
 ## Distribution boundaries
 
+Edit `skills/git-commit-suggest/SKILL.md` and its `references/` as the source of truth. Run `npm run sync` to generate the identical root `SKILL.md` and root `references/` copies. Do not edit generated copies. `npm run validate` checks for drift without writing files. Install the complete canonical skill folder, never just the root instruction file; runtime scripts remain in the canonical folder.
+
 The public repository contains maintained source, user documentation, tests, CI, licensed evaluation fixtures and a compact benchmark summary. Test fixtures are intentional public examples, not user projects or runtime dependencies.
 
 Local implementation plans, phase notes, machine paths, detailed run outputs, execution logs and tarballs belong in the Git-ignored `.local/` directory. Legacy output locations are also ignored to prevent accidental reintroduction. Personal `skills/git-commit-suggest/config.json` stays ignored. Generated experiment results must not be used as prerequisites for public CI or a fresh clone's tests.

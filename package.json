@@ -4,6 +4,8 @@
   "description": "Configurable Conventional Commits suggestion skill for AI agents. Types stay in English, summary and details follow your config language.",
   "type": "module",
   "scripts": {
+    "sync": "node scripts/sync-skill.mjs",
+    "validate": "node scripts/validate.mjs",
     "test": "node --test",
     "eval:check": "node evals/evaluate.mjs",
     "eval:compare": "node evals/compare.mjs",
