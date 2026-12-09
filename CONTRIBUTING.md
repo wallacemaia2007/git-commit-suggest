@@ -15,7 +15,7 @@ Run `npm run generate:config-docs` after changing option metadata in [options.mj
 
 The configured CI matrix covers Windows, Ubuntu and macOS with Node 18/20/22/24. Report executed combinations and actual discovered/passed/failed/skipped counts; unavailable jobs are not passes. See [compatibility](docs/COMPATIBILITY.md).
 
-Keep archived synthetic evaluations and negative results. New semantic evidence requires real generation and identified review, not replay alone. For the licensed 80-case corpus, frozen prompts, separate expectations and reproducible metrics, follow [benchmark methodology](docs/BENCHMARK.md) and [evals](evals/README.md). Record missing model/settings metadata and human decisions honestly. Do not tune expectations or discard failed outputs to improve scores.
+Keep archived synthetic evaluations and negative results. New semantic evidence requires real generation and identified review, not replay alone. For the licensed 80-case corpus, frozen prompts, separate expectations and reproducible metrics, follow [benchmark methodology](docs/BENCHMARK.md) and [evals](https://github.com/wallacemaia2007/git-commit-suggest-skill/blob/main/evals/README.md). Record missing model/settings metadata and human decisions honestly. Do not tune expectations or discard failed outputs to improve scores.
 
 Keep local plans, detailed run/review outputs and machine reports under ignored `.local/`. Public source retains reusable fixtures/tools and a sanitized aggregate summary; installed packages exclude development artifacts. Public CI and tests must work from a fresh clone without ignored files. The release validator checks the actual tarball against these [distribution boundaries](docs/DISTRIBUTION.md).
 

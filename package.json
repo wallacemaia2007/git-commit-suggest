@@ -46,6 +46,7 @@
     "docs/QUICKSTART.md",
     "docs/INSTALLATION.md",
     "docs/TROUBLESHOOTING.md",
+    "docs/BREAKING-CHANGES.md",
     "docs/COMPATIBILITY.md",
     "docs/RELEASE-VALIDATION.md",
     "docs/BENCHMARK.md",

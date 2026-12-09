@@ -19,5 +19,9 @@ Personal configuration is optional. Install with npx skills add wallacemaia2007/
 ${rows.join("\n")}
 
 Os tipos Conventional Commits permanecem em inglês.
+
+The language default is en in both the option metadata and bundled config.example.json. A local personal config.json may override it; inspect effective settings without editing that file by hand. Existing saved preferences are not overwritten by documentation generation.
+
+The bodySeparator default is blank. With dash, keep the blank line after the subject and add a standalone - line before the detail bullets. Both formats remain supported. Request-only overrides must match between context and check. See [examples](EXAMPLES.md) and [breaking changes](BREAKING-CHANGES.md).
 `;
 fs.writeFileSync(path.join(root, "docs", "CONFIG.md"), document);

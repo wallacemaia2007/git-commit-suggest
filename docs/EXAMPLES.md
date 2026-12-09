@@ -1,5 +1,7 @@
 # Examples
 
+These are illustrative messages, not claims about an executed diff. Defaults are `language: "en"` and `bodySeparator: "blank"`; use the explicit request-only overrides shown for other languages or separators. The subject always has a blank line below it; `dash` adds a standalone `-` line before details. Do not change saved preferences just to reproduce an example.
+
 ## feat (`bodySeparator: "blank"`)
 ```text
 feat(auth): add google oauth login
@@ -31,6 +33,7 @@ refactor(api): simplifica el manejo de errores
 ```
 
 ## docs
+With `"bodySeparator": "dash"`
 ```text
 docs(readme): update installation guide
 
@@ -48,3 +51,19 @@ chore(deps): update dependencies
 - Update lockfile
 - Check for breaking changes
 ```
+
+## Breaking public API removal
+
+With `"language": "en"` and `"bodySeparator": "dash"`, assuming the removed alias is public:
+
+```text
+refactor(api)!: remove the public getUser alias
+
+-
+- Remove the getUser export
+- Keep fetchUser as the user retrieval entry point
+
+BREAKING CHANGE: replace getUser imports and calls with fetchUser.
+```
+
+The `!` follows the type/scope and the footer explains migration outside the counted details. With `blank`, omit the standalone dash. See [breaking-change guidance](BREAKING-CHANGES.md). A private rename alone does not justify this marker.
