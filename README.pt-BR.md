@@ -4,10 +4,6 @@
   <img src="https://raw.githubusercontent.com/wallacemaia2007/git-commit-suggest/main/assets/hero.png" alt="Git Commit Suggest — Conventional Commits para Claude Code e Codex" width="900" />
 </p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/wallacemaia2007/git-commit-suggest/main/assets/git-commit-suggest-demo.gif" alt="Apresentação animada: instalação, diff real do Git, pedido ao agente, Conventional Commit validado, seis idiomas e planos de commits atômicos" width="880" />
-</p>
-
 <h1 align="center">Git Commit Suggest</h1>
 
 <p align="center">
