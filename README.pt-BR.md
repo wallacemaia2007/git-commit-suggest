@@ -4,7 +4,9 @@
   <img src="https://raw.githubusercontent.com/wallacemaia2007/git-commit-suggest/main/assets/hero.png" alt="Git Commit Suggest — Conventional Commits para Claude Code e Codex" width="900" />
 </p>
 
-<!-- demo.gif -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wallacemaia2007/git-commit-suggest/main/assets/git-commit-suggest-demo.gif" alt="Apresentação animada: instalação, diff real do Git, pedido ao agente, Conventional Commit validado, seis idiomas e planos de commits atômicos" width="880" />
+</p>
 
 <h1 align="center">Git Commit Suggest</h1>
 
@@ -165,6 +167,8 @@ Veja [métodos de instalação](docs/INSTALLATION.md) e [limites de compatibilid
 </p>
 
 A animação mostra o agente lendo as alterações selecionadas e retornando uma sugestão de commit validada. A mídia fica no código-fonte público, fora do pacote npm instalado.
+
+O [vídeo completo de apresentação](https://github.com/wallacemaia2007/git-commit-suggest/blob/main/assets/git-commit-suggest-demo.mp4) (1min22s) mostra instalação, diff real, pedido ao agente, commit validado, idiomas, planos atômicos, configurações, validação em JSON e uma execução nova no Linux.
 
 O [vídeo separado dos helpers](https://github.com/wallacemaia2007/git-commit-suggest/blob/main/assets/demo.webm) cobre instalação manual isolada, coleta de contexto, validação e configuração opcional de idioma. As sugestões desse vídeo foram escritas antes da gravação. [Detalhes do vídeo](https://github.com/wallacemaia2007/git-commit-suggest/blob/main/assets/DEMO.md).
 
