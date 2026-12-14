@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/git-commit-suggest-demo.gif" alt="Animated presentation: install, real Git diff, agent request, validated Conventional Commit, six languages and atomic commit plans" width="880" />
+  <img src="https://raw.githubusercontent.com/wallacemaia2007/git-commit-suggest/main/assets/git-commit-suggest-demo.gif" alt="Animated presentation: install, real Git diff, agent request, validated Conventional Commit, six languages and atomic commit plans" width="880" />
 </p>
 
 <h1 align="center">Git Commit Suggest</h1>
@@ -168,7 +168,7 @@ See [installation methods](docs/INSTALLATION.md) and [compatibility limits](docs
 
 The animation shows the agent reading selected changes and returning a validated commit suggestion. Media stays in public source, outside the installed npm package.
 
-The [full presentation video](assets/git-commit-suggest-demo.mp4) (1m22s) walks through installation, a real diff, the agent request, the validated commit, languages, atomic plans, settings, JSON validation and a fresh run on Linux.
+The [full presentation video](https://github.com/wallacemaia2007/git-commit-suggest/blob/main/assets/git-commit-suggest-demo.mp4) (1m22s) walks through installation, a real diff, the agent request, the validated commit, languages, atomic plans, settings, JSON validation and a fresh run on Linux.
 
 The separate [helper walkthrough](https://github.com/wallacemaia2007/git-commit-suggest/blob/main/assets/demo.webm) covers isolated manual installation, context collection, validation and optional language configuration. Its suggestions were authored before recording. [Walkthrough details](https://github.com/wallacemaia2007/git-commit-suggest/blob/main/assets/DEMO.md).
 
